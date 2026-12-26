@@ -44,8 +44,20 @@
 }
 
 .app__title {
-  font-size: 1.1875rem;
-  letter-spacing: -0.03em;
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+}
+
+.app__title-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.app__brand-mark {
+  width: 2.15rem;
+  height: 1.6rem;
+  flex: none;
 }
 
 .app__header-nav-link {
@@ -107,7 +119,6 @@
 .split-feature,
 .aff-callout,
 .aff-card,
-.play-hero__copy,
 .play-product,
 .play-guide-hero,
 .play-about {

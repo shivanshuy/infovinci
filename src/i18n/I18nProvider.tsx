@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from '../routing/router'
 import {
   DEFAULT_LOCALE,
   LOCALES_BY_CODE,
@@ -76,21 +76,61 @@ export function withLocale(path: string, code: LocaleCode): string {
   return path === '/' ? `/${code}` : `/${code}${path}`
 }
 
-export function I18nProvider({ children }: { children: ReactNode }) {
+export function I18nProvider({
+  children,
+  /**
+   * Locale to use when the URL has no prefix.
+   *
+   * The prerenderer passes the locale of the page being built. Without this,
+   * the provider would call `detectLocale()`, which reads `navigator` — absent
+   * on the server, so every page would prerender in English regardless of the
+   * URL it was generated for.
+   */
+  initialLocale,
+}: {
+  children: ReactNode
+  initialLocale?: LocaleCode
+}) {
   const location = useLocation()
   const navigate = useNavigate()
 
-  // The URL is the source of truth. We read it from `location.pathname` rather
-  // than `useParams()` because this provider sits above the router's route
-  // elements, where route params are not yet available.
+  // The URL is the source of truth. The pathname includes the locale prefix,
+  // which Vike strips from the logical route before matching a page.
   const { code: urlCode, path: pathWithoutLocale } = stripLocale(location.pathname)
 
   const [fallback, setFallback] = useState<LocaleCode>(() =>
-    urlCode ? urlCode : detectLocale(),
+    urlCode ?? initialLocale ?? DEFAULT_LOCALE,
   )
 
+  // Browser-language detection happens after hydration, never during it.
+  //
+  // `detectLocale()` reads `localStorage` and `navigator`, so running it in the
+  // initial state would make the first client render disagree with the
+  // prerendered HTML for any visitor whose stored or browser locale differs
+  // from the page's. React would then discard and re-render the whole tree.
+  // Deferring it to an effect keeps hydration exact. An unprefixed URL still
+  // detects after hydration, even though the server passed English as the
+  // initial locale.
   useEffect(() => {
-    if (urlCode && urlCode !== fallback) setFallback(urlCode)
+    if (urlCode) return
+    const detected = detectLocale()
+    if (detected !== DEFAULT_LOCALE) setFallback(detected)
+    // First paint only. Re-running this after a language switch would read the
+    // previous stored locale and undo the choice the visitor just made.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
+    if (urlCode) {
+      if (urlCode !== fallback) setFallback(urlCode)
+      return
+    }
+    // An unprefixed URL is English unless the first-load detection above
+    // already moved the fallback. A client navigation onto that URL must not
+    // keep the previous page's language.
+    if (fallback !== DEFAULT_LOCALE && window.localStorage.getItem('infovinci-locale') === DEFAULT_LOCALE) {
+      setFallback(DEFAULT_LOCALE)
+    }
   }, [urlCode, fallback])
 
   const locale: LocaleCode = urlCode ?? fallback
@@ -122,6 +162,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const setLocale = useCallback(
     (next: LocaleCode) => {
       setFallback(next)
+      window.localStorage.setItem('infovinci-locale', next)
       // Preserve the current page and query so switching language is not a
       // navigation reset.
       navigate(

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../routing/router'
 
 export type Crumb = {
   label: string

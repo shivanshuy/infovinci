@@ -16,7 +16,7 @@
 /* —— Page gutters: scale with viewport instead of a fixed 1.5rem —— */
 
 .page {
-  padding: 14px 16px 18px;
+  padding: 8px 8px 12px;
 }
 
 .page:has(.play-home) {
@@ -24,7 +24,7 @@
 }
 
 .landing {
-  padding-inline: 14px;
+  padding-inline: 10px;
 }
 
 /* —— Minimum legible type —— */
@@ -189,6 +189,11 @@
   }
 }
 
+/* Icons belong to the phone tab bar. Desktop keeps the text links. */
+.app__tab-icon {
+  display: none;
+}
+
 /* —— Header: wrap gracefully, never overflow —— */
 
 .app__header-bar {
@@ -200,21 +205,189 @@
   min-width: 0;
 }
 
+/*
+ * Phone and small-tablet chrome follows a mobile app:
+ * one top bar with the brand on the left and the actions on the right,
+ * and the four destinations in a tab bar along the bottom edge.
+ * `backdrop-filter` on the header would trap `position: fixed`, so the
+ * phone header uses a solid background.
+ */
 @media (max-width: 860px) {
-  /* Nav drops to its own row; rail keeps right alignment. */
-  .app__header-nav {
-    order: 3;
-    flex-basis: 100%;
+  #root {
+    padding-top: 0;
+  }
+
+  .app {
+    padding-bottom: calc(5.1rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .app__header {
+    position: sticky;
+    top: 0;
+    padding: env(safe-area-inset-top, 0px) 12px 0;
+    background: var(--header-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .app__header-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 52px;
+  }
+
+  .app__header-brand {
+    min-width: 0;
+  }
+
+  .app__title {
+    font-size: 1.5rem;
+  }
+
+  .app__brand-mark {
+    width: 1.9rem;
+    height: 1.45rem;
   }
 
   .app__header-rail {
     margin-left: auto;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .app__header-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    width: 100%;
+    margin: 0;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border);
+    background: var(--header-bg);
+    box-shadow: 0 -8px 24px -18px rgba(10, 10, 10, 0.35);
+  }
+
+  .app__header-nav .app__header-nav-link,
+  .app__header-nav .app__header-nav-link:hover,
+  .app__header-nav .app__header-nav-link--active,
+  .app__header-nav .app__header-nav-link--active:hover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 62px;
+    padding: 6px 2px 5px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--header-muted);
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  .app__header-nav .app__header-nav-link--active,
+  .app__header-nav .app__header-nav-link--active:hover {
+    color: var(--accent);
+    background: transparent;
+  }
+
+  .app__tab-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+  }
+
+  .app__tab-icon svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .app__tab-label {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Theme names are long ("WHITE DWARF"); the swatch is enough on a phone. */
+  .theme-switch__current {
+    display: none;
+  }
+
+  .theme-switch__trigger,
+  .lang__trigger {
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
+    height: 32px;
+    padding-inline: 0.4rem;
+    gap: 0.22rem;
+  }
+
+  .lang__globe svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .lang__code {
+    font-size: 0.6875rem;
+  }
+
+  .theme-switch__swatch {
+    width: 0.62rem;
+    height: 0.62rem;
+  }
+
+  .page {
+    padding: 8px 8px 12px;
+  }
+
+  .landing {
+    padding: 0 0 0.85rem;
+  }
+
+  /* `.page` already supplies the side gutter. A second inset on `.landing`
+     was pushing headings nearly 40px in from each edge. */
+  .page .landing {
+    padding-inline: 0;
+  }
+
+  .play-hero__copy {
+    width: auto;
+    margin: 0;
+    padding: 0.2rem 12px 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .play-benefits,
+  .play-reviews,
+  .play-guides {
+    padding-inline: 10px;
+  }
+
+  .landing-footer__inner {
+    padding-inline: 10px;
   }
 }
 
 @media (max-width: 480px) {
   .app__title {
-    font-size: 1.1875rem;
+    font-size: 1.5rem;
   }
 
   .home-hero__title,
@@ -222,21 +395,27 @@
   .rev-head__title {
     font-size: 1.25rem;
   }
+}
 
-  /* Theme names are long in some locales; the swatch is enough on a phone. */
-  .theme-switch__current {
-    display: none;
+/* Very small phones: keep German "Über uns" inside its tab. */
+@media (max-width: 360px) {
+  :root {
+    --page-gutter: 10px;
   }
 
-  .app__header-rail {
-    gap: 0.35rem;
+  .app__header {
+    padding-inline: var(--page-gutter);
+  }
+
+  .app__tab-label {
+    letter-spacing: 0;
   }
 }
 
 /* —— Hero —— */
 
 .home-hero {
-  padding: 14px 16px 15px;
+  padding: 10px 12px 11px;
 }
 
 .home-hero__title {
@@ -436,6 +615,422 @@
   .aff-cta:hover,
   .aff-cta--ghost:hover {
     background: revert-layer;
+  }
+}
+
+/* —— Review and guide listings ——
+ * The intro, the filter row, and the cards used to share one 12px rhythm, so
+ * "All reviews" / "All guides" did not read as the start of the list. A rule
+ * and a larger heading separate that block, and card titles lead the tile. */
+
+.landing__shell,
+.landing__feed,
+.landing__feed .feed-section {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.landing__feed .feed-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 0.75rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.landing__feed .feed-section .aff-h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.landing__feed .feed-section .aff-h2::before {
+  width: 8px;
+  height: 8px;
+}
+
+.feed-section .feed-search .landing-search {
+  height: 40px;
+  font-size: 0.875rem;
+}
+
+.feed-section .ui-chips {
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  min-height: 44px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.feed-section .ui-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.feed-section .ui-chip {
+  flex: 0 0 auto;
+}
+
+.feed-section .ui-grid {
+  gap: 10px;
+  margin-top: 2px;
+  margin-bottom: 0;
+  padding-top: 2px;
+}
+
+.feed-section .ui-card.play-review,
+.feed-section .ui-card.play-guide {
+  padding: 0 0.75rem 0.75rem;
+}
+
+.feed-section .play-review__art,
+.feed-section .play-guide__art {
+  margin: 0 -0.75rem 0.65rem;
+  height: 7.25rem;
+}
+
+.feed-section .aff-card__head {
+  margin: 0 0 0.35rem;
+}
+
+.feed-section .aff-card__kind {
+  font-size: 0.6875rem;
+}
+
+.feed-section .play-review .aff-card__title,
+.feed-section .play-guide .aff-card__title,
+.feed-section .ui-card .aff-card__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+}
+
+.feed-section .ui-card .aff-card__title a {
+  color: var(--fg);
+}
+
+.feed-section .play-guide .aff-card__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.feed-section .rev-tile__stars {
+  margin: 0 0 0.55rem;
+}
+
+.feed-section .aff-card__verdict {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.feed-section .aff-card__meta {
+  margin: 0.45rem 0 0;
+  font-size: 0.75rem;
+}
+
+.feed-section .ui-card .aff-cta {
+  width: auto;
+  align-self: flex-start;
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 640px) {
+  .landing__feed .feed-section .aff-h2 {
+    font-size: 1.35rem;
+  }
+
+  .feed-section .play-review .aff-card__title,
+  .feed-section .play-guide .aff-card__title,
+  .feed-section .ui-card .aff-card__title {
+    font-size: 1.125rem;
+  }
+}
+
+/* Same intro height on reviews and guides, so the list does not jump
+ * when the reader switches pages. Title and lead stay inside the band. */
+.landing__feed > .play-guide-hero {
+  height: 10.25rem;
+  min-height: 10.25rem;
+  padding: 0.7rem 0.85rem;
+  gap: 0.7rem;
+}
+
+.landing__feed > .play-guide-hero .play-guide-hero__art {
+  min-height: 6.75rem;
+}
+
+.landing__feed > .play-guide-hero .play-art--guide-hero {
+  width: 6.75rem;
+  height: 6.75rem;
+}
+
+.play-guide-hero__title,
+.play-guide-hero__lead {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.play-guide-hero__title {
+  -webkit-line-clamp: 2;
+}
+
+.play-guide-hero__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.play-guide-hero__title a:hover {
+  color: var(--accent);
+}
+
+.play-guide-hero__lead {
+  -webkit-line-clamp: 3;
+  margin-bottom: 0;
+}
+
+/* Cards, the listing intro, and the category panel sit on paper.
+ * A solid face keeps them separate; the edge stays a light line. */
+.ui-card,
+.ui-card--best,
+.play-product,
+.landing__feed > .play-guide-hero,
+.landing__sidebar .landing-widget,
+.home-hero,
+.play-about {
+  background: var(--bg);
+  border-color: color-mix(in srgb, var(--fg) 12%, var(--border));
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.08), 0 10px 22px -16px rgba(10, 10, 10, 0.34);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+[data-theme='black-hole'] .ui-card,
+[data-theme='black-hole'] .ui-card--best,
+[data-theme='black-hole'] .play-product,
+[data-theme='black-hole'] .landing__feed > .play-guide-hero,
+[data-theme='black-hole'] .landing__sidebar .landing-widget,
+[data-theme='black-hole'] .home-hero,
+[data-theme='black-hole'] .play-about {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 22px -16px rgba(0, 0, 0, 0.5);
+}
+
+/* Orange bar on the left of the top band, matching the layout reference.
+ * The listing intro selector is repeated so this wins over its border-color. */
+.play-guide-hero,
+.landing__feed > .play-guide-hero,
+.play-about,
+.home-hero,
+.home-hero__spot,
+.ui-card--accent,
+.ui-card--best {
+  border-left: 4px solid var(--accent);
+}
+
+@media (max-width: 860px) {
+  .landing__feed > .play-guide-hero {
+    height: 16.75rem;
+    min-height: 16.75rem;
+    padding: 0.6rem 0.7rem 0.7rem;
+    gap: 0.5rem;
+  }
+
+  .landing__feed > .play-guide-hero .play-guide-hero__art {
+    min-height: 6.1rem;
+  }
+
+  .landing__feed > .play-guide-hero .play-art--guide-hero {
+    width: 6.1rem;
+    height: 6.1rem;
+  }
+}
+
+/* —— Tighter spacing across the site —— */
+
+.app__header {
+  padding: 8px 12px;
+}
+
+.landing__shell {
+  gap: 10px;
+}
+
+.landing__feed {
+  gap: 8px;
+}
+
+.landing-widget,
+.ui-card,
+.ui-review,
+.aff-callout,
+.aff-calc,
+.aff-table-wrap {
+  padding: 8px 10px 9px;
+}
+
+.ui-card.play-review,
+.ui-card.play-guide {
+  padding: 0 10px 9px;
+}
+
+.play-review__art,
+.play-guide__art {
+  margin-inline: -10px;
+  margin-bottom: 0.55rem;
+}
+
+.play-about {
+  padding: 0.7rem 0.85rem;
+  gap: 0.7rem;
+}
+
+.play-about__art {
+  min-height: 6.75rem;
+}
+
+.play-art--about {
+  width: 6.75rem;
+  height: 6.75rem;
+}
+
+.play-hero {
+  gap: 0.85rem;
+  padding-top: 1.1rem;
+  padding-bottom: 1.6rem;
+}
+
+.play-hero__art .play-art--hero {
+  width: min(52rem, 92%);
+}
+
+.play-benefits,
+.play-reviews,
+.play-guides {
+  padding-top: 1.7rem;
+  padding-bottom: 1.8rem;
+}
+
+.landing-footer__inner {
+  padding-block: 1.1rem 0.9rem;
+}
+
+@media (min-width: 960px) {
+  .landing__shell {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 860px) {
+  .play-hero {
+    gap: 0.25rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .play-hero__art .play-art--hero {
+    width: 86%;
+  }
+
+  .play-benefits,
+  .play-reviews,
+  .play-guides {
+    padding-top: 1.15rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .play-about__art {
+    min-height: 6.1rem;
+  }
+
+  .play-art--about {
+    width: 6.1rem;
+    height: 6.1rem;
+  }
+}
+
+/* —— One gutter for the header and the content under it ——
+ * Left edges share a line, and right edges share a line, on every page. */
+
+:root {
+  --page-gutter: 12px;
+}
+
+.app__header {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+.page {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+.page:has(.play-home) {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.landing,
+.page .landing {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.play-hero__copy,
+.play-benefits,
+.play-reviews,
+.play-guides,
+.landing-footer__inner {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+.landing-footer__inner {
+  max-width: none;
+}
+
+.feed-search,
+.feed-search .landing-search {
+  width: 100%;
+  max-width: none;
+}
+
+@media (min-width: 960px) {
+  .landing__sidebar {
+    border-right: none;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --page-gutter: 10px;
+  }
+}
+
+/* Tablet still uses the desktop header row. Keep those buttons the desktop height. */
+@media (min-width: 861px) {
+  .app__header .app__header-nav-link,
+  .app__header .lang__trigger,
+  .app__header .theme-switch__trigger {
+    box-sizing: border-box;
+    height: 32px;
+    min-height: 32px;
   }
 }
 

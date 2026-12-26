@@ -1,12 +1,28 @@
-import { useMemo } from 'react'
-import { useParams } from 'react-router-dom'
+import { lazy, Suspense, useMemo, type ComponentType } from 'react'
+import { useParams } from '../routing/router'
 import { getPostByRouteParam } from '../blog/posts'
 import { ArticleBody } from '../article/ArticleBody'
-import { EdgeStackGuide } from '../article/edge-stack/EdgeStackGuide'
-import { PiiGuide } from '../article/pii/PiiGuide'
-import { A2aGuide } from '../article/a2a/A2aGuide'
-import { A2uiGuide } from '../article/a2ui/A2uiGuide'
 import { A2A_SLUG, A2UI_SLUG, EDGE_STACK_SLUG, PII_AGENTS_SLUG } from '../article/registry'
+
+/**
+ * Interactive guides stay out of the shared post chunk.
+ *
+ * Edge Stack and A2A pull in Three.js. Loading those modules only for the guide
+ * that needs them keeps an ordinary article such as MCP from downloading the
+ * 3D runtime before its text can paint.
+ */
+const EdgeStackGuide = lazy(() =>
+  import('../article/edge-stack/EdgeStackGuide').then((m) => ({ default: m.EdgeStackGuide })),
+)
+const PiiGuide = lazy(() =>
+  import('../article/pii/PiiGuide').then((m) => ({ default: m.PiiGuide })),
+)
+const A2aGuide = lazy(() =>
+  import('../article/a2a/A2aGuide').then((m) => ({ default: m.A2aGuide })),
+)
+const A2uiGuide = lazy(() =>
+  import('../article/a2ui/A2uiGuide').then((m) => ({ default: m.A2uiGuide })),
+)
 import { Seo, SITE_URL } from '../seo/Seo'
 import { articleJsonLd, breadcrumbJsonLd, graph } from '../seo/jsonLd'
 import { LocaleBreadcrumbs, LocaleLink } from '../ui/LocaleLink'
@@ -25,11 +41,14 @@ import { REVIEWS_BY_SLUG } from '../data/reviews'
  * indexable URL with full metadata: title, description, canonical, hreflang,
  * Open Graph, and `TechArticle` + `BreadcrumbList` schema.
  */
-export function PostPage() {
+export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
   const { id } = useParams()
-  const { t } = useI18n()
+  const { t, pathWithoutLocale } = useI18n()
+  // `/post/@id` provides `id`. The four interactive guides use a static route,
+  // so the slug is the last path segment instead.
+  const slug = id ?? pathWithoutLocale.split('/').filter(Boolean).at(-1)
 
-  const post = useMemo(() => (id ? getPostByRouteParam(id) : undefined), [id])
+  const post = useMemo(() => (slug ? getPostByRouteParam(slug) : undefined), [slug])
 
   if (!post) {
     return (
@@ -37,7 +56,7 @@ export function PostPage() {
         <Seo
           title={t('common.notFound.title')}
           description={t('common.notFound.body')}
-          path={`/post/${id ?? ''}`}
+          path={`/post/${slug ?? ''}`}
           noIndex
         />
         <Kicker>404</Kicker>
@@ -101,21 +120,33 @@ export function PostPage() {
       <ShareBar title={post.title} />
       <Toc items={toc} />
 
-      {post.slug === EDGE_STACK_SLUG ? (
+      {Guide ? (
         <div className="panel panel--article">
-          <EdgeStackGuide />
+          <Guide />
+        </div>
+      ) : post.slug === EDGE_STACK_SLUG ? (
+        <div className="panel panel--article">
+          <Suspense fallback={<p>{t('state.loadingPage')}</p>}>
+            <EdgeStackGuide />
+          </Suspense>
         </div>
       ) : post.slug === PII_AGENTS_SLUG ? (
         <div className="panel panel--article">
-          <PiiGuide />
+          <Suspense fallback={<p>{t('state.loadingPage')}</p>}>
+            <PiiGuide />
+          </Suspense>
         </div>
       ) : post.slug === A2A_SLUG ? (
         <div className="panel panel--article">
-          <A2aGuide />
+          <Suspense fallback={<p>{t('state.loadingPage')}</p>}>
+            <A2aGuide />
+          </Suspense>
         </div>
       ) : post.slug === A2UI_SLUG ? (
         <div className="panel panel--article">
-          <A2uiGuide />
+          <Suspense fallback={<p>{t('state.loadingPage')}</p>}>
+            <A2uiGuide />
+          </Suspense>
         </div>
       ) : contentGuide ? (
         <div className="panel panel--article">

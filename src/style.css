@@ -790,7 +790,7 @@ button.app__header-nav-link {
 @media (min-width: 960px) {
   .landing__sidebar {
     padding-right: 1.35rem;
-    border-right: 1px solid var(--border);
+    border-right: none;
   }
 }
 

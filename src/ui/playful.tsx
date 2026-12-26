@@ -49,7 +49,7 @@ export function HeroScene({ className = '' }: { className?: string }) {
     <svg
       className={className}
       viewBox="0 0 480 200"
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio="xMidYMid meet"
       role="img"
       aria-label="A scored phone with a review card, a laptop and camera on the test bench, and an open guide"
     >
@@ -541,6 +541,55 @@ export function FooterPeek({ className = '' }: { className?: string }) {
         fill={PLAY.sky}
         {...stroke(1.6)}
       />
+    </svg>
+  )
+}
+
+/** Bottom-tab drawings, same ink, orange, and sky halo as the page art. */
+export function NavTabIcon({ id }: { id: 'home' | 'reviews' | 'guides' | 'about' }) {
+  const common = { viewBox: '0 0 40 40', width: 34, height: 34, 'aria-hidden': true } as const
+  if (id === 'home') {
+    return (
+      <svg {...common}>
+        <circle cx="20" cy="21" r="15" fill={PLAY.sky} />
+        <path d="M9 20.5 20 11l11 9.5V31H9Z" fill={PLAY.orange} {...stroke(1.7)} />
+        <path d="M16.5 31v-7h7v7" fill={PLAY.white} {...stroke(1.5)} />
+      </svg>
+    )
+  }
+  if (id === 'reviews') {
+    return (
+      <svg {...common}>
+        <circle cx="20" cy="21" r="15" fill={PLAY.sky} />
+        <rect x="10" y="9" width="20" height="24" rx="3" fill={PLAY.white} {...stroke(1.7)} />
+        <path d="M14 15h12M14 19.5h8" {...stroke(1.4)} />
+        <path
+          d="m20 23.2 1.2 2.5 2.7.3-2 1.9.6 2.6-2.5-1.4-2.5 1.4.6-2.6-2-1.9 2.7-.3Z"
+          fill={PLAY.orange}
+          {...stroke(1.2)}
+        />
+      </svg>
+    )
+  }
+  if (id === 'guides') {
+    return (
+      <svg {...common}>
+        <circle cx="20" cy="21" r="15" fill={PLAY.sky} />
+        <path
+          d="M8 14c4-3 8-3 12 0 4-3 8-3 12 0v16c-4-2.4-8-2.4-12 0-4-2.4-8-2.4-12 0Z"
+          fill={PLAY.orange}
+          {...stroke(1.7)}
+        />
+        <path d="M20 14v16" {...stroke(1.4)} />
+        <path d="M11.5 18.5h5M23.5 18.5h5" stroke={PLAY.white} strokeWidth="1.3" strokeLinecap="round" />
+      </svg>
+    )
+  }
+  return (
+    <svg {...common}>
+      <circle cx="20" cy="21" r="15" fill={PLAY.sky} />
+      <circle cx="20" cy="15.5" r="5" fill={PLAY.mint} {...stroke(1.6)} />
+      <path d="M11 30c1.6-5 4.6-7.4 9-7.4s7.4 2.4 9 7.4" fill={PLAY.orange} {...stroke(1.6)} />
     </svg>
   )
 }

@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import vike from 'vike/plugin'
 
 /**
  * Dev server port.
@@ -24,7 +25,7 @@ const DEV_PORT = 4320
  * add a `/api` proxy here pointing at port 8080.
  */
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), vike()],
   server: {
     port: DEV_PORT,
     strictPort: true,

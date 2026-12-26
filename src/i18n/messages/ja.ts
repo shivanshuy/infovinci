@@ -223,6 +223,9 @@ export const ja: Messages = {
   'review.readFull': 'レビュー全文を読む',
   'review.reviews': 'レビュー',
 
+  'listing.latestReview': '最新レビュー',
+  'listing.latestGuide': '最新ガイド',
+
   'page.reviews.title': 'テックとガジェットのレビュー',
   'page.reviews.lead':
     '取り上げた製品の信頼できるレビュー。各レビューは、何がうまくいき、何がだめか、誰向けかを書きます。',

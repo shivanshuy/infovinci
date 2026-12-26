@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom'
+import { useParams } from '../routing/router'
 import { AffiliateDisclosure, AffiliateLink } from '../affiliate/AffiliateLink'
 import { PriceTable } from '../affiliate/PriceTable'
 import { CostCalculator } from '../affiliate/CostCalculator'

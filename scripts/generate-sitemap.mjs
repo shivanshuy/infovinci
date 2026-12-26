@@ -1,9 +1,10 @@
 /**
  * Sitemap and robots generator.
  *
- * Runs before `vite build` (via the `prebuild` script). It loads the app's own
- * data modules through Vite's module runner, so the sitemap can never drift from
- * the real route set — adding a review or a guide updates it on the next build.
+ * Runs before `vite build` (via the `prebuild` script). The URL list comes from
+ * `src/routes.ts`, which the Vike prerender hooks also read — so the
+ * sitemap can never advertise a URL that was not prerendered, and adding a
+ * review or a guide updates both on the next build.
  *
  * Output:
  *   public/sitemap.xml   every indexable URL, with hreflang alternates
@@ -27,16 +28,8 @@ const SITE_URL = process.env.VITE_SITE_URL?.replace(/\/$/, '') ?? 'https://infov
 /** Locale prefixes that get their own URLs. `en` is the unprefixed default. */
 const LOCALES = ['en', 'hi', 'de', 'ja']
 
-/**
- * @typedef {object} Entry
- * @property {string} path
- * @property {'daily'|'weekly'|'monthly'|'yearly'} changefreq
- * @property {string} priority
- * @property {string} [lastmod]
- */
-
-/** Loads the app's data modules through Vite, which understands TypeScript. */
-async function loadData() {
+/** Loads the app's route list through Vite, which understands TypeScript. */
+async function loadRoutes() {
   const server = await createServer({
     root,
     configFile: false,
@@ -46,105 +39,11 @@ async function loadData() {
   })
 
   try {
-    const { REVIEWS } = await server.ssrLoadModule('/src/data/reviews.ts')
-    const { REVIEW_CATEGORIES } = await server.ssrLoadModule(
-      '/src/data/reviewCategories.ts',
-    )
-    const { MONEY_PAGES } = await server.ssrLoadModule('/src/data/moneyPages.ts')
-    const { staticPostsWithIds } = await server.ssrLoadModule('/src/blog/posts.ts')
-    const { hasAffiliatePrograms } = await server.ssrLoadModule('/src/data/providers.ts')
-    const { hasOfferPrograms } = await server.ssrLoadModule('/src/content/offers.ts')
-    const { CONTENT_PAGES } = await server.ssrLoadModule('/src/content/load.ts')
-    return {
-      REVIEWS,
-      REVIEW_CATEGORIES,
-      MONEY_PAGES,
-      staticPostsWithIds,
-      hasAffiliatePrograms,
-      hasOfferPrograms,
-      CONTENT_PAGES,
-    }
+    const { baseRoutes } = await server.ssrLoadModule('/src/routes.ts')
+    return baseRoutes()
   } finally {
     await server.close()
   }
-}
-
-/** Builds the URL list. */
-function buildEntries({
-  REVIEWS,
-  REVIEW_CATEGORIES,
-  MONEY_PAGES,
-  staticPostsWithIds,
-  hasAffiliatePrograms,
-  hasOfferPrograms,
-  CONTENT_PAGES,
-}) {
-  const today = new Date().toISOString().slice(0, 10)
-  const liveReviewCategories = new Set(REVIEWS.map((review) => review.category))
-
-  /** @type {Entry[]} */
-  const entries = [
-    { path: '/', changefreq: 'daily', priority: '1.0', lastmod: today },
-    { path: '/reviews', changefreq: 'daily', priority: '0.9', lastmod: today },
-    { path: '/posts', changefreq: 'weekly', priority: '0.8', lastmod: today },
-    { path: '/about', changefreq: 'monthly', priority: '0.4' },
-  ]
-
-  if (hasAffiliatePrograms() || hasOfferPrograms()) {
-    entries.push({ path: '/disclosure', changefreq: 'yearly', priority: '0.3' })
-  }
-
-  // Review category hubs. A category goes live as soon as it has a review.
-  for (const cat of REVIEW_CATEGORIES) {
-    if (!cat.live && !liveReviewCategories.has(cat.id)) continue
-    entries.push({
-      path: `/reviews/${cat.id}`,
-      changefreq: 'weekly',
-      priority: '0.8',
-      lastmod: today,
-    })
-  }
-
-  // Individual reviews — the highest-intent pages.
-  for (const review of REVIEWS) {
-    entries.push({
-      path: `/review/${review.slug}`,
-      changefreq: 'monthly',
-      priority: '0.9',
-      lastmod: review.reviewedOn,
-    })
-  }
-
-  // Comparison and guide money pages.
-  for (const page of MONEY_PAGES) {
-    entries.push({
-      path: page.path,
-      changefreq: 'weekly',
-      priority: '0.9',
-      lastmod: page.updated,
-    })
-  }
-
-  // Every bundled guide.
-  for (const post of staticPostsWithIds()) {
-    entries.push({
-      path: `/post/${post.slug}`,
-      changefreq: 'monthly',
-      priority: '0.7',
-      lastmod: post.dateISO,
-    })
-  }
-
-  for (const page of CONTENT_PAGES) {
-    entries.push({
-      path: `/p/${page.slug}`,
-      changefreq: 'monthly',
-      priority: '0.5',
-      lastmod: page.updated,
-    })
-  }
-
-  return entries
 }
 
 function urlFor(path, locale) {
@@ -154,6 +53,7 @@ function urlFor(path, locale) {
 
 function renderSitemap(entries) {
   const urls = entries
+    .filter((entry) => !entry.noIndex)
     .map((entry) => {
       // Each canonical URL lists every language version, including itself, as
       // Google requires for hreflang clusters to be valid.
@@ -201,8 +101,7 @@ Sitemap: ${SITE_URL}/sitemap.xml
 `
 }
 
-const data = await loadData()
-const entries = buildEntries(data)
+const entries = await loadRoutes()
 
 writeFileSync(join(publicDir, 'sitemap.xml'), renderSitemap(entries), 'utf8')
 writeFileSync(join(publicDir, 'robots.txt'), renderRobots(), 'utf8')

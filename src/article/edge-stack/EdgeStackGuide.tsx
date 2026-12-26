@@ -1,15 +1,18 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
+import { ClientOnly } from 'vike-react/ClientOnly'
 import { AwsApiSheet, AwsArchSheet } from './AwsArchSheet'
 import { AwsLayouts } from './AwsLayouts'
 import { EdgeBench } from './EdgeBench'
 import { EdgePlayground } from './EdgePlayground'
-import { EdgeField } from './EdgeField'
 import { FlowMap } from './FlowMap'
 import { NetworkDiagrams } from './NetworkDiagrams'
 import { ProductionCases } from './ProductionCases'
 import { SNIPPET_TABS } from './snippets'
 import { TrafficSim } from './TrafficSim'
 import './edge-stack.css'
+
+/** Three.js field loads after the guide text, not with the article shell. */
+const EdgeField = lazy(() => import('./EdgeField').then((m) => ({ default: m.EdgeField })))
 
 const SCENARIOS: { id: string; label: string; use: string; skip: string; order: string }[] = [
   {
@@ -658,7 +661,11 @@ export function EdgeStackGuide() {
           apart. A dim block is out of this run. The milliseconds are illustrative, so the bars
           show which hops were touched, not a production latency graph.
         </p>
-        <EdgeField />
+        <ClientOnly fallback={<div className="edge-field" aria-hidden="true" />}>
+          <Suspense fallback={<div className="edge-field" aria-hidden="true" />}>
+            <EdgeField />
+          </Suspense>
+        </ClientOnly>
       </section>
 
       <section id="edge-aws" aria-labelledby="edge-aws-title">

@@ -230,6 +230,9 @@ export const en = {
   'review.readFull': 'Read the full review',
   'review.reviews': 'Reviews',
 
+  'listing.latestReview': 'Latest review',
+  'listing.latestGuide': 'Latest guide',
+
   'page.reviews.title': 'Tech and gadget reviews',
   'page.reviews.lead':
     'Reliable reviews of the products we cover. Each one says what works, what does not, and who it is for.',

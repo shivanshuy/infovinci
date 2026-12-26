@@ -1,4 +1,4 @@
-import { Link, type LinkProps } from 'react-router-dom'
+import { Link, type LinkProps } from '../routing/router'
 import { useI18n } from '../i18n/I18nProvider'
 
 /**

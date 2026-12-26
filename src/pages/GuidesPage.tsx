@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams } from '../routing/router'
 import { Seo } from '../seo/Seo'
 import { FeedSearch } from '../ui/HeroBlock'
 import { CategoryFilter } from '../ui/CategoryFilter'
@@ -49,6 +49,10 @@ export function GuidesPage() {
 
   const activeMeta = activeCat ? GUIDE_CATEGORIES_BY_ID[activeCat] : null
   const rest = visible
+  // Posts are already newest first. The top band shows that latest guide.
+  const featured = activeCat
+    ? posts.find((post) => GUIDE_CATEGORY_BY_SLUG[post.slug] === activeCat) ?? posts[0]
+    : posts[0]
 
   function setParam(key: 'category', value: string | null) {
     const next = new URLSearchParams(params)
@@ -89,7 +93,8 @@ export function GuidesPage() {
     </PanelGroup>
   )
 
-  const HeroArt = activeCat ? guideScene(activeCat) : GuideScene
+  const featuredCat = featured ? GUIDE_CATEGORY_BY_SLUG[featured.slug] : null
+  const HeroArt = featuredCat ? guideScene(featuredCat) : activeCat ? guideScene(activeCat) : GuideScene
 
   return (
     <Page>
@@ -109,12 +114,26 @@ export function GuidesPage() {
           <div className="landing__feed">
             <section className="play-guide-hero" aria-labelledby="guides-title">
               <div className="play-guide-hero__copy">
-                <p className="play-hero__eyebrow">{t('page.guides.kicker')}</p>
+                <p className="play-hero__eyebrow">
+                  {featured
+                    ? `${t('listing.latestGuide')} · ${t('common.updated', { date: featured.dateISO })}`
+                    : t('page.guides.kicker')}
+                </p>
                 <h1 className="play-guide-hero__title" id="guides-title">
-                  {activeMeta ? activeMeta.label : t('page.guides.title')}
+                  {featured ? (
+                    <LocaleLink to={`/post/${featured.slug}`}>{featured.title}</LocaleLink>
+                  ) : activeMeta ? (
+                    activeMeta.label
+                  ) : (
+                    t('page.guides.title')
+                  )}
                 </h1>
                 <p className="play-guide-hero__lead">
-                  {activeMeta ? activeMeta.blurb : t('page.guides.lead')}
+                  {featured
+                    ? featured.summary
+                    : activeMeta
+                      ? activeMeta.blurb
+                      : t('page.guides.lead')}
                 </p>
               </div>
               <div className="play-guide-hero__art">
@@ -122,6 +141,7 @@ export function GuidesPage() {
               </div>
             </section>
 
+            <section className="feed-section">
             <SectionTitle>
               {activeMeta
                 ? t('category.seeAll', { label: activeMeta.label })
@@ -158,7 +178,7 @@ export function GuidesPage() {
                 <Prose>{t('category.empty')}</Prose>
               )
             ) : (
-              <Grid min="15rem">
+              <Grid min="16rem">
                 {rest.map((post) => {
                   const catId = GUIDE_CATEGORY_BY_SLUG[post.slug]
                   const Scene = guideScene(catId)
@@ -182,6 +202,7 @@ export function GuidesPage() {
                 })}
               </Grid>
             )}
+            </section>
           </div>
         </div>
       </div>

@@ -228,6 +228,9 @@ export const hi: Messages = {
   'review.readFull': 'पूरी समीक्षा पढ़ें',
   'review.reviews': 'समीक्षाएँ',
 
+  'listing.latestReview': 'नवीनतम समीक्षा',
+  'listing.latestGuide': 'नवीनतम गाइड',
+
   'page.reviews.title': 'टेक और गैजेट समीक्षाएँ',
   'page.reviews.lead':
     'जिन प्रोडक्ट को हम कवर करते हैं, उनकी भरोसेमंद समीक्षाएँ। हर समीक्षा बताती है क्या चलता है, क्या नहीं, और यह किसके लिए है।',

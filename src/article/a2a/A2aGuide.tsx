@@ -3,7 +3,12 @@ import { useReducedMotion } from '../edge-stack/useReducedMotion'
 import '../edge-stack/edge-stack.css'
 import './a2a.css'
 import { A2aWireBoard } from './A2aWireBoard'
-import { createA2aHireScene, type HireStep } from './a2aHireScene'
+import type { HireStep } from './a2aHireScene'
+
+type HireScene = {
+  setStep: (step: HireStep) => void
+  dispose: () => void
+}
 
 const STEPS: { id: HireStep; label: string; body: string; code: string }[] = [
   {
@@ -182,7 +187,7 @@ function CodeBlock({ code }: { code: string }) {
 
 function HireBoard() {
   const hostRef = useRef<HTMLDivElement>(null)
-  const sceneRef = useRef<ReturnType<typeof createA2aHireScene> | null>(null)
+  const sceneRef = useRef<HireScene | null>(null)
   const [stepId, setStepId] = useState<HireStep>('idle')
   const reduced = useReducedMotion()
   const step = STEPS.find((item) => item.id === stepId) ?? STEPS[0]
@@ -190,11 +195,17 @@ function HireBoard() {
   useEffect(() => {
     const host = hostRef.current
     if (!host) return
-    const scene = createA2aHireScene(host)
-    sceneRef.current = scene
-    scene.setStep('idle')
+    let cancelled = false
+    // Three.js loads after the guide text is on screen.
+    void import('./a2aHireScene').then(({ createA2aHireScene }) => {
+      if (cancelled || !hostRef.current) return
+      const scene = createA2aHireScene(hostRef.current)
+      sceneRef.current = scene
+      scene.setStep('idle')
+    })
     return () => {
-      scene.dispose()
+      cancelled = true
+      sceneRef.current?.dispose()
       sceneRef.current = null
     }
   }, [])

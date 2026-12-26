@@ -224,6 +224,9 @@ export const de: Messages = {
   'review.readFull': 'Vollständigen Test lesen',
   'review.reviews': 'Tests',
 
+  'listing.latestReview': 'Neuester Test',
+  'listing.latestGuide': 'Neuester Ratgeber',
+
   'page.reviews.title': 'Technik- und Gadget-Tests',
   'page.reviews.lead':
     'Zuverlässige Tests der Produkte, die wir abdecken. Jeder sagt, was funktioniert, was nicht, und für wen es ist.',

@@ -319,9 +319,22 @@
 }
 
 .play-hero,
-.play-benefits,
 .play-guides {
   background: #ffffff;
+}
+
+/* Same sky blue as the Aardvark section bands, and as the illustration halos. */
+.play-benefits {
+  background: #afdff9;
+}
+
+.play-benefits .play-section-title,
+.play-benefits .play-benefit h3 {
+  color: #121212;
+}
+
+.play-benefits .play-benefit p {
+  color: #2c3a44;
 }
 
 .play-reviews {
@@ -340,9 +353,12 @@
 }
 
 [data-scheme='dark'] .play-hero,
-[data-scheme='dark'] .play-benefits,
 [data-scheme='dark'] .play-guides {
   background: var(--bg);
+}
+
+[data-scheme='dark'] .play-benefits {
+  background: #afdff9;
 }
 
 [data-scheme='dark'] .play-hero__art {
@@ -362,18 +378,18 @@
 }
 
 .play-hero {
-  position: relative;
   display: grid;
-  align-items: end;
+  grid-template-columns: 1fr;
   justify-items: center;
-  min-height: 32rem;
-  padding: 0;
-  overflow: hidden;
+  gap: 1.4rem;
+  min-height: 0;
+  padding: 1.6rem max(1.5rem, calc((100% - 72rem) / 2)) 2.8rem;
+  overflow: visible;
+  background: #ffffff;
 }
 
 .play-hero__art {
-  position: absolute;
-  inset: 0;
+  position: relative;
   width: 100%;
   margin: 0;
   border: 0;
@@ -382,24 +398,24 @@
 }
 
 .play-hero__copy {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  width: min(40rem, calc(100% - 3rem));
-  margin: 0 0 1.6rem;
-  padding: 1.5rem 1.5rem 1.6rem;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg);
+  width: min(42rem, 100%);
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
 }
 
 .play-art--hero {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   max-width: none;
 }
 
@@ -424,7 +440,7 @@
 }
 
 .play-hero__lead {
-  margin: 0 0 1.15rem;
+  margin: 0 auto 1.15rem;
   max-width: 34rem;
   font-size: 0.95rem;
   line-height: 1.55;
@@ -434,6 +450,7 @@
 .play-hero__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.5rem;
 }
 
@@ -564,7 +581,7 @@
   height: 3.4rem;
   margin: 0 auto 0.75rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  background: #ffffff;
   color: var(--accent);
 }
 
@@ -676,12 +693,20 @@
   }
 
   .play-hero {
-    min-height: 28rem;
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    min-height: 0;
+    padding: 0.4rem 0 1.3rem;
+  }
+
+  .play-hero__art {
+    order: -1;
   }
 
   .play-hero__copy {
     width: auto;
-    margin: 0 1rem 1.1rem;
+    margin: 0;
+    padding: 0.35rem 12px 0;
   }
 
   .play-benefits,
@@ -704,9 +729,10 @@
 }
 
 .play-hero__art .play-art--hero {
-  width: 100%;
-  height: 100%;
+  width: min(68rem, 100%);
+  height: auto;
   max-width: none;
+  margin-inline: auto;
 }
 
 
@@ -917,6 +943,14 @@
 
 .play-benefit__icon--score {
   background: #e6f4fb;
+}
+
+.play-benefits .play-benefit__icon,
+.play-benefits .play-benefit__icon--dated,
+.play-benefits .play-benefit__icon--tested,
+.play-benefits .play-benefit__icon--catch,
+.play-benefits .play-benefit__icon--score {
+  background: #ffffff;
 }
 
 /* —— Footer: brand band + sketchy GPU sign-off —— */

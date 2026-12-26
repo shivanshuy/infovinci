@@ -4,16 +4,17 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vike dev",
     "prebuild": "node scripts/generate-sitemap.mjs",
-    "build": "tsc && vite build",
+    "build": "tsc && vike build && node scripts/order-css.mjs",
     "sitemap": "node scripts/generate-sitemap.mjs",
-    "preview": "vite preview",
+    "preview": "vike preview",
     "new:review": "node scripts/new-content.mjs review",
     "new:guide": "node scripts/new-content.mjs guide",
     "new:page": "node scripts/new-content.mjs page"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@types/uuid": "^10.0.0",
@@ -24,8 +25,10 @@
   "dependencies": {
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-router-dom": "^7.15.0",
+    "react-streaming": "^0.4.29",
     "three": "^0.187.0",
-    "uuid": "^14.0.0"
+    "uuid": "^14.0.0",
+    "vike": "^0.5.1",
+    "vike-react": "^0.6.35"
   }
 }

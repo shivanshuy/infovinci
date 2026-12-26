@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams } from '../routing/router'
 import { useT } from '../i18n/I18nProvider'
 import { LocaleLink } from './LocaleLink'
 

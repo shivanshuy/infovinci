@@ -1,53 +1,45 @@
-import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { NotFoundPage } from './pages/NotFoundPage'
-import { HomePage, SiteFooter } from './pages/HomePage'
-import { AboutPage, DisclosurePage } from './pages/StaticPages'
-import { ContentPage } from './pages/ContentPage'
-import { ReviewPage, ReviewCategoryPage, ReviewsPage } from './pages/ReviewsPage'
-import { GuidesPage } from './pages/GuidesPage'
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react'
+import { SiteFooter } from './pages/HomePage'
+import { FooterMark, NavTabIcon } from './ui/playful'
 import { ErrorBoundary, Loading } from './ui/Feedback'
-import { I18nProvider, useI18n, withLocale } from './i18n/I18nProvider'
+import { I18nProvider, useI18n } from './i18n/I18nProvider'
 import { LanguageSwitcher } from './ui/LanguageSwitcher'
 import { ThemeSwitcher } from './ui/ThemeSwitcher'
-import { LOCALE_CODES } from './i18n/locales'
+import { Link, useLocation } from './routing/router'
+import type { LocaleCode } from './i18n/locales'
 import { applyTheme, readStoredTheme, type AppTheme } from './theme'
 
 /**
- * Article guides pull in `three.js`, which is over half the bundle. Loading them
- * lazily keeps the money pages fast, which matters because LCP is the metric
- * most sites fail and speed has a measured effect on conversion.
+ * Theme state.
+ *
+ * The first render always reports the default theme, because that is what the
+ * prerenderer emits. The real theme is already on `<html>` before React loads —
+ * the inline script in the document head applies it from `localStorage` — so
+ * nothing flashes; this hook only syncs React's copy afterwards so the switcher's
+ * label and `aria-selected` are right.
  */
-const LazyPostPage = lazy(() =>
-  import('./pages/PostPage').then((m) => ({ default: m.PostPage })),
-)
-const LazyBestPage = lazy(() =>
-  import('./pages/AffiliatePages').then((m) => ({ default: m.BestPage })),
-)
-const LazyVersusPage = lazy(() =>
-  import('./pages/AffiliatePages').then((m) => ({ default: m.VersusPage })),
-)
-const LazyGuidePage = lazy(() =>
-  import('./pages/AffiliatePages').then((m) => ({ default: m.GuidePage })),
-)
-
 function useTheme() {
-  const [theme, setTheme] = useState<AppTheme>(() => readStoredTheme())
+  const [theme, setThemeState] = useState<AppTheme>('white-dwarf')
 
   useEffect(() => {
-    applyTheme(theme)
-  }, [theme])
+    setThemeState(readStoredTheme())
+  }, [])
+
+  const setTheme = useCallback((next: AppTheme) => {
+    setThemeState(next)
+    applyTheme(next)
+  }, [])
 
   return { theme, setTheme }
 }
 
-/**
- * Scrolls to the top on route change.
- *
- * Only needed because the app no longer traps scrolling in an inner container —
- * with document scrolling the browser handles this, but React Router keeps the
- * old position on push navigations.
- */
+/** Scrolls to the top when the path changes. Query-only updates keep their place. */
 function useScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => {
@@ -56,87 +48,12 @@ function useScrollToTop() {
 }
 
 /**
- * Legacy `/products` redirect.
- *
- * The Products page was merged into Reviews because two hubs made the nav say
- * the same thing twice. Old links and any indexed URLs still land somewhere
- * useful instead of a 404.
- */
-function ProductsRedirect() {
-  const { locale } = useI18n()
-  return <Navigate to={withLocale('/reviews', locale)} replace />
-}
-
-/**
- * Route definitions, mounted twice: once bare (default locale) and once per
- * non-default locale with a prefix.
- *
- * This is explicit rather than using a `/:locale/*` wildcard because a wildcard
- * competes with real paths — `/reviews` would match it with `locale="reviews"`,
- * and the page would 404. Enumerating keeps every path unambiguous.
- */
-const ROUTE_DEFS: { path: string; element: ReactNode }[] = [
-  { path: '/', element: <HomePage /> },
-  { path: '/posts', element: <GuidesPage /> },
-  { path: '/post/:id', element: <LazyPostPage /> },
-  { path: '/reviews', element: <ReviewsPage /> },
-  { path: '/reviews/:category', element: <ReviewCategoryPage /> },
-  { path: '/review/:slug', element: <ReviewPage /> },
-  { path: '/products', element: <ProductsRedirect /> },
-  { path: '/best/:slug', element: <LazyBestPage /> },
-  { path: '/vs/:pair', element: <LazyVersusPage /> },
-  { path: '/guides/:slug', element: <LazyGuidePage /> },
-  { path: '/about', element: <AboutPage /> },
-  { path: '/disclosure', element: <DisclosurePage /> },
-  { path: '/p/:slug', element: <ContentPage /> },
-]
-
-/** The route table for both bare and locale-prefixed paths. */
-function AppRoutes() {
-  const { t } = useI18n()
-
-  const routes = useMemo(() => {
-    const built: { key: string; path: string; element: ReactNode }[] = []
-
-    // Default locale: no prefix.
-    for (const def of ROUTE_DEFS) {
-      built.push({ key: `bare${def.path}`, path: def.path, element: def.element })
-    }
-
-    // Other locales: prefixed, e.g. `/de/reviews`.
-    for (const code of LOCALE_CODES) {
-      if (code === 'en') continue
-      for (const def of ROUTE_DEFS) {
-        const path = def.path === '/' ? `/${code}` : `/${code}${def.path}`
-        built.push({ key: `${code}${def.path}`, path, element: def.element })
-      }
-    }
-
-    return built
-  }, [])
-
-  return (
-    <ErrorBoundary>
-      <Suspense fallback={<Loading label={t('state.loadingPage')} />}>
-        <Routes>
-          {routes.map((r) => (
-            <Route key={r.key} path={r.path} element={r.element} />
-          ))}
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </Suspense>
-    </ErrorBoundary>
-  )
-}
-
-/**
  * App shell.
  *
- * Static site: every page renders from bundled data. There is no API call and no
- * chat panel — the Python backend in `infovinci-serve` is kept in the repo for
- * later, but the UI does not depend on it.
+ * Static site: every page renders from bundled data. Vike matches the URL and
+ * passes the page in as `children`.
  */
-function AppShell() {
+function AppShell({ children }: { children: ReactNode }) {
   const { theme, setTheme } = useTheme()
   const { t, localizedPath, pathWithoutLocale } = useI18n()
   useScrollToTop()
@@ -152,7 +69,33 @@ function AppShell() {
 
   const navClass = (active: boolean) =>
     `app__header-nav-link${active ? ' app__header-nav-link--active' : ''}`
-  const navLinkClass = ({ isActive }: { isActive: boolean }) => navClass(isActive)
+
+  const tabs = [
+    {
+      to: '/',
+      label: t('nav.home'),
+      active: pathWithoutLocale === '/',
+      icon: <NavTabIcon id="home" />,
+    },
+    {
+      to: '/reviews',
+      label: t('review.reviews'),
+      active: reviewsActive,
+      icon: <NavTabIcon id="reviews" />,
+    },
+    {
+      to: '/posts',
+      label: t('nav.learn'),
+      active: guidesActive,
+      icon: <NavTabIcon id="guides" />,
+    },
+    {
+      to: '/about',
+      label: t('nav.about'),
+      active: pathWithoutLocale === '/about',
+      icon: <NavTabIcon id="about" />,
+    },
+  ]
 
   return (
     <div className="app">
@@ -163,32 +106,23 @@ function AppShell() {
       <header className="app__header">
         <div className="app__header-bar">
           <div className="app__header-brand">
-            <NavLink to={localizedPath('/')} className="app__title-link">
+            <Link to={localizedPath('/')} className="app__title-link">
+              <FooterMark className="app__brand-mark" />
               <p className="app__title">Infovinci</p>
-            </NavLink>
+            </Link>
           </div>
           <nav className="app__header-nav" aria-label="Primary navigation">
-            <NavLink to={localizedPath('/')} end className={navLinkClass}>
-              {t('nav.home')}
-            </NavLink>
-            <NavLink
-              to={localizedPath('/reviews')}
-              end
-              className={navClass(reviewsActive)}
-              aria-current={reviewsActive ? 'page' : undefined}
-            >
-              {t('review.reviews')}
-            </NavLink>
-            <NavLink
-              to={localizedPath('/posts')}
-              className={navClass(guidesActive)}
-              aria-current={guidesActive ? 'page' : undefined}
-            >
-              {t('nav.learn')}
-            </NavLink>
-            <NavLink to={localizedPath('/about')} className={navLinkClass}>
-              {t('nav.about')}
-            </NavLink>
+            {tabs.map((tab) => (
+              <Link
+                key={tab.to}
+                to={localizedPath(tab.to)}
+                className={navClass(tab.active)}
+                aria-current={tab.active ? 'page' : undefined}
+              >
+                <span className="app__tab-icon">{tab.icon}</span>
+                <span className="app__tab-label">{tab.label}</span>
+              </Link>
+            ))}
           </nav>
           <div className="app__header-rail">
             <LanguageSwitcher />
@@ -199,7 +133,9 @@ function AppShell() {
 
       <div className="app__content">
         <main className="app__main" id="main">
-          <AppRoutes />
+          <ErrorBoundary>
+            <Suspense fallback={<Loading label={t('state.loadingPage')} />}>{children}</Suspense>
+          </ErrorBoundary>
         </main>
       </div>
 
@@ -208,10 +144,16 @@ function AppShell() {
   )
 }
 
-export default function App() {
+export default function App({
+  initialLocale,
+  children,
+}: {
+  initialLocale?: LocaleCode
+  children: ReactNode
+}) {
   return (
-    <I18nProvider>
-      <AppShell />
+    <I18nProvider initialLocale={initialLocale}>
+      <AppShell>{children}</AppShell>
     </I18nProvider>
   )
 }

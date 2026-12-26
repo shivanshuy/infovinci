@@ -56,7 +56,7 @@
 }
 
 .app__title {
-  font-size: 1.1875rem; /* 19px, matching .iv-brand */
+  font-size: 1.75rem;
 }
 
 .app__header-nav {
@@ -119,7 +119,7 @@
 @media (min-width: 960px) {
   .landing__sidebar {
     padding-right: 0;
-    border-right: 1px solid var(--border);
+    border-right: none;
   }
 }
 

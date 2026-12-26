@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom'
+import { useParams } from '../routing/router'
 import { Seo } from '../seo/Seo'
 import { breadcrumbJsonLd, graph } from '../seo/jsonLd'
 import { LocaleBreadcrumbs, LocaleLink } from '../ui/LocaleLink'

@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build"
+  publish = "dist/client"
+
+# Vike writes dist/client/<path>/index.html. Netlify serves that file for the
+# directory URL. Do not add a catch-all rewrite to /index.html — that would
+# hide the prerendered pages.

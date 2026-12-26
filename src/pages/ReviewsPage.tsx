@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useParams, useSearchParams } from 'react-router-dom'
+import { useParams, useSearchParams } from '../routing/router'
 import { Seo } from '../seo/Seo'
 import { LocaleLink, LocaleBreadcrumbs } from '../ui/LocaleLink'
 import { ReviewBlock, StarRating } from '../ui/Review'
@@ -7,7 +7,7 @@ import { PriceTable } from '../affiliate/PriceTable'
 import { CostCalculator } from '../affiliate/CostCalculator'
 import { AffiliateLink } from '../affiliate/AffiliateLink'
 import { FeatureBlock, PanelGroup, PanelList } from '../ui/SplitLayout'
-import { providerScene } from '../ui/playful'
+import { PickScene, providerScene } from '../ui/playful'
 import { HeroBlock, FeedSearch } from '../ui/HeroBlock'
 import { CategoryFilter } from '../ui/CategoryFilter'
 import { SITE_URL } from '../seo/Seo'
@@ -81,6 +81,12 @@ export function ReviewsPage() {
 
   const live = populatedCategories()
 
+  // The top band shows the newest review in view, not a general intro.
+  const featuredPool = activeCat ? reviewsInCategory(activeCat) : REVIEWS
+  const featured = [...featuredPool].sort((a, b) =>
+    b.reviewedOn.localeCompare(a.reviewedOn),
+  )[0]
+
   // Everything narrowed by the active category and use case.
   const pool = useMemo(() => {
     let items = activeCat ? reviewsInCategory(activeCat) : reviewsByScore()
@@ -151,13 +157,37 @@ export function ReviewsPage() {
           </aside>
 
           <div className="landing__feed">
-            <HeroBlock
-              eyebrow={t('common.reviewed', { date: lastReviewed() })}
-              title={t('page.reviews.title')}
-              verdict={t('page.reviews.lead')}
-              showDisclosure={false}
-            />
+            <section className="play-guide-hero" aria-labelledby="reviews-title">
+              <div className="play-guide-hero__copy">
+                <p className="play-hero__eyebrow">
+                  {featured
+                    ? `${t('listing.latestReview')} · ${t('common.reviewed', { date: featured.reviewedOn })}`
+                    : t('common.reviewed', { date: lastReviewed() })}
+                </p>
+                <h1 className="play-guide-hero__title" id="reviews-title">
+                  {featured ? (
+                    <LocaleLink to={`/review/${featured.slug}`}>{featured.subject}</LocaleLink>
+                  ) : (
+                    t('page.reviews.title')
+                  )}
+                </h1>
+                <p className="play-guide-hero__lead">
+                  {featured ? featured.summary : t('page.reviews.lead')}
+                </p>
+              </div>
+              <div className="play-guide-hero__art">
+                {featured ? (
+                  (() => {
+                    const Scene = providerScene(featured.providerSlug)
+                    return <Scene className="play-art play-art--guide-hero" />
+                  })()
+                ) : (
+                  <PickScene className="play-art play-art--guide-hero" />
+                )}
+              </div>
+            </section>
 
+            <section className="feed-section">
             <SectionTitle>
               {activeCat
                 ? t('review.allInCategory', {
@@ -203,6 +233,7 @@ export function ReviewsPage() {
                 ))}
               </Grid>
             )}
+            </section>
 
             {activeCat && (
               <LocaleLink
@@ -235,17 +266,12 @@ function ReviewTile({ review, rank }: { review: Review; rank?: number }) {
           return <Scene className="play-art play-art--review" />
         })()}
       </div>
-      <p className="play-review__nick">{review.nickname}</p>
       <div className="aff-card__head">
         {rank != null ? (
           <span className="aff-card__rank">{String(rank + 1).padStart(2, '0')}</span>
         ) : (
-          <span className="aff-card__kind">{cat?.kicker}</span>
+          <span className="aff-card__kind">{cat?.label ?? cat?.kicker}</span>
         )}
-        <span className="aff-card__score">
-          {review.score.toFixed(1)}
-          <em>/5</em>
-        </span>
       </div>
       <h3 className="aff-card__title">
         <LocaleLink to={`/review/${review.slug}`}>{review.subject}</LocaleLink>
@@ -449,6 +475,7 @@ export function ReviewCategoryPage() {
               </>
             )}
 
+            <section className="feed-section">
             <SectionTitle>
               {t('review.allInCategory', { label: meta.label })}
             </SectionTitle>
@@ -491,6 +518,7 @@ export function ReviewCategoryPage() {
             ) : (
               <Prose>{t('category.empty')}</Prose>
             )}
+            </section>
           </div>
         </div>
       </div>
@@ -672,6 +700,7 @@ export function ReviewPage() {
               }))}
             />
 
+            <section className="feed-section">
             <SectionTitle>{t('review.otherReviews')}</SectionTitle>
             <Grid min="15rem">
               {reviewsByScore()
@@ -680,6 +709,7 @@ export function ReviewPage() {
                   <ReviewTile key={r.slug} review={r} />
                 ))}
             </Grid>
+            </section>
           </div>
         </div>
       </div>
