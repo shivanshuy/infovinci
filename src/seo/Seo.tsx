@@ -1,27 +1,33 @@
 import { useEffect } from 'react'
+import { useConfig } from 'vike-react/useConfig'
 import { useI18n } from '../i18n/I18nProvider'
 import { LOCALES, DEFAULT_LOCALE, type LocaleCode } from '../i18n/locales'
 
 /**
  * Per-route document metadata, locale-aware.
  *
- * Renders real `<title>`, `<meta>`, and `<link>` elements instead of mutating
- * `document.head` in an effect. React 19 hoists these into `<head>` during
- * render, on the server and in the browser alike, which means:
+ * The tags have to reach `<head>` in the *served* HTML, because crawlers and
+ * social scrapers read the file before any JavaScript runs. React 19 hoists
+ * `<title>` and `<meta>` when it renders in the browser, but `renderToString`
+ * — which Vike uses for prerendering — does not hoist: anything returned here
+ * would be serialized inside `<div id="root">`, in the body. Google tolerates a
+ * body title, but it is not the documented contract, and `<link rel=canonical>`
+ * in the body is ignored outright.
  *
- *   1. A prerendered page ships its metadata in the served HTML, so crawlers
- *      and social scrapers that never execute JavaScript still see it.
- *   2. A client-side navigation updates the same tags through React, so the
- *      two paths cannot drift apart.
+ * So the tags are registered through Vike's `Head` config, which Vike renders
+ * into `<head>`. Title and description go through `title`/`description`, which
+ * vike-react already emits in `<head>` and re-applies on client navigation.
  *
- * Emits a canonical for the current locale plus `hreflang` alternates for every
- * supported language, so search engines serve the right language to the right
- * reader instead of treating translations as duplicate content.
+ * Client-side navigation is the second path: Vike renders `<head>` once, so a
+ * later route must patch the tags itself. `applyHeadTags` upserts exactly the
+ * tags this route wants and deletes the ones it no longer wants, which keeps
+ * canonicals and `hreflang` alternates from stacking up as a visitor moves
+ * around the site.
  */
 export type SeoProps = {
   title: string
   description: string
-  /** Path without a locale prefix, e.g. `/products`. */
+  /** Path without a locale prefix, e.g. `/reviews`. */
   path: string
   /** Optional JSON-LD object. */
   jsonLd?: Record<string, unknown> | null
@@ -62,48 +68,103 @@ function socialImage(image: string | undefined): string {
   return image.startsWith('http') ? image : `${SITE_URL}${image}`
 }
 
+type HeadTag = {
+  tag: 'meta' | 'link' | 'script'
+  attrs: Record<string, string>
+  content?: string
+}
+
 /**
- * Removes head tags left behind by the previous route.
- *
- * React 19 hoists `<title>`, `<meta>`, and `<link>` into `<head>` during render,
- * which is what makes prerendering work. On a client-side navigation it appends
- * the new route's tags but does not retire the old ones, so a visitor who moves
- * from a guide to an index ends up with two `<title>` elements and two
- * canonicals. Browsers use the first, which would be the stale one.
- *
- * Rather than trusting removal to the framework, each tag is checked against
- * what this render expects and any leftover is deleted. The function is
- * idempotent: running it twice changes nothing.
+ * Stable key for a tag: two tags with the same key describe the same slot, so
+ * the newer value replaces the older one instead of sitting beside it.
  */
-function reconcileHead(expected: {
-  title: string
-  description: string
-  canonical: string
-  alternates: Set<string>
-  metas: Map<string, string>
-}) {
-  for (const el of document.head.querySelectorAll('title')) {
-    if (el.textContent !== expected.title) el.remove()
+function tagKey(tag: HeadTag): string {
+  if (tag.tag === 'link') {
+    const rel = tag.attrs.rel ?? ''
+    if (rel === 'alternate') return `link:alternate:${tag.attrs.hreflang ?? ''}`
+    return `link:${rel}`
+  }
+  if (tag.tag === 'meta') return `meta:${tag.attrs.name ?? tag.attrs.property ?? ''}`
+  return 'script:jsonld'
+}
+
+/**
+ * Elements this component owns. Anything else in `<head>` is left alone.
+ *
+ * `og:title` and `og:description` are deliberately absent: vike-react emits
+ * them from the `title`/`description` config and re-applies them on navigation,
+ * so claiming them here would produce two of each.
+ */
+const MANAGED = [
+  'link[rel="canonical"]',
+  'link[rel="alternate"][hreflang]',
+  'meta[name="robots"]',
+  'meta[property="og:type"]',
+  'meta[property="og:site_name"]',
+  'meta[property="og:url"]',
+  'meta[property="og:locale"]',
+  'meta[property="og:image"]',
+  'meta[property="og:image:width"]',
+  'meta[property="og:image:height"]',
+  'meta[property="article:published_time"]',
+  'meta[name^="twitter:"]',
+  'script[data-seo-jsonld]',
+].join(', ')
+
+function keyOfElement(el: Element): string {
+  if (el.tagName === 'SCRIPT') return 'script:jsonld'
+  if (el.tagName === 'LINK') {
+    const rel = el.getAttribute('rel') ?? ''
+    if (rel === 'alternate') return `link:alternate:${el.getAttribute('hreflang') ?? ''}`
+    return `link:${rel}`
+  }
+  return `meta:${el.getAttribute('name') ?? el.getAttribute('property') ?? ''}`
+}
+
+/**
+ * Makes `<head>` match `tags`.
+ *
+ * Idempotent, so running it twice — or after a route change — converges on the
+ * same document. Removing first means a stale canonical from the previous route
+ * cannot survive next to the new one.
+ */
+function applyHeadTags(tags: HeadTag[]) {
+  const head = document.head
+  const wanted = new Map(tags.map((tag) => [tagKey(tag), tag]))
+
+  const existing = new Map<string, Element>()
+  for (const el of head.querySelectorAll(MANAGED)) {
+    const key = keyOfElement(el)
+    // A duplicate can only come from an earlier render that already placed this
+    // slot; keep the first and drop the rest.
+    if (existing.has(key) || !wanted.has(key)) {
+      el.remove()
+      continue
+    }
+    existing.set(key, el)
   }
 
-  for (const el of document.head.querySelectorAll<HTMLMetaElement>('meta[name="description"]')) {
-    if (el.content !== expected.description) el.remove()
+  for (const [key, tag] of wanted) {
+    const node = existing.get(key) ?? head.appendChild(document.createElement(tag.tag))
+    for (const [name, value] of Object.entries(tag.attrs)) node.setAttribute(name, value)
+    if (tag.tag === 'script') node.textContent = tag.content ?? ''
+    else if (tag.content !== undefined) node.setAttribute('content', tag.content)
   }
+}
 
-  for (const el of document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')) {
-    if (el.getAttribute('href') !== expected.canonical) el.remove()
+/** Renders a tag for Vike's `Head` config, which is serialized into `<head>`. */
+function renderTag(tag: HeadTag, key: string) {
+  if (tag.tag === 'script') {
+    return (
+      <script
+        key={key}
+        type="application/ld+json"
+        data-seo-jsonld="true"
+        dangerouslySetInnerHTML={{ __html: tag.content ?? '' }}
+      />
+    )
   }
-
-  for (const el of document.head.querySelectorAll<HTMLLinkElement>('link[rel="alternate"]')) {
-    const href = el.getAttribute('href') ?? ''
-    if (!expected.alternates.has(href)) el.remove()
-  }
-
-  for (const el of document.head.querySelectorAll<HTMLMetaElement>('meta[name], meta[property]')) {
-    const key = el.getAttribute('name') ?? el.getAttribute('property') ?? ''
-    const want = expected.metas.get(key)
-    if (want !== undefined && el.content !== want) el.remove()
-  }
+  return <tag.tag key={key} {...tag.attrs} {...(tag.content !== undefined ? { content: tag.content } : {})} />
 }
 
 export function Seo({
@@ -117,83 +178,70 @@ export function Seo({
   noIndex,
 }: SeoProps) {
   const { locale, localeMeta } = useI18n()
+  const config = useConfig()
 
   const fullTitle = documentTitle(title)
   const url = localeUrl(path, locale)
   const ogImage = socialImage(image)
   const robots = noIndex ? 'noindex,follow' : 'index,follow,max-image-preview:large'
 
-  // After the browser has painted, retire any head tag belonging to the route we
-  // just left. Declared before the early return so the hook order is stable.
+  const tags: HeadTag[] = [
+    { tag: 'link', attrs: { rel: 'canonical', href: url } },
+
+    // One alternate per locale, plus x-default for the unprefixed form.
+    ...LOCALES.map((l) => ({
+      tag: 'link' as const,
+      attrs: {
+        rel: 'alternate',
+        hreflang: l.htmlLang,
+        href: localeUrl(path, l.code),
+      },
+    })),
+    {
+      tag: 'link',
+      attrs: { rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}${path}` },
+    },
+
+    // Filtered or missing pages must not be indexed, or they compete with the
+    // canonical page for the same query.
+    { tag: 'meta', attrs: { name: 'robots' }, content: robots },
+
+    { tag: 'meta', attrs: { property: 'og:type' }, content: type },
+    { tag: 'meta', attrs: { property: 'og:site_name' }, content: SITE_NAME },
+    { tag: 'meta', attrs: { property: 'og:url' }, content: url },
+    { tag: 'meta', attrs: { property: 'og:locale' }, content: localeMeta.htmlLang },
+    { tag: 'meta', attrs: { property: 'og:image' }, content: ogImage },
+    { tag: 'meta', attrs: { property: 'og:image:width' }, content: '512' },
+    { tag: 'meta', attrs: { property: 'og:image:height' }, content: '512' },
+    ...(type === 'article' && publishedTime
+      ? [{ tag: 'meta' as const, attrs: { property: 'article:published_time' }, content: publishedTime }]
+      : []),
+
+    { tag: 'meta', attrs: { name: 'twitter:card' }, content: 'summary_large_image' },
+    { tag: 'meta', attrs: { name: 'twitter:title' }, content: fullTitle },
+    { tag: 'meta', attrs: { name: 'twitter:description' }, content: description },
+    { tag: 'meta', attrs: { name: 'twitter:image' }, content: ogImage },
+
+    ...(jsonLd
+      ? [{ tag: 'script' as const, attrs: { type: 'application/ld+json' }, content: JSON.stringify(jsonLd) }]
+      : []),
+  ]
+
+  // `title`, `description`, `og:title`, and `og:description` are emitted by
+  // vike-react in `<head>`, and re-applied through `document.title` on
+  // navigation. Registering them here as well would duplicate all four.
+  config({
+    title: fullTitle,
+    description,
+    Head: tags.map((tag, index) => renderTag(tag, `seo-${index}`)),
+  })
+
+  // The keys alone decide what belongs here, so the effect only reruns when the
+  // set of slots or a value actually changes.
+  const signature = JSON.stringify(tags)
   useEffect(() => {
-    reconcileHead({
-      title: fullTitle,
-      description,
-      canonical: url,
-      alternates: new Set(LOCALES.map((l) => localeUrl(path, l.code))),
-      metas: new Map([
-        ['description', description],
-        ['robots', robots],
-        ['og:title', fullTitle],
-        ['og:description', description],
-        ['og:url', url],
-        ['og:image', ogImage],
-        ['twitter:title', fullTitle],
-        ['twitter:description', description],
-        ['twitter:image', ogImage],
-      ]),
-    })
-  }, [fullTitle, description, url, ogImage, robots, path])
+    applyHeadTags(JSON.parse(signature) as HeadTag[])
+  }, [signature])
 
-  return (
-    <>
-      <title>{fullTitle}</title>
-      <meta name="description" content={description} />
-      <link rel="canonical" href={url} />
-
-      {/* One alternate per locale, plus x-default for the unprefixed form. */}
-      {LOCALES.map((l) => (
-        <link
-          key={`alt-${l.code}`}
-          rel="alternate"
-          hrefLang={l.htmlLang}
-          href={localeUrl(path, l.code)}
-        />
-      ))}
-      <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}${path}`} />
-
-      {/* Filtered or missing pages must not be indexed, or they compete with
-          the canonical page for the same query. */}
-      <meta name="robots" content={robots} />
-
-      <meta property="og:type" content={type} />
-      <meta property="og:site_name" content={SITE_NAME} />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
-      <meta property="og:url" content={url} />
-      <meta property="og:locale" content={localeMeta.htmlLang} />
-      <meta property="og:image" content={ogImage} />
-      <meta property="og:image:width" content="512" />
-      <meta property="og:image:height" content="512" />
-      {type === 'article' && publishedTime ? (
-        <meta property="article:published_time" content={publishedTime} />
-      ) : null}
-
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={ogImage} />
-
-      {/* Structured data. A `<script type="application/ld+json">` stays where
-          it is rendered, which is valid — search engines read JSON-LD anywhere
-          in the document. Rendering it as an element means it unmounts cleanly
-          on navigation instead of needing manual removal. */}
-      {jsonLd ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      ) : null}
-    </>
-  )
+  return null
 }
