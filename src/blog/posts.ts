@@ -1,6 +1,9 @@
 import { v5 as uuidv5 } from 'uuid'
 import type { RichArticleDoc } from '../article/types'
 import { BUNDLED_ARTICLES } from '../article/registry'
+import { CONTENT_GUIDES } from '../content/load'
+import type { ContentGuide } from '../content/types'
+import { rememberGuideCategory } from '../data/guideCategories'
 
 /** Namespace UUID for deterministic ids for bundled posts (optional offline fallback). */
 export const STATIC_POST_ID_NAMESPACE = 'a8f5f167-f44e-4c55-9b8d-3c8e2f1a9b0c'
@@ -18,6 +21,12 @@ export type BlogPost = {
   imageVariant: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
   /** Structured long-form content (blocks: text, code, images, …). */
   richDoc?: RichArticleDoc
+  seoTitle?: string
+  seoDescription?: string
+  seoImage?: string
+  offerId?: string
+  relatedReviewSlug?: string
+  guideCategory?: string
 }
 
 function summarizeArticle(doc: RichArticleDoc): string {
@@ -60,6 +69,41 @@ export const POSTS: BlogPost[] = BUNDLED_ARTICLES.map(({ slug, dateISO, category
     slug === 'edge-stack' ? 5 : slug === 'pii-in-agents' ? 7 : slug === 'a2a' ? 8 : slug === 'a2ui' ? 9 : variantForSlug(slug),
   richDoc: doc,
 }))
+
+function guideToDoc(guide: ContentGuide): RichArticleDoc {
+  return {
+    header: guide.title,
+    text: guide.summary,
+    contents: guide.sections.flatMap((section) => [
+      { type: 'subHeader' as const, text: section.heading },
+      { type: 'text' as const, text: section.body },
+    ]),
+  }
+}
+
+POSTS.push(
+  ...CONTENT_GUIDES.map((guide) => ({
+    id: stablePostIdFromSlug(guide.slug),
+    slug: guide.slug,
+    title: guide.title,
+    dateISO: guide.dateISO,
+    category: 'Guide',
+    summary: guide.summary,
+    body: '',
+    imageVariant: variantForSlug(guide.slug),
+    richDoc: guideToDoc(guide),
+    seoTitle: guide.seoTitle,
+    seoDescription: guide.seoDescription,
+    seoImage: guide.seoImage,
+    offerId: guide.offerId,
+    relatedReviewSlug: guide.relatedReviewSlug,
+    guideCategory: guide.category,
+  })),
+)
+
+for (const guide of CONTENT_GUIDES) {
+  rememberGuideCategory(guide.slug, guide.category)
+}
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
   return POSTS.find((p) => p.slug === slug)

@@ -79,14 +79,18 @@
   height: 1.9rem;
 }
 
-.lang__trigger {
+.lang__trigger,
+.theme-switch__trigger {
   height: 1.9rem;
+  font-family: var(--sans);
   font-size: 0.59375rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   min-height: 0;
 }
 
-.theme-switch__trigger,
 .theme-switch__current {
+  font-family: var(--sans);
   font-size: 0.59375rem;
 }
 
@@ -824,40 +828,10 @@
   font-size: 0.6875rem;
 }
 
-/* —— Footer —— */
-
-.landing-footer {
-  margin-top: 18px;
-}
-
-.landing-footer__cols {
-  gap: 14px;
-  padding: 14px 0 12px;
-}
-
-.landing-footer__col-title {
-  font-size: 0.59375rem;
-  margin-bottom: 5px;
-}
-
-.landing-footer__links {
-  font-size: 0.6875rem;
-  line-height: 1.45;
-}
-
-.landing-footer__links li + li {
-  margin-top: 3px;
-}
-
-.landing-footer__blurb {
-  font-size: 0.6875rem;
-  line-height: 1.45;
-}
-
-.landing-footer__copy {
-  padding: 8px 0 6px;
-  font-size: 0.59375rem;
-}
+/* —— Footer ——
+ * Compact mockup sizes are skipped here. The playful brand band lives in
+ * home.css and polish.css, which restore readable type on the accent field.
+ */
 
 /* —— Feedback surfaces —— */
 

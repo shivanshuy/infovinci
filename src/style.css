@@ -382,16 +382,17 @@ button.app__header-nav-link {
   align-items: center;
   gap: 0.35rem;
   height: 1.9rem;
-  padding: 0 0.5rem;
+  padding: 0 0.65rem;
   border: 1px solid var(--border-strong);
-  border-radius: 4px;
+  border-radius: 2px;
   background: var(--control-on-chrome-bg);
   color: var(--header-fg);
   cursor: pointer;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .theme-switch__trigger:hover {
@@ -425,7 +426,7 @@ button.app__header-nav-link {
 }
 
 .theme-switch__swatch--black-hole {
-  background: #f59e0b;
+  background: #ee701e;
   border-color: rgba(255, 255, 255, 0.28);
 }
 
@@ -459,8 +460,11 @@ button.app__header-nav-link {
   background: transparent;
   color: var(--fg);
   cursor: pointer;
-  font: inherit;
+  font-family: var(--sans);
   font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   text-align: left;
 }
 

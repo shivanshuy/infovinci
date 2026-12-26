@@ -112,6 +112,11 @@ export function categoryForGuide(slug: string): GuideCategory | null {
   return id ? GUIDE_CATEGORIES_BY_ID[id] : null
 }
 
+/** Content guides carry their category on the file, so the map above stays optional. */
+export function rememberGuideCategory(slug: string, id: GuideCategoryId) {
+  GUIDE_CATEGORY_BY_SLUG[slug] = id
+}
+
 /** Guides in a category, in the order given by the caller's slug list. */
 export function guidesInCategory(slugs: string[], id: GuideCategoryId): string[] {
   return slugs.filter((s) => GUIDE_CATEGORY_BY_SLUG[s] === id)

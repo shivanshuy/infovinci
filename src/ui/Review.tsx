@@ -109,7 +109,7 @@ export function ReviewBlock({ review }: { review: Review }) {
           ] as const
         ).map(([key, label]) => (
           <div className="ui-review__scoreRow" key={key}>
-            <dt>{label}</dt>
+            <dt>{review.scoreLabels?.[key] ?? label}</dt>
             <dd>
               <StarRating score={review.scores[key]} size="small" />
             </dd>

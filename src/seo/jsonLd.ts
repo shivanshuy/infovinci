@@ -25,7 +25,7 @@ export function organizationJsonLd() {
     url: SITE_URL,
     logo: `${SITE_URL}/logo512.png`,
     description:
-      'Independent comparison of GPU cloud pricing, with hands-on reviews of the providers.',
+      'Independent reviews of tech products and gadgets, with guides that explain the tech.',
     sameAs: [],
   }
 }

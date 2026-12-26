@@ -7,6 +7,7 @@ import './ui/ui.css'
 import './ui/feedback.css'
 import './affiliate/affiliate.css'
 import './pages/home.css'
+import './pages/content.css'
 import './mockup.css'
 /* Crisp mockup scale, flat glass tiles, no gradient washes. */
 import './polish.css'

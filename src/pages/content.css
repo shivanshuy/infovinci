@@ -1,0 +1,88 @@
+/* Engagement and content-template pieces. Loaded with the rest of the page CSS. */
+
+.engage-share,
+.engage-offer,
+.engage-toc,
+.engage-related {
+  margin: 0.85rem 0 1rem;
+}
+
+.engage-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.engage-share__label,
+.engage-offer__kicker,
+.engage-toc__title,
+.engage-readtime {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.engage-share__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.engage-share__btn:hover,
+.engage-share__btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.engage-offer {
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.engage-offer__name {
+  margin: 0.25rem 0 0.65rem;
+  font-weight: 700;
+}
+
+.engage-toc ol,
+.engage-related ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.engage-toc a,
+.engage-related a {
+  color: var(--fg);
+}
+
+.engage-section-title {
+  margin: 1rem 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.engage-readtime {
+  margin: 0.35rem 0 0.2rem;
+}
+
+@media (max-width: 860px) {
+  .engage-share__btn {
+    min-height: 2.5rem;
+  }
+}

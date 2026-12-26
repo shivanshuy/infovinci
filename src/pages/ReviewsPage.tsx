@@ -7,6 +7,7 @@ import { PriceTable } from '../affiliate/PriceTable'
 import { CostCalculator } from '../affiliate/CostCalculator'
 import { AffiliateLink } from '../affiliate/AffiliateLink'
 import { FeatureBlock, PanelGroup, PanelList } from '../ui/SplitLayout'
+import { providerScene } from '../ui/playful'
 import { HeroBlock, FeedSearch } from '../ui/HeroBlock'
 import { CategoryFilter } from '../ui/CategoryFilter'
 import { SITE_URL } from '../seo/Seo'
@@ -24,22 +25,27 @@ import {
   SpecList,
 } from '../ui'
 import { useI18n } from '../i18n/I18nProvider'
+import { NoResults } from '../ui/Feedback'
 import {
   REVIEW_CATEGORIES_BY_ID,
   isReviewCategoryId,
-  liveCategories,
 } from '../data/reviewCategories'
 import {
   REVIEWS,
   REVIEWS_BY_SLUG,
   REVIEW_USE_CASES_BY_ID,
   activeUseCases,
+  lastReviewed,
+  populatedCategories,
   reviewsByScore,
   reviewsInCategory,
   type Review,
   type ReviewUseCaseId,
 } from '../data/reviews'
-import { PROVIDERS_BY_SLUG, lastVerified } from '../data/providers'
+import { seoFrom } from '../content/seo'
+import { ShareBar, OfferBox, RelatedLinks } from '../ui/Engage'
+import { getPostBySlug } from '../blog/posts'
+import { PROVIDERS_BY_SLUG } from '../data/providers'
 
 /**
  * Review architecture.
@@ -73,7 +79,7 @@ export function ReviewsPage() {
 
   const query = params.get('q') ?? ''
 
-  const live = liveCategories()
+  const live = populatedCategories()
 
   // Everything narrowed by the active category and use case.
   const pool = useMemo(() => {
@@ -109,6 +115,7 @@ export function ReviewsPage() {
         title={t('page.reviews.title')}
         description={t('page.reviews.lead')}
         path="/reviews"
+        noIndex={Boolean(query.trim() || activeCat || activeUse)}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
@@ -141,31 +148,11 @@ export function ReviewsPage() {
               />
             </PanelGroup>
 
-            <PanelGroup title={t('review.byUseCase')}>
-              <PanelList
-                items={[
-                  {
-                    id: 'any',
-                    label: t('category.all'),
-                    active: activeUse === null,
-                    onSelect: () => setParam('use', null),
-                  },
-                  ...activeUseCases().map((c) => ({
-                    id: c.id,
-                    label: t(`home.use.${c.id}`),
-                    count: REVIEWS.filter((r) => r.useCases.includes(c.id)).length,
-                    active: activeUse === c.id,
-                    onSelect: () => setParam('use', c.id),
-                  })),
-                ]}
-              />
-            </PanelGroup>
-
           </aside>
 
           <div className="landing__feed">
             <HeroBlock
-              eyebrow={t('common.verified', { date: lastVerified() })}
+              eyebrow={t('common.reviewed', { date: lastReviewed() })}
               title={t('page.reviews.title')}
               verdict={t('page.reviews.lead')}
               showDisclosure={false}
@@ -204,7 +191,11 @@ export function ReviewsPage() {
             />
 
             {pool.length === 0 ? (
-              <Prose>{t('category.empty')}</Prose>
+              query.trim() ? (
+                <NoResults query={query.trim()} onClear={() => updateQuery('')} />
+              ) : (
+                <Prose>{t('category.empty')}</Prose>
+              )
             ) : (
               <Grid min="15rem">
                 {pool.map((r) => (
@@ -237,7 +228,14 @@ function ReviewTile({ review, rank }: { review: Review; rank?: number }) {
   const isTop = rank === 0
 
   return (
-    <Card as="section" className={isTop ? 'ui-card--best' : undefined}>
+    <Card as="section" accent={false} className={`play-review${isTop ? ' ui-card--best' : ''}`}>
+      <div className={`play-review__art play-review__art--${review.providerSlug}`}>
+        {(() => {
+          const Scene = providerScene(review.providerSlug)
+          return <Scene className="play-art play-art--review" />
+        })()}
+      </div>
+      <p className="play-review__nick">{review.nickname}</p>
       <div className="aff-card__head">
         {rank != null ? (
           <span className="aff-card__rank">{String(rank + 1).padStart(2, '0')}</span>
@@ -259,11 +257,11 @@ function ReviewTile({ review, rank }: { review: Review; rank?: number }) {
       <p className="aff-card__meta">
         {review.testedHours != null
           ? t('review.tested', { hours: review.testedHours })
-          : t('review.untested')}
+          : t('review.reviewedOn', { date: review.reviewedOn })}
       </p>
       <LocaleLink
         to={`/review/${review.slug}`}
-        className={isTop ? 'aff-cta' : 'aff-cta aff-cta--ghost'}
+        className="aff-cta aff-cta--ghost"
       >
         {t('review.readFull')}
       </LocaleLink>
@@ -354,6 +352,7 @@ export function ReviewCategoryPage() {
         title={`${meta.label} — ${t('review.reviews')}`}
         description={meta.blurb}
         path={`/reviews/${category}`}
+        noIndex={inCategory.length === 0 || Boolean(query.trim() || activeUse)}
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'ItemList',
@@ -382,31 +381,31 @@ export function ReviewCategoryPage() {
               />
             </PanelGroup>
 
-            {/* The use-case axis belongs here, on a hub where the reader is
-                choosing between products — not on the top-level index. */}
-            <PanelGroup title={t('review.byUseCase')}>
-              <PanelList
-                items={[
-                  {
-                    id: 'any',
-                    label: t('category.all'),
-                    active: activeUse === null,
-                    onSelect: () => setParam('use', null),
-                  },
-                  ...useCasesHere.map((c) => ({
-                    id: c.id,
-                    label: t(`home.use.${c.id}`),
-                    count: inCategory.filter((r) => r.useCases.includes(c.id)).length,
-                    active: activeUse === c.id,
-                    onSelect: () => setParam('use', c.id),
-                  })),
-                ]}
-              />
-            </PanelGroup>
+            {useCasesHere.length > 0 && (
+              <PanelGroup title={t('review.byUseCase')}>
+                <PanelList
+                  items={[
+                    {
+                      id: 'any',
+                      label: t('category.all'),
+                      active: activeUse === null,
+                      onSelect: () => setParam('use', null),
+                    },
+                    ...useCasesHere.map((c) => ({
+                      id: c.id,
+                      label: t(`home.use.${c.id}`),
+                      count: inCategory.filter((r) => r.useCases.includes(c.id)).length,
+                      active: activeUse === c.id,
+                      onSelect: () => setParam('use', c.id),
+                    })),
+                  ]}
+                />
+              </PanelGroup>
+            )}
 
             <PanelGroup title={t('review.reviews')}>
               <PanelList
-                items={liveCategories().map((c) => ({
+                items={populatedCategories().map((c) => ({
                   id: c.id,
                   label: c.label,
                   count: reviewsInCategory(c.id).length,
@@ -419,7 +418,7 @@ export function ReviewCategoryPage() {
 
           <div className="landing__feed">
             <HeroBlock
-              eyebrow={`${meta.kicker} · ${t('common.verified', { date: lastVerified() })}`}
+              eyebrow={`${meta.kicker} · ${t('common.reviewed', { date: lastReviewed() })}`}
               title={meta.label}
               verdict={meta.blurb}
             />
@@ -485,6 +484,10 @@ export function ReviewCategoryPage() {
                   <ReviewTile key={r.slug} review={r} rank={i} />
                 ))}
               </Grid>
+            ) : query.trim() ? (
+              <NoResults query={query.trim()} onClear={() => updateQuery('')} />
+            ) : inCategory.length === 0 ? (
+              <Prose>{t('review.comingSoonBody')}</Prose>
             ) : (
               <Prose>{t('category.empty')}</Prose>
             )}
@@ -527,6 +530,13 @@ export function ReviewPage() {
   const provider = review.providerSlug
     ? PROVIDERS_BY_SLUG[review.providerSlug]
     : undefined
+  const seo = seoFrom(review, {
+    title: `${review.subject} review`,
+    description: review.summary,
+  })
+  const relatedGuides = (review.relatedGuideSlugs ?? [])
+    .map((slug) => getPostBySlug(slug))
+    .filter((post): post is NonNullable<typeof post> => Boolean(post))
 
   const crumbs = [
     { label: t('nav.home'), to: '/' },
@@ -538,8 +548,9 @@ export function ReviewPage() {
   return (
     <Page>
       <Seo
-        title={`${review.subject} review`}
-        description={review.summary}
+        title={seo.title}
+        description={seo.description}
+        image={seo.image}
         path={`/review/${review.slug}`}
         type="article"
         publishedTime={review.reviewedOn}
@@ -576,7 +587,7 @@ export function ReviewPage() {
             </PanelGroup>
             <PanelGroup title={t('review.reviews')}>
               <PanelList
-                items={liveCategories().map((c) => ({
+                items={populatedCategories().map((c) => ({
                   id: c.id,
                   label: c.label,
                   count: reviewsInCategory(c.id).length,
@@ -594,52 +605,72 @@ export function ReviewPage() {
             />
 
             <ReviewBlock review={review} />
+            <ShareBar title={`${review.subject} review`} />
+            <OfferBox offerId={review.offerId ?? review.providerSlug} placement="review-page" />
 
-            {provider && (
+            {(review.specs?.length || provider) && (
               <>
                 <SectionTitle>{t('review.specs')}</SectionTitle>
                 <SpecList
-                  items={[
-                    { label: t('spec.bestFor'), value: provider.bestFor },
-                    { label: t('spec.billing'), value: provider.billing },
-                    { label: t('spec.regions'), value: provider.regions },
-                    {
-                      label: t('spec.freeTier'),
-                      value: provider.freeTier ?? t('spec.noneListed'),
-                    },
-                    { label: t('spec.pricesRead'), value: provider.verifiedOn },
-                  ]}
+                  items={
+                    review.specs?.length
+                      ? review.specs
+                      : [
+                          { label: t('spec.bestFor'), value: provider!.bestFor },
+                          { label: t('spec.billing'), value: provider!.billing },
+                          { label: t('spec.regions'), value: provider!.regions },
+                          {
+                            label: t('spec.freeTier'),
+                            value: provider!.freeTier ?? t('spec.noneListed'),
+                          },
+                          { label: t('spec.pricesRead'), value: provider!.verifiedOn },
+                        ]
+                  }
                 />
-
-                <SectionTitle>{t('review.pricing')}</SectionTitle>
-                <PriceTable model="H100 SXM" />
-
-                <Callout label={t('review.verdict')}>
-                  <p>
-                    {t('review.verdictBody', {
-                      name: review.subject,
-                      score: review.score.toFixed(1),
-                    })}
-                  </p>
-                </Callout>
-
-                <div className="ui-review__actions">
-                  <AffiliateLink
-                    provider={provider}
-                    className="aff-cta"
-                    placement="review-page"
-                  >
-                    {t('common.visit')} {review.subject}
-                  </AffiliateLink>
-                  <LocaleLink
-                    className="aff-cta aff-cta--ghost"
-                    to={`/reviews/${review.category}`}
-                  >
-                    {t('review.moreIn', { label: meta.label })}
-                  </LocaleLink>
-                </div>
               </>
             )}
+
+            {provider && (
+              <>
+                <SectionTitle>{t('review.pricing')}</SectionTitle>
+                <PriceTable model="H100 SXM" />
+              </>
+            )}
+
+            <Callout label={t('review.verdict')}>
+              <p>
+                {t('review.verdictBody', {
+                  name: review.subject,
+                  score: review.score.toFixed(1),
+                })}
+              </p>
+            </Callout>
+
+            <div className="ui-review__actions">
+              {provider && (
+                <AffiliateLink
+                  provider={provider}
+                  className="aff-cta"
+                  placement="review-page"
+                >
+                  {t('common.visit')} {review.subject}
+                </AffiliateLink>
+              )}
+              <LocaleLink
+                className="aff-cta aff-cta--ghost"
+                to={`/reviews/${review.category}`}
+              >
+                {t('review.moreIn', { label: meta.label })}
+              </LocaleLink>
+            </div>
+
+            <RelatedLinks
+              title={t('engage.related')}
+              items={relatedGuides.map((post) => ({
+                to: `/post/${post.slug}`,
+                label: post.title,
+              }))}
+            />
 
             <SectionTitle>{t('review.otherReviews')}</SectionTitle>
             <Grid min="15rem">

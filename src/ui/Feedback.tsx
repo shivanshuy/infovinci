@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { useT } from '../i18n/I18nProvider'
+import { LocaleLink } from './LocaleLink'
 
 /**
  * Loading, error, and status surfaces.
@@ -107,9 +108,9 @@ export function ErrorState({
           </button>
         )}
         {action && (
-          <a className="aff-cta aff-cta--ghost" href={action.to}>
+          <LocaleLink className="aff-cta aff-cta--ghost" to={action.to}>
             {action.label}
-          </a>
+          </LocaleLink>
         )}
       </div>
     </div>

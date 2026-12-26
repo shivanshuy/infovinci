@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { LocaleLink } from './LocaleLink'
 
 /**
  * Two-pane layout: a segregated navigation panel on the left, content on the
@@ -90,13 +91,23 @@ export function PanelList({ items }: { items: PanelItem[] }) {
         return (
           <li key={item.id}>
             {item.href && !item.disabled ? (
-              <a
-                className={cls}
-                href={item.href}
-                aria-current={item.active ? 'page' : undefined}
-              >
-                {inner}
-              </a>
+              item.href.startsWith('#') ? (
+                <a
+                  className={cls}
+                  href={item.href}
+                  aria-current={item.active ? 'page' : undefined}
+                >
+                  {inner}
+                </a>
+              ) : (
+                <LocaleLink
+                  className={cls}
+                  to={item.href}
+                  aria-current={item.active ? 'page' : undefined}
+                >
+                  {inner}
+                </LocaleLink>
+              )
             ) : (
               <button
                 type="button"
@@ -140,7 +151,7 @@ export function FeatureBlock({
   cta: string
 }) {
   return (
-    <a className="split-feature" href={href}>
+    <LocaleLink className="split-feature" to={href}>
       <div className="split-feature__body">
         <span className="split-feature__kicker">{kicker}</span>
         <span className="split-feature__title">{title}</span>
@@ -154,6 +165,6 @@ export function FeatureBlock({
           <span className="split-feature__scoreOf">/ 5</span>
         </div>
       )}
-    </a>
+    </LocaleLink>
   )
 }

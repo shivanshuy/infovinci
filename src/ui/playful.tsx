@@ -1,0 +1,557 @@
+/**
+ * Sketchy product illustrations.
+ *
+ * Thin black outlines, flat fills, and a pale blue halo behind each subject.
+ * Scenes stay about the thing being reviewed, drawn with the same light line
+ * as Aardvark: ink, white, orange, and sky blue.
+ */
+
+export const PLAY = {
+  ink: '#121212',
+  orange: '#ee701e',
+  orangeDeep: '#d9671d',
+  sky: '#afdff9',
+  skyDeep: '#7cc9ef',
+  mint: '#7cc9ef',
+  butter: '#ee701e',
+  blush: '#f7b3a4',
+  paper: '#f8f7fa',
+  white: '#ffffff',
+} as const
+
+/** Thin outline every shape uses, so the set reads as one hand. */
+function stroke(width = 1.5) {
+  const thin = width > 1.6 ? Math.max(0.9, width * 0.45) : width
+  return {
+    stroke: PLAY.ink,
+    strokeWidth: thin,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+  }
+}
+
+/** Hero art is scaled up, so its line stays lighter than the tile set. */
+function heroStroke(width = 1.05) {
+  return stroke(width)
+}
+
+function Halo({ r = 46 }: { r?: number }) {
+  return <circle cx="50" cy="50" r={r} fill={PLAY.sky} />
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero: three playful scenes — a scored review, a tested gadget, a    */
+/* guide being read. Same hand as the rest of the site.                */
+/* ------------------------------------------------------------------ */
+
+export function HeroScene({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 480 200"
+      preserveAspectRatio="xMidYMid slice"
+      role="img"
+      aria-label="A scored phone with a review card, a laptop and camera on the test bench, and an open guide"
+    >
+      <rect width="480" height="200" fill={PLAY.white} />
+
+      <circle cx="92" cy="104" r="62" fill={PLAY.sky} />
+      <circle cx="248" cy="102" r="70" fill={PLAY.sky} />
+      <circle cx="400" cy="104" r="62" fill={PLAY.sky} />
+
+      {/* Phone review: scored phone with a verdict card sliding out. */}
+      <g transform="rotate(-12 86 108)">
+        <rect x="58" y="54" width="46" height="92" rx="9" fill={PLAY.orange} {...heroStroke(1.15)} />
+        <rect x="64" y="62" width="34" height="70" rx="4" fill={PLAY.white} {...heroStroke(0.95)} />
+        <path d="M70 74h22M70 82h14" {...heroStroke(0.9)} />
+        <path
+          d="m72 96 1.3 2.7 3 .3-2.2 2 .6 2.9-2.7-1.5-2.7 1.5.6-2.9-2.2-2 3-.3Z"
+          fill={PLAY.orange}
+          {...heroStroke(0.7)}
+        />
+        <path
+          d="m84 96 1.3 2.7 3 .3-2.2 2 .6 2.9-2.7-1.5-2.7 1.5.6-2.9-2.2-2 3-.3Z"
+          fill={PLAY.orange}
+          {...heroStroke(0.7)}
+        />
+        <path d="M72 118h16" {...heroStroke(0.9)} />
+      </g>
+      <g transform="rotate(10 118 92)">
+        <rect x="96" y="74" width="40" height="28" rx="3" fill={PLAY.white} {...heroStroke(1.05)} />
+        <path d="M102 84h22M102 91h14" {...heroStroke(0.85)} />
+        <path d="M124 90l2.2 2.2 4.2-4.4" fill="none" {...heroStroke(0.95)} />
+      </g>
+
+      {/* Test bench: laptop, headphones, and a small camera. */}
+      <rect x="200" y="62" width="92" height="60" rx="6" fill={PLAY.orange} {...heroStroke(1.15)} />
+      <rect x="208" y="70" width="76" height="42" rx="3" fill={PLAY.white} {...heroStroke(0.95)} />
+      <path d="M218 82h34M218 91h22" {...heroStroke(0.9)} />
+      <circle cx="266" cy="94" r="7" fill={PLAY.sky} {...heroStroke(0.9)} />
+      <path d="M190 124h112l-7 13H197Z" fill={PLAY.orange} {...heroStroke(1.1)} />
+      <path d="M214 137h44" {...heroStroke(0.85)} />
+      <path d="M216 54c0-11 9-18 20-18s20 7 20 18" fill="none" {...heroStroke(1.1)} />
+      <rect x="208" y="52" width="11" height="16" rx="3.5" fill={PLAY.white} {...heroStroke(1)} />
+      <rect x="253" y="52" width="11" height="16" rx="3.5" fill={PLAY.white} {...heroStroke(1)} />
+      <g transform="rotate(8 292 118)">
+        <rect x="276" y="108" width="28" height="20" rx="3" fill={PLAY.white} {...heroStroke(1.05)} />
+        <circle cx="290" cy="118" r="5.5" fill={PLAY.sky} {...heroStroke(0.9)} />
+        <rect x="298" y="111" width="4" height="3" rx="1" fill={PLAY.orange} {...heroStroke(0.7)} />
+      </g>
+
+      {/* Open guide: thin-line book, bookmark, and a pencil. */}
+      <g transform="rotate(-7 400 108)">
+        <path
+          d="M348 94c17-14 38-14 52-2 14-12 35-12 52 2v52c-17-11-38-11-52 2-14-13-35-13-52-2Z"
+          fill={PLAY.orange}
+          {...heroStroke(1.15)}
+        />
+        <path
+          d="M356 98c13-11 31-11 44-2v48c-13-8-31-8-44 2Z"
+          fill={PLAY.white}
+          {...heroStroke(1)}
+        />
+        <path
+          d="M400 96c13-9 31-9 44 2v48c-13-10-31-10-44-2Z"
+          fill={PLAY.white}
+          {...heroStroke(1)}
+        />
+        <path d="M400 96v48" {...heroStroke(0.95)} />
+        <path d="M366 110h24M366 119h18M366 128h22" {...heroStroke(0.85)} />
+        <path d="M410 110h24M410 119h18M410 128h22" {...heroStroke(0.85)} />
+        <path d="M394 78v20l6-4 6 4V78" fill={PLAY.orange} {...heroStroke(0.95)} />
+      </g>
+      <g transform="rotate(-18 434 156)">
+        <rect x="414" y="152" width="32" height="7" rx="2" fill={PLAY.white} {...heroStroke(0.95)} />
+        <path d="M446 152l8 3.5-8 3.5Z" fill={PLAY.orange} {...heroStroke(0.8)} />
+        <path d="M420 152v7" {...heroStroke(0.75)} />
+      </g>
+    </svg>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Benefit icons                                                       */
+/* ------------------------------------------------------------------ */
+
+export function PlayBenefitIcon({ id }: { id: 'dated' | 'tested' | 'catch' | 'score' }) {
+  const common = { viewBox: '0 0 32 32', width: 30, height: 30, 'aria-hidden': true } as const
+  if (id === 'dated') {
+    return (
+      <svg {...common}>
+        <rect x="4.5" y="7" width="23" height="20" rx="4" fill={PLAY.white} {...stroke(2.2)} />
+        <path d="M4.5 13.5h23M11 4.5v5M21 4.5v5" {...stroke(2.2)} />
+        <circle cx="12" cy="19" r="1.6" fill={PLAY.orange} />
+        <circle cx="20" cy="19" r="1.6" fill={PLAY.mint} />
+      </svg>
+    )
+  }
+  if (id === 'tested') {
+    return (
+      <svg {...common}>
+        <circle cx="16" cy="18" r="9.5" fill={PLAY.white} {...stroke(2.2)} />
+        <path d="M16 13v5l3.2 2" {...stroke(2)} />
+        <path d="M13 5.5h6" {...stroke(2.2)} />
+        <path d="M16 5.5v3" {...stroke(2.2)} />
+      </svg>
+    )
+  }
+  if (id === 'catch') {
+    return (
+      <svg {...common}>
+        <path d="M16 4.5 29 27H3L16 4.5Z" fill={PLAY.butter} {...stroke(2.2)} />
+        <path d="M16 13v6.5" {...stroke(2.4)} />
+        <circle cx="16" cy="23.2" r="1.3" fill={PLAY.ink} />
+      </svg>
+    )
+  }
+  return (
+    <svg {...common}>
+      <path
+        d="m16 4.5 3 7.2 7.8.7-5.9 5.1 1.8 7.6L16 21.4 9.3 25.1l1.8-7.6L5.2 12.4l7.8-.7Z"
+        fill={PLAY.butter}
+        {...stroke(2.2)}
+      />
+    </svg>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* How it works                                                        */
+/* ------------------------------------------------------------------ */
+
+/** Step 1: compare — a price table with one row chosen. */
+export function StepCompare({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Comparing hourly prices">
+      <Halo r={40} />
+      <rect x="16" y="24" width="68" height="18" rx="4" fill={PLAY.white} {...stroke(2.8)} />
+      <rect x="16" y="46" width="68" height="18" rx="4" fill={PLAY.butter} {...stroke(2.8)} />
+      <rect x="16" y="68" width="68" height="18" rx="4" fill={PLAY.white} {...stroke(2.8)} />
+      <path d="M24 33h26M24 55h26M24 77h26" {...stroke(1.9)} />
+      <path d="M62 33h14M62 77h14" {...stroke(1.9)} />
+      <path d="M62 51l3 3 6-7" fill="none" {...stroke(2.8)} />
+      <path d="M10 55l-4 2 4 2" {...stroke(2.4)} />
+    </svg>
+  )
+}
+
+/** Step 2: test — a card in a rig with a running job. */
+export function StepTest({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Running the machine yourself">
+      <Halo r={40} />
+      <rect x="18" y="26" width="64" height="52" rx="5" fill={PLAY.white} {...stroke()} />
+      <rect x="28" y="38" width="34" height="28" rx="3" fill={PLAY.sky} {...stroke(2.4)} />
+      <path d="M34 46h14M34 52h10" {...stroke(1.9)} />
+      <rect x="68" y="46" width="6" height="20" rx="2" fill={PLAY.mint} {...stroke(2)} />
+      <rect x="68" y="38" width="6" height="6" rx="2" fill={PLAY.orange} {...stroke(2)} />
+      <path d="M24 78v6M76 78v6" {...stroke(2.4)} />
+      <circle cx="80" cy="30" r="5" fill={PLAY.butter} {...stroke(2.2)} />
+      <path d="M78.4 30l1.4 1.4 2.4-2.6" fill="none" {...stroke(1.8)} />
+    </svg>
+  )
+}
+
+/** Step 3: read — an open report with the catch flagged. */
+export function StepReport({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="A written review with the catch noted">
+      <Halo r={40} />
+      <rect x="22" y="20" width="56" height="62" rx="5" fill={PLAY.white} {...stroke()} />
+      <path d="M32 34h30M32 44h30M32 54h22" {...stroke(2)} />
+      <path d="M62 62v14" {...stroke(2.4)} />
+      <path d="M62 62h16l-4 5 4 5H62Z" fill={PLAY.blush} {...stroke(2.2)} />
+      <path d="M32 68l2.6 2.6 5-5.4" fill="none" {...stroke(2.6)} />
+    </svg>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Provider scenes — one per reviewed provider, so tiles differ.        */
+/* ------------------------------------------------------------------ */
+
+/** Vast.ai — a marketplace of individual hosts, hence the scattered cards. */
+export function VastScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Scattered host machines with a price tag">
+      <Halo r={42} />
+      <g transform="rotate(-12 34 44)">
+        <rect x="18" y="34" width="32" height="22" rx="3" fill={PLAY.white} {...stroke(2.8)} />
+        <circle cx="27" cy="45" r="4.4" fill={PLAY.sky} {...stroke(1.9)} />
+        <circle cx="40" cy="45" r="4.4" fill={PLAY.mint} {...stroke(1.9)} />
+      </g>
+      <g transform="rotate(8 66 38)">
+        <rect x="50" y="27" width="32" height="22" rx="3" fill={PLAY.white} {...stroke(2.8)} />
+        <circle cx="59" cy="38" r="4.4" fill={PLAY.butter} {...stroke(1.9)} />
+        <circle cx="72" cy="38" r="4.4" fill={PLAY.blush} {...stroke(1.9)} />
+      </g>
+      <g transform="rotate(-4 48 68)">
+        <rect x="32" y="58" width="32" height="22" rx="3" fill={PLAY.white} {...stroke(2.8)} />
+        <circle cx="41" cy="69" r="4.4" fill={PLAY.skyDeep} {...stroke(1.9)} />
+        <circle cx="54" cy="69" r="4.4" fill={PLAY.orange} {...stroke(1.9)} />
+      </g>
+      <g transform="rotate(-14 82 74)">
+        <rect x="70" y="66" width="24" height="14" rx="3" fill={PLAY.butter} {...stroke(2.4)} />
+        <path d="M74 71h16M74 75h10" {...stroke(1.8)} />
+      </g>
+      <circle cx="70.5" cy="66.5" r="1.6" fill={PLAY.ink} />
+    </svg>
+  )
+}
+
+/** RunPod — fixed pods in a tidy grid, with serverless scaling to zero. */
+export function RunpodScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="A tidy grid of fixed-rate pods">
+      <Halo r={42} />
+      <rect x="18" y="24" width="64" height="56" rx="5" fill={PLAY.white} {...stroke()} />
+      <rect x="26" y="32" width="22" height="18" rx="3" fill={PLAY.sky} {...stroke(2.3)} />
+      <rect x="52" y="32" width="22" height="18" rx="3" fill={PLAY.sky} {...stroke(2.3)} />
+      <rect x="26" y="54" width="22" height="18" rx="3" fill={PLAY.mint} {...stroke(2.3)} />
+      <rect x="52" y="54" width="22" height="18" rx="3" fill={PLAY.mint} {...stroke(2.3)} />
+      <path d="M31 41l2 2 3.6-4" fill="none" {...stroke(2)} />
+      <path d="M57 41l2 2 3.6-4" fill="none" {...stroke(2)} />
+      <path d="M34 84h32" {...stroke(2.4)} />
+      <path d="M62 80.6 66 84l-4 3.4" fill="none" {...stroke(2.4)} />
+      <g transform="rotate(10 80 30)">
+        <rect x="68" y="22" width="24" height="14" rx="3" fill={PLAY.butter} {...stroke(2.4)} />
+        <path d="M72 27h16M72 31h9" {...stroke(1.8)} />
+      </g>
+    </svg>
+  )
+}
+
+/** Lambda — a rack of GPUs wired for multi-node training. */
+export function LambdaScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="A multi-GPU training node">
+      <Halo r={42} />
+      <rect x="16" y="30" width="68" height="42" rx="5" fill={PLAY.white} {...stroke()} />
+      <g fill={PLAY.butter} {...stroke(1.9)}>
+        <rect x="22" y="37" width="12" height="12" rx="2" />
+        <rect x="38" y="37" width="12" height="12" rx="2" />
+        <rect x="54" y="37" width="12" height="12" rx="2" />
+        <rect x="70" y="37" width="8" height="12" rx="2" />
+        <rect x="22" y="53" width="12" height="12" rx="2" />
+        <rect x="38" y="53" width="12" height="12" rx="2" />
+        <rect x="54" y="53" width="12" height="12" rx="2" />
+        <rect x="70" y="53" width="8" height="12" rx="2" />
+      </g>
+      <path d="M16 24h68" {...stroke(2.4)} />
+      <path d="M28 24v6M50 24v6M72 24v6" {...stroke(2)} />
+      <path d="M24 72v8M76 72v8" {...stroke(2.4)} />
+      <path
+        d="M78 20l1.6 3.4L83 25l-3.4 1.6L78 30l-1.6-3.4L73 25l3.4-1.6Z"
+        fill={PLAY.orange}
+        {...stroke(1.8)}
+      />
+    </svg>
+  )
+}
+
+/** Product moment on the home page: the cheapest card, tagged. */
+export function PickScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="The cheapest card this hour">
+      <Halo r={43} />
+      <rect x="16" y="38" width="68" height="40" rx="5" fill={PLAY.white} {...stroke()} />
+      <rect x="28" y="48" width="24" height="20" rx="3" fill={PLAY.sky} {...stroke(2.4)} />
+      <path d="M34 54h12M34 60h8" {...stroke(1.8)} />
+      <circle cx="70" cy="58" r="10" fill={PLAY.orange} {...stroke(2.4)} />
+      <path d="M70 49v18M61 58h18" {...stroke(1.8)} />
+      <path d="M24 78v4M32 78v4M40 78v4M48 78v4M56 78v4M64 78v4M72 78v4" {...stroke(2.1)} />
+      <g transform="rotate(-10 50 24)">
+        <rect x="30" y="16" width="40" height="15" rx="3" fill={PLAY.butter} {...stroke(2.4)} />
+        <path d="M36 22h28M36 26h16" {...stroke(1.8)} />
+      </g>
+      <circle cx="30.5" cy="16.5" r="1.6" fill={PLAY.ink} />
+    </svg>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Guides and comparisons                                              */
+/* ------------------------------------------------------------------ */
+
+/** Guide tile: a document with a bookmark. */
+export function GuideScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="A written guide">
+      <Halo r={42} />
+      <rect x="26" y="20" width="48" height="62" rx="4" fill={PLAY.white} {...stroke()} />
+      <path d="M36 34h28M36 44h28M36 54h18" {...stroke(2)} />
+      <path d="M60 62v16l-6-4-6 4V62Z" fill={PLAY.orange} {...stroke(2.2)} />
+      <path
+        d="M20 30l1.4 3 3 1.4-3 1.4L20 39l-1.4-3-3-1.4 3-1.4Z"
+        fill={PLAY.mint}
+        {...stroke(1.6)}
+      />
+    </svg>
+  )
+}
+
+/** Training: a small GPU feeding a stack of dataset cards. */
+export function TrainingScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Training a model on a GPU">
+      <Halo r={42} />
+      <rect x="16" y="34" width="40" height="30" rx="4" fill={PLAY.white} {...stroke()} />
+      <rect x="22" y="40" width="12" height="12" rx="2" fill={PLAY.sky} {...stroke(2)} />
+      <circle cx="44" cy="46" r="6" fill={PLAY.orange} {...stroke(2)} />
+      <path d="M22 64v5M30 64v5M38 64v5M46 64v5" {...stroke(2)} />
+      <g transform="rotate(8 72 42)">
+        <rect x="58" y="24" width="26" height="18" rx="3" fill={PLAY.butter} {...stroke(2.4)} />
+        <path d="M63 31h16M63 36h10" {...stroke(1.7)} />
+      </g>
+      <g transform="rotate(-6 74 62)">
+        <rect x="60" y="52" width="26" height="18" rx="3" fill={PLAY.mint} {...stroke(2.4)} />
+        <path d="M65 59h16M65 64h10" {...stroke(1.7)} />
+      </g>
+    </svg>
+  )
+}
+
+/** Inference: a model box serving a reply. */
+export function InferenceScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Serving a model">
+      <Halo r={42} />
+      <rect x="22" y="28" width="56" height="40" rx="5" fill={PLAY.white} {...stroke()} />
+      <rect x="30" y="36" width="18" height="14" rx="2" fill={PLAY.sky} {...stroke(2)} />
+      <path d="M54 40h16M54 46h10" {...stroke(1.8)} />
+      <path d="M34 68v8M66 68v8" {...stroke(2.3)} />
+      <g transform="rotate(-10 28 78)">
+        <rect x="14" y="70" width="28" height="14" rx="3" fill={PLAY.butter} {...stroke(2.2)} />
+        <path d="M19 76h16" {...stroke(1.6)} />
+      </g>
+      <path d="M70 74h16" {...stroke(2.2)} />
+      <path d="M82 70.6 86 74l-4 3.4" fill="none" {...stroke(2.2)} />
+    </svg>
+  )
+}
+
+/** Agents: two notebooks passing a note. */
+export function AgentsScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Two agents passing a task">
+      <Halo r={42} />
+      <rect x="12" y="30" width="30" height="40" rx="4" fill={PLAY.white} {...stroke(2.8)} />
+      <rect x="58" y="30" width="30" height="40" rx="4" fill={PLAY.butter} {...stroke(2.8)} />
+      <path d="M18 40h18M18 48h12" {...stroke(1.8)} />
+      <path d="M64 40h18M64 48h12" {...stroke(1.8)} />
+      <path d="M44 50h12" {...stroke(2.3)} />
+      <path d="M52 46.6 56 50l-4 3.4" fill="none" {...stroke(2.3)} />
+      <circle cx="27" cy="60" r="4" fill={PLAY.mint} {...stroke(1.8)} />
+      <circle cx="73" cy="60" r="4" fill={PLAY.orange} {...stroke(1.8)} />
+    </svg>
+  )
+}
+
+/** Infrastructure: a small rack with a traffic light. */
+export function InfraScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Servers and the network in front of them">
+      <Halo r={42} />
+      <rect x="28" y="18" width="36" height="64" rx="4" fill={PLAY.white} {...stroke()} />
+      <path d="M36 30h20M36 42h20M36 54h20M36 66h20" {...stroke(2)} />
+      <circle cx="40" cy="30" r="2.2" fill={PLAY.mint} />
+      <circle cx="40" cy="42" r="2.2" fill={PLAY.butter} />
+      <circle cx="40" cy="54" r="2.2" fill={PLAY.orange} />
+      <circle cx="40" cy="66" r="2.2" fill={PLAY.skyDeep} />
+      <rect x="68" y="38" width="16" height="28" rx="3" fill={PLAY.blush} {...stroke(2.3)} />
+      <circle cx="76" cy="46" r="2.4" fill={PLAY.white} {...stroke(1.4)} />
+      <circle cx="76" cy="54" r="2.4" fill={PLAY.white} {...stroke(1.4)} />
+      <circle cx="76" cy="62" r="2.4" fill={PLAY.white} {...stroke(1.4)} />
+    </svg>
+  )
+}
+
+/** Foundations: stacked blocks, the theory under the rest. */
+export function FoundationsScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Stacked building blocks">
+      <Halo r={42} />
+      <rect x="22" y="58" width="56" height="16" rx="3" fill={PLAY.sky} {...stroke(2.6)} />
+      <rect x="28" y="40" width="44" height="16" rx="3" fill={PLAY.mint} {...stroke(2.6)} />
+      <rect x="34" y="22" width="32" height="16" rx="3" fill={PLAY.butter} {...stroke(2.6)} />
+      <path d="M40 30h20M34 48h32M28 66h44" {...stroke(1.7)} />
+    </svg>
+  )
+}
+
+/** About: a person at a desk with a GPU, a mug, and a notebook. */
+export function AboutScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="A desk with a gadget, a review card, and an open guide">
+      <Halo r={44} />
+      <rect x="14" y="62" width="72" height="8" rx="2" fill={PLAY.butter} {...stroke(2.4)} />
+      <rect x="20" y="36" width="22" height="26" rx="4" fill={PLAY.white} {...stroke(2.6)} />
+      <rect x="24" y="41" width="14" height="14" rx="2" fill={PLAY.sky} {...stroke(1.8)} />
+      <circle cx="31" cy="58" r="1.8" fill={PLAY.orange} {...stroke(1.4)} />
+      <rect x="48" y="40" width="30" height="22" rx="3" fill={PLAY.white} {...stroke(2.4)} />
+      <path d="M53 47h20M53 53h14" {...stroke(1.6)} />
+      <path
+        d="m70 54 1.2 2.5 2.7.3-2 1.8.6 2.6-2.5-1.4-2.5 1.4.6-2.6-2-1.8 2.7-.3Z"
+        fill={PLAY.butter}
+        {...stroke(1.4)}
+      />
+      <path d="M18 28c4-8 14-8 16 0" fill="none" {...stroke(2.2)} />
+      <circle cx="26" cy="22" r="7" fill={PLAY.mint} {...stroke(2.2)} />
+    </svg>
+  )
+}
+
+export function guideScene(category: string | null | undefined) {
+  if (category === 'training') return TrainingScene
+  if (category === 'inference') return InferenceScene
+  if (category === 'agents') return AgentsScene
+  if (category === 'infrastructure') return InfraScene
+  if (category === 'foundations') return FoundationsScene
+  return GuideScene
+}
+
+/** Comparison tile: two columns being weighed. */
+export function CompareScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Two providers side by side">
+      <Halo r={42} />
+      <rect x="14" y="28" width="30" height="46" rx="4" fill={PLAY.white} {...stroke(2.8)} />
+      <rect x="56" y="28" width="30" height="46" rx="4" fill={PLAY.butter} {...stroke(2.8)} />
+      <path d="M20 38h18M20 46h18M20 54h12" {...stroke(1.9)} />
+      <path d="M62 38h18M62 46h18M62 54h12" {...stroke(1.9)} />
+      <path d="M44 51h12" {...stroke(2.4)} />
+      <path d="M52 47.6 56 51l-4 3.4" fill="none" {...stroke(2.4)} />
+      <path d="M30 62l2.4 2.4 4.6-5" fill="none" {...stroke(2.4)} />
+    </svg>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* Registry: map any item to its scene                                 */
+/* ------------------------------------------------------------------ */
+
+/** Footer wordmark: a tiny rack and card, same hand as the rest of the set. */
+export function FooterMark({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 36" aria-hidden>
+      <rect x="3" y="4" width="18" height="28" rx="3" fill={PLAY.white} {...stroke(2.4)} />
+      <path d="M7 11h10M7 17h10M7 23h10" {...stroke(1.6)} />
+      <circle cx="9.5" cy="11" r="1.3" fill={PLAY.orange} />
+      <circle cx="9.5" cy="17" r="1.3" fill={PLAY.mint} />
+      <circle cx="9.5" cy="23" r="1.3" fill={PLAY.butter} />
+      <g transform="rotate(-10 34 20)">
+        <rect x="22" y="12" width="22" height="15" rx="2.5" fill={PLAY.butter} {...stroke(2.2)} />
+        <rect x="25" y="15.5" width="6" height="6" rx="1" fill={PLAY.sky} {...stroke(1.4)} />
+        <circle cx="37" cy="18.5" r="3.2" fill={PLAY.orange} {...stroke(1.4)} />
+      </g>
+    </svg>
+  )
+}
+
+/** Footer sign-off: GPU cards and a rack peeking over the bottom edge. */
+export function FooterPeek({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 280 92" aria-hidden>
+      <g transform="rotate(-12 58 70)">
+        <rect x="18" y="28" width="78" height="52" rx="6" fill={PLAY.white} {...stroke(3.2)} />
+        <rect x="28" y="40" width="22" height="22" rx="3" fill={PLAY.sky} {...stroke(2.2)} />
+        <circle cx="70" cy="51" r="11" fill={PLAY.orange} {...stroke(2.2)} />
+        <path d="M70 42v18M61 51h18" {...stroke(1.7)} />
+        <path d="M28 72v6M38 72v6M48 72v6M58 72v6M68 72v6M78 72v6" {...stroke(2)} />
+      </g>
+      <rect x="108" y="10" width="64" height="82" rx="6" fill={PLAY.white} {...stroke(3.2)} />
+      <path d="M120 26h40M120 40h40M120 54h40M120 68h40" {...stroke(2.1)} />
+      <circle cx="128" cy="26" r="3" fill={PLAY.mint} {...stroke(1.4)} />
+      <circle cx="128" cy="40" r="3" fill={PLAY.butter} {...stroke(1.4)} />
+      <circle cx="128" cy="54" r="3" fill={PLAY.orange} {...stroke(1.4)} />
+      <circle cx="128" cy="68" r="3" fill={PLAY.skyDeep} {...stroke(1.4)} />
+      <g transform="rotate(11 222 68)">
+        <rect x="184" y="30" width="78" height="52" rx="6" fill={PLAY.butter} {...stroke(3.2)} />
+        <rect x="194" y="42" width="22" height="22" rx="3" fill={PLAY.white} {...stroke(2.2)} />
+        <circle cx="236" cy="53" r="11" fill={PLAY.blush} {...stroke(2.2)} />
+        <path d="M194 74v6M204 74v6M214 74v6M224 74v6M234 74v6M244 74v6" {...stroke(2)} />
+      </g>
+      <path
+        d="M96 18l1.8 3.8 3.8 1.8-3.8 1.8L96 29.2l-1.8-3.8-3.8-1.8 3.8-1.8Z"
+        fill={PLAY.mint}
+        {...stroke(1.6)}
+      />
+      <path
+        d="M188 14l1.6 3.4 3.4 1.6-3.4 1.6L188 24l-1.6-3.4-3.4-1.6 3.4-1.6Z"
+        fill={PLAY.sky}
+        {...stroke(1.6)}
+      />
+    </svg>
+  )
+}
+
+/** Provider slug → scene. Falls back to the generic pick scene. */
+export const PROVIDER_SCENES = {
+  'vast-ai': VastScene,
+  runpod: RunpodScene,
+  lambda: LambdaScene,
+} as const
+
+export function providerScene(slug: string) {
+  return PROVIDER_SCENES[slug as keyof typeof PROVIDER_SCENES] ?? PickScene
+}

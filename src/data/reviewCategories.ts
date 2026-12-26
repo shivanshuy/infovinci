@@ -34,7 +34,7 @@ export const REVIEW_CATEGORIES: ReviewCategory[] = [
   {
     id: 'gpu-cloud',
     label: 'GPU cloud',
-    blurb: 'Renting GPUs by the hour: pricing, reliability, and what each provider is actually for.',
+    blurb: 'Cloud GPU services: pricing, reliability, and what each one is actually for.',
     unit: 'provider',
     kicker: 'Infrastructure',
     live: true,

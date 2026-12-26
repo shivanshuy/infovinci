@@ -19,6 +19,10 @@
   padding: 14px 16px 18px;
 }
 
+.page:has(.play-home) {
+  padding: 0;
+}
+
 .landing {
   padding-inline: 14px;
 }
@@ -42,6 +46,8 @@
 .home-picks__cta,
 .landing-widget__btn,
 .home-hero__eyebrow,
+.lang__trigger,
+.lang__code,
 .theme-switch__trigger,
 .theme-switch__current,
 .ui-review__byline,
@@ -129,9 +135,22 @@
 @media (pointer: fine) and (min-width: 1025px) {
   .app__header-nav-link,
   .aff-cta,
-  .lang__trigger {
+  .lang__trigger,
+  .theme-switch__trigger {
     min-height: 32px;
   }
+}
+
+/* Header rail: same face, case, and size as HOME / REVIEWS / GUIDES. */
+.lang__trigger,
+.lang__code,
+.theme-switch__trigger,
+.theme-switch__current {
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* —— Minimum legible type on small screens ——
@@ -141,8 +160,6 @@
  */
 
 @media (max-width: 1024px) {
-  .theme-switch__trigger,
-  .theme-switch__current,
   .home-picks__cta,
   .home-picks__model,
   .landing-widget__btn,
@@ -378,14 +395,17 @@
 /* —— Footer: one column on phones —— */
 
 @media (max-width: 640px) {
+  .landing-footer__inner {
+    padding-inline: clamp(0.9rem, 4vw, 1.25rem);
+  }
+
   .landing-footer__cols {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-    padding-inline: clamp(0.75rem, 3vw, 1.25rem);
+    gap: 1.15rem;
   }
 
   .landing-footer__copy {
-    padding-inline: clamp(0.75rem, 3vw, 1.25rem);
+    padding-inline: 0;
   }
 }
 

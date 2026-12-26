@@ -153,16 +153,17 @@
   align-items: center;
   gap: 0.3rem;
   height: 2.25rem;
-  padding: 0 0.5rem;
+  padding: 0 0.65rem;
   border: 1px solid var(--border-strong);
-  border-radius: 4px;
+  border-radius: 2px;
   background: var(--control-on-chrome-bg);
   color: var(--header-fg);
   cursor: pointer;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .lang__trigger:hover {

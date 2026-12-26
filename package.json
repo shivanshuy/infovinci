@@ -8,7 +8,10 @@
     "prebuild": "node scripts/generate-sitemap.mjs",
     "build": "tsc && vite build",
     "sitemap": "node scripts/generate-sitemap.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "new:review": "node scripts/new-content.mjs review",
+    "new:guide": "node scripts/new-content.mjs guide",
+    "new:page": "node scripts/new-content.mjs page"
   },
   "devDependencies": {
     "@types/react": "^19.2.14",

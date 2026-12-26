@@ -35,6 +35,17 @@ export const SITE_URL =
   (import.meta.env.VITE_SITE_URL as string | undefined)?.replace(/\/$/, '') ??
   'https://infovinci.com'
 
+/** Browser tabs truncate from the right, so the brand has to lead. */
+export function documentTitle(title: string): string {
+  const trimmed = title.trim()
+  if (!trimmed) return SITE_NAME
+  if (trimmed === SITE_NAME || trimmed.startsWith(`${SITE_NAME} —`) || trimmed.startsWith(`${SITE_NAME} -`)) {
+    return trimmed
+  }
+  const withoutSuffix = trimmed.replace(new RegExp(`\\s+[—-]\\s+${SITE_NAME}$`), '')
+  return `${SITE_NAME} — ${withoutSuffix}`
+}
+
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
   if (!el) {
@@ -78,7 +89,7 @@ export function Seo({
   const { locale, localeMeta } = useI18n()
 
   useEffect(() => {
-    const fullTitle = title.includes(SITE_NAME) ? title : `${title} — ${SITE_NAME}`
+    const fullTitle = documentTitle(title)
     const url = localeUrl(path, locale)
     const ogImage = image
       ? image.startsWith('http')

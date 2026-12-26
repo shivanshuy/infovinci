@@ -24,22 +24,46 @@ export const de: Messages = {
   'common.perGpuHour': '/GPU-Std.',
   'common.updated': 'Aktualisiert am {date}',
   'common.verified': 'Geprüft am {date}',
+  'common.reviewed': 'Getestet am {date}',
   'common.verifiedOn': 'Preise geprüft am {date}.',
 
   'disclosure.short':
     'Infovinci erhält eine Provision, wenn Sie sich über Links auf dieser Seite anmelden. Für Sie ändert sich der Preis nicht, und unsere Bewertung bleibt davon unberührt.',
 
-  'home.title': 'GPU-Cloud-Tests und Preise',
+  'home.title': 'Technik-Tests und Ratgeber',
   'home.lead':
-    'On-Demand-Preise pro GPU-Stunde, gelesen von der Preisseite jedes Anbieters.',
-  'home.kicker': 'Unabhängige GPU-Cloud-Tests',
-  'home.heroTitle': 'GPU-Cloud wählen mit Preis, Haken und Test an einem Ort',
+    'Infovinci testet Technikprodukte und Gadgets und schreibt Ratgeber, die die Technik erklären.',
+  'home.kicker': 'Infovinci',
+  'home.heroTitle': 'Wir testen Produkte. Wir schreiben auch die Ratgeber.',
   'home.heroLead':
-    'Wir mieten die Maschinen, datieren jeden Preis und schreiben den Nachteil neben die Schlagzeile. Zuerst der Vergleich, dann der Test, dann die Anmeldung.',
+    'Infovinci ist eine Testseite für Technik und Gadgets. Lesen Sie einen Test, wenn Sie ein klares Urteil wollen, und einen Ratgeber, wenn die Idee erklärt werden soll.',
+  'home.heroPhotoAlt': 'Ein bewertetes Handy mit Testkarte, ein Laptop und eine Kamera auf dem Prüfstand und ein aufgeschlagener Ratgeber',
+  'home.product.kicker': 'Tipp des Tages',
+  'home.product.title': '{name} ist gerade die günstigste geprüfte H100-Stunde',
+  'home.benefitsTitle': 'Tests, denen Sie trauen können',
+  'home.benefit.dated': 'Klare Urteile',
+  'home.benefit.datedBody': 'Jeder Test sagt, wofür das Produkt taugt und wer es lassen sollte.',
+  'home.benefit.tested': 'Der Haken, aufgeschrieben',
+  'home.benefit.testedBody': 'Der Nachteil steht neben dem schönen Versprechen, damit Sie beides sehen.',
+  'home.benefit.catch': 'Ratgeber, die erklären',
+  'home.benefit.catchBody': 'Wenn ein Test einen neuen Begriff nutzt, erklärt ein Ratgeber ihn.',
+  'home.benefit.score': 'Unabhängige Noten',
+  'home.benefit.scoreBody': 'Die Reihenfolge folgt dem Test, nicht einem Verkaufsgespräch.',
+  'home.howTitle': 'So funktioniert es',
+  'home.how.1': 'Die Stunde vergleichen',
+  'home.how.1Body': 'Sieh, wer für die GPU, die du brauchst, am günstigsten ist.',
+  'home.how.2': 'Den Test lesen',
+  'home.how.2Body': 'Prüfe, was hielt, was brach, und wie lange wir getestet haben.',
+  'home.how.3': 'Mit offenen Augen mieten',
+  'home.how.3Body': 'Öffne die Anbieterseite, wenn Aufgabe und Preis beide passen.',
   'home.ctaCompare': 'Preise vergleichen',
   'home.ctaReviews': 'Tests lesen',
   'home.ctaGuides': 'Ratgeber öffnen',
-  'home.featuredReviews': 'Anbieter-Tests',
+  'home.featuredReviews': 'Tests',
+  'home.reviewsLead': 'Zuverlässige Tests der Produkte, die wir abdecken. Zuerst die Note, dann das ganze Urteil.',
+  'home.featuredGuides': 'Ratgeber',
+  'home.guidesLead': 'Kurze Notizen, die die Technik erklären, damit ein Test nicht voraussetzt, dass Sie den Jargon schon kennen.',
+  'home.allReviews': 'Alle Tests',
   'home.chooseTitle': 'Nach Aufgabe wählen',
   'home.chooseLead':
     'Der günstigste Stundenpreis ist die falsche Antwort, wenn die Maschine mitten im Lauf verschwindet. Ordnen Sie den Anbieter der Aufgabe zu.',
@@ -110,49 +134,62 @@ export const de: Messages = {
   'home.newsletter.done': 'Danke — bestätigen Sie das Abo in Ihrem Postfach.',
 
   'footer.compare': 'Vergleich',
-  'footer.learn': 'Lernen',
+  'footer.reviews': 'Tests',
+  'footer.learn': 'Ratgeber',
+  'footer.specGuide': 'Ein Datenblatt lesen',
   'footer.about': 'Über uns',
   'footer.disclosure': 'Affiliate-Hinweis',
+  'footer.hello': 'Schreib uns jederzeit. Wir lesen jede Nachricht.',
   'footer.blurb':
-    'GPU-Cloud-Preise, gelesen von der Preisseite jedes Anbieters und datiert, damit Sie die Aktualität kennen.',
-  'footer.updated': 'Preise geprüft am {date}',
+    'Zuverlässige Tests von Technik und Gadgets, plus Ratgeber, die die Technik erklären.',
+  'footer.updated': 'Aktualisiert am {date}',
 
-  'about.title': 'Wie Infovinci arbeitet',
+  'about.title': 'Hallo. Ich teste Gadgets und schreibe die Ratgeber, die sie erklären.',
   'about.lead':
-    'Wir vergleichen GPU-Cloud-Preise, damit Sie keinen neun Preisseiten öffnen müssen.',
+    'Infovinci ist ein Schreibtisch mit Produkttests und den kurzen Ratgebern daneben.',
+  'about.kicker': 'Die Person hinter dem Notizbuch',
+  'about.jump': 'Auf dieser Seite',
+  'about.bioTitle': 'Wer das schreibt',
+  'about.bioBody':
+    'Ich teste Technik und Gadgets — Tastaturen, Monitore, Software und alles andere, das ein Urteil verdient. Jeder Test sagt, was funktioniert, was nicht, und wer es lassen sollte. Wenn ein Wort auf der Schachtel erklärt werden muss, schreibe ich einen Ratgeber.',
+  'about.bioBody2':
+    'Die Tests sollen zuverlässig sein: eine Note, der Haken neben dem Lob, und ein Datum. Wenn ein Test zu freundlich klingt oder ein Ratgeber den Teil auslässt, den Sie brauchten, schreiben Sie mir. Ich lese jede Nachricht.',
+  'about.emailLabel': 'Schreiben Sie mir',
+  'about.hello': 'Korrekturen, Fragen und „dieser Test sieht falsch aus“ landen im selben Postfach.',
   'about.howWeWork': 'Was wir tun',
   'about.howWeWorkBody':
-    'Infovinci erfasst, was GPU-Cloud-Anbieter pro GPU-Stunde berechnen, normalisiert jeden Preis auf dieselbe Einheit und zeigt ihn in einer Tabelle. Bei Marktplätzen mit variablen Preisen zeigen wir Median und Untergrenze statt einer irreführenden Einzelzahl.',
-  'about.method': 'Wie wir Preise erheben',
-  'about.methodRead': 'Wir lesen die Quelle.',
+    'Infovinci testet Technikprodukte und Gadgets und schreibt dann Ratgeber, die die Ideen dahinter erklären. Ein Test ist für das Urteil. Ein Ratgeber ist für das Wie und Warum.',
+  'about.method': 'Wie wir Tests schreiben',
+  'about.methodRead': 'Wir schauen uns das Produkt an.',
   'about.methodReadBody':
-    'Jeder Preis stammt von der Preisseite des Anbieters. Wir verwenden keine Schätzungen aus Aggregatoren.',
-  'about.methodNormalise': 'Wir normalisieren.',
+    'Jeder Test beginnt beim Produkt selbst: was es verspricht, wofür es da ist, und wo beides nicht zusammenpasst.',
+  'about.methodNormalise': 'Wir schreiben den Haken.',
   'about.methodNormaliseBody':
-    'Preise werden in USD pro GPU und Stunde umgerechnet, on demand, für eine einzelne GPU, damit der Vergleich fair ist.',
-  'about.methodVerify': 'Wir datieren alles.',
+    'Der Nachteil steht neben dem Lob. Eine Note ohne Grund ist nur eine Zahl.',
+  'about.methodVerify': 'Wir datieren die Arbeit.',
   'about.methodVerifyBody':
-    'Jeder Anbieter trägt das Datum, an dem seine Preise gelesen wurden. Zuletzt geprüft am {date}.',
+    'Tests und Ratgeber tragen ein Datum. Der neueste Test ist vom {date}. Wenn etwas alt ist, wird es markiert.',
   'about.howWeEarn': 'Wie wir Geld verdienen',
   'about.howWeEarnBody':
-    'Infovinci erhält derzeit keine Affiliate-Provisionen. Links führen zur Preisseite des jeweiligen Anbieters. Falls sich das ändert, sagen wir es hier, bevor ein bezahlter Link live geht.',
+    'Infovinci erhält derzeit keine Affiliate-Provisionen. Links führen zur Produkt- oder Anbieterseite. Falls sich das ändert, sagen wir es hier, bevor ein bezahlter Link live geht.',
   'about.independence': 'Redaktionelle Unabhängigkeit',
   'about.independenceBody':
-    'Tabellen sind nach Preis sortiert — eine Zahl, keine Meinung. Die Rangfolge folgt den gemessenen Preisen und dem geschriebenen Test.',
-  'about.covered': 'Anbieter im Vergleich',
+    'Noten folgen dem geschriebenen Test, nicht einem Verkaufsgespräch. Ein Produkt steht oben, weil der Test das gefunden hat, nicht wegen einer Geschäftsbeziehung.',
+  'about.covered': 'Was wir abdecken',
+  'about.moreSoon': 'Weitere Kategorien gehen live, sobald wir sie selbst getestet haben.',
 
   'disclosure.title': 'Wie Links funktionieren',
   'disclosure.lead':
     'Infovinci nimmt derzeit keine Affiliate-Provisionen. Diese Seite ändert sich, falls das wahr wird.',
   'disclosure.how': 'Wohin die Links führen',
   'disclosure.howBody':
-    'Preis prüfen und Besuchen öffnen die Preis- oder Produktseite des Anbieters. Es sind gewöhnliche externe Links.',
+    'Preis prüfen und Besuchen öffnen die Produkt- oder Händlerseite. Es sind gewöhnliche externe Links.',
   'disclosure.what': 'Was das für Sie bedeutet',
   'disclosure.whatBody':
     'Sie zahlen direkt beim Anbieter. Infovinci erhebt keine Gebühr und erhält derzeit keine Provision für diese Klicks.',
   'disclosure.ranking': 'Wie die Rangfolge entsteht',
   'disclosure.rankingBody':
-    'Preistabellen sind nach geprüftem GPU-Stundenpreis sortiert, günstigster zuerst. Tests folgen den geschriebenen Vor- und Nachteilen und der Testmethode.',
+    'Tests folgen den geschriebenen Vor- und Nachteilen und der Testmethode. Preistabellen, wo es sie gibt, sind nach geprüften Preisen sortiert.',
   'disclosure.links': 'Falls sich das ändert',
   'disclosure.linksBody':
     'Wenn Infovinci einem Affiliate-Programm beitritt, werden bezahlte Links gekennzeichnet und ein Hinweis erscheint auf den Seiten, die sie tragen.',
@@ -165,7 +202,7 @@ export const de: Messages = {
   'state.loadingPage': 'Seite wird geladen',
   'state.error.title': 'Das ließ sich nicht laden',
   'state.error.body':
-    'Auf unserer Seite ist etwas schiefgelaufen. Versuchen Sie es erneut oder vergleichen Sie die Anbieter.',
+    'Auf unserer Seite ist etwas schiefgelaufen. Versuchen Sie es erneut oder gehen Sie zurück zu den Tests.',
   'state.error.retry': 'Erneut versuchen',
   'state.noResults': 'Nichts entspricht „{query}“.',
   'state.clearSearch': 'Suche zurücksetzen',
@@ -174,7 +211,7 @@ export const de: Messages = {
 
   'review.overall': 'Gesamt',
   'review.by': 'Geprüft von {author}',
-  'review.reviewedOn': 'zuletzt genutzt am {date}',
+  'review.reviewedOn': 'getestet am {date}',
   'review.tested': '{hours} GPU-Stunden getestet',
   'review.pros': 'Was überzeugt',
   'review.cons': 'Was nicht',
@@ -187,19 +224,20 @@ export const de: Messages = {
   'review.readFull': 'Vollständigen Test lesen',
   'review.reviews': 'Tests',
 
-  'page.reviews.title': 'GPU-Cloud-Anbieter im Test',
+  'page.reviews.title': 'Technik- und Gadget-Tests',
   'page.reviews.lead':
-    'Praxistests der Anbieter, die wir verfolgen. Jeder Test nennt die Zahl der GPU-Stunden und die Arbeitslast.',
+    'Zuverlässige Tests der Produkte, die wir abdecken. Jeder sagt, was funktioniert, was nicht, und für wen es ist.',
 
   'page.guides.title': 'Ratgeber',
+  'page.guides.kicker': 'Das Notizbuch',
   'page.guides.lead':
-    'Erklärungen zu Training, Inferenz, Agenten und Infrastruktur. Nutzen Sie sie, um zu entscheiden, welche GPU und welcher Anbieter die Arbeit wirklich braucht.',
+    'Kurze, praktische Notizen, die die Technik erklären. Lesen Sie eine, wenn ein Test einen Begriff nutzt, den Sie aufgeschlüsselt haben wollen.',
   'guides.readFull': 'Ratgeber lesen',
-  'guides.nextStep': 'Brauchen Sie dafür eine GPU?',
+  'guides.nextStep': 'Auch das Urteil?',
   'guides.nextStepBody':
-    'Vergleichen Sie aktuelle GPU-Stundenpreise und lesen Sie den Anbietertest, bevor Sie eine Maschine mieten.',
-  'guides.compareCta': 'GPU-Preise vergleichen',
-  'guides.reviewCta': 'Anbieter-Tests lesen',
+    'Ein Ratgeber erklärt die Idee. Ein Test sagt, ob das Produkt sich lohnt.',
+  'guides.compareCta': 'Tests ansehen',
+  'guides.reviewCta': 'Tests lesen',
 
   'category.all': 'Alle',
   'category.filter': 'Nach Kategorie filtern',
@@ -242,4 +280,15 @@ export const de: Messages = {
   'home.use.training': 'Multi-GPU-Training',
   'home.use.inference': 'Ein Modell bereitstellen',
   'home.use.beginners': 'Erste GPU-Cloud',
+
+  'engage.share': 'Teilen',
+  'engage.copy': 'Link kopieren',
+  'engage.copied': 'Kopiert',
+  'engage.toc': 'Auf dieser Seite',
+  'engage.related': 'Verwandt',
+  'engage.offer': 'Wo Sie es bekommen',
+  'engage.readTime': '{minutes} Min. Lesezeit',
+  'engage.page': 'Seite',
+  'engage.shareX': 'Auf X teilen',
+  'engage.shareLinkedIn': 'Auf LinkedIn teilen',
 }

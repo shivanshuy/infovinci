@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { LocaleLink } from './LocaleLink'
 
+
 /**
  * Primitive UI components.
  *
@@ -186,7 +187,7 @@ export function LinkList({
     <ul className="aff-links">
       {items.map((item) => (
         <li key={item.to}>
-          <a href={item.to}>{item.label}</a>
+          <LocaleLink to={item.to}>{item.label}</LocaleLink>
         </li>
       ))}
     </ul>

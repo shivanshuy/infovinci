@@ -16,9 +16,17 @@ export function NotFoundPage() {
       <Kicker>404</Kicker>
       <PageTitle>{t('common.notFound.title')}</PageTitle>
       <Lead>{t('common.notFound.body')}</Lead>
-      <LocaleLink className="aff-cta" to="/">
-        {t('common.notFound.cta')}
-      </LocaleLink>
+      <div className="home-hero__actions">
+        <LocaleLink className="aff-cta" to="/">
+          {t('common.notFound.cta')}
+        </LocaleLink>
+        <LocaleLink className="aff-cta aff-cta--ghost" to="/reviews">
+          {t('review.reviews')}
+        </LocaleLink>
+        <LocaleLink className="aff-cta aff-cta--ghost" to="/posts">
+          {t('nav.learn')}
+        </LocaleLink>
+      </div>
     </Page>
   )
 }

@@ -161,6 +161,16 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://infovinci.com/ja/guides/gpu-cloud-cost"/>
   </url>
   <url>
+    <loc>https://infovinci.com/post/how-to-read-a-spec-sheet</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://infovinci.com/post/how-to-read-a-spec-sheet"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://infovinci.com/hi/post/how-to-read-a-spec-sheet"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://infovinci.com/de/post/how-to-read-a-spec-sheet"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://infovinci.com/ja/post/how-to-read-a-spec-sheet"/>
+  </url>
+  <url>
     <loc>https://infovinci.com/post/a2ui</loc>
     <lastmod>2026-10-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -419,5 +429,15 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://infovinci.com/hi/post/tune-phi3.5-mini"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://infovinci.com/de/post/tune-phi3.5-mini"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://infovinci.com/ja/post/tune-phi3.5-mini"/>
+  </url>
+  <url>
+    <loc>https://infovinci.com/p/how-we-review</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://infovinci.com/p/how-we-review"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://infovinci.com/hi/p/how-we-review"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://infovinci.com/de/p/how-we-review"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://infovinci.com/ja/p/how-we-review"/>
   </url>
 </urlset>

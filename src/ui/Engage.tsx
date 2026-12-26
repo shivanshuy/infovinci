@@ -1,0 +1,124 @@
+import { useState } from 'react'
+import { useI18n } from '../i18n/I18nProvider'
+import { offerById } from '../content/offers'
+import { OfferLink } from '../affiliate/AffiliateLink'
+import { LocaleLink } from './LocaleLink'
+
+export function ShareBar({ title }: { title: string }) {
+  const { t } = useI18n()
+  const [copied, setCopied] = useState(false)
+  const url = typeof window === 'undefined' ? '' : window.location.href
+
+  async function copyLink() {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url)
+      } else {
+        const field = document.createElement('textarea')
+        field.value = url
+        field.setAttribute('readonly', '')
+        field.style.position = 'fixed'
+        field.style.left = '-9999px'
+        document.body.appendChild(field)
+        field.select()
+        document.execCommand('copy')
+        field.remove()
+      }
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1600)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  const encoded = encodeURIComponent(url)
+  const text = encodeURIComponent(title)
+
+  return (
+    <div className="engage-share" aria-label={t('engage.share')}>
+      <span className="engage-share__label">{t('engage.share')}</span>
+      <button type="button" className="engage-share__btn" onClick={copyLink} aria-live="polite">
+        {copied ? t('engage.copied') : t('engage.copy')}
+      </button>
+      <a
+        className="engage-share__btn"
+        href={`https://twitter.com/intent/tweet?url=${encoded}&text=${text}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t('engage.shareX')}
+      >
+        X
+      </a>
+      <a
+        className="engage-share__btn"
+        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encoded}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t('engage.shareLinkedIn')}
+      >
+        LinkedIn
+      </a>
+    </div>
+  )
+}
+
+export function OfferBox({
+  offerId,
+  placement,
+}: {
+  offerId?: string
+  placement: string
+}) {
+  const { t } = useI18n()
+  const offer = offerById(offerId)
+  if (!offer) return null
+
+  return (
+    <aside className="engage-offer">
+      <p className="engage-offer__kicker">{t('engage.offer')}</p>
+      <p className="engage-offer__name">{offer.name}</p>
+      <OfferLink offer={offer} className="aff-cta" placement={placement}>
+        {offer.cta ?? `${t('common.visit')} ${offer.name}`}
+      </OfferLink>
+    </aside>
+  )
+}
+
+export function Toc({ items }: { items: { id: string; label: string }[] }) {
+  const { t } = useI18n()
+  if (items.length === 0) return null
+  return (
+    <nav className="engage-toc" aria-label={t('engage.toc')}>
+      <p className="engage-toc__title">{t('engage.toc')}</p>
+      <ol>
+        {items.map((item) => (
+          <li key={item.id}>
+            <a href={`#${item.id}`}>{item.label}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+export function RelatedLinks({
+  title,
+  items,
+}: {
+  title: string
+  items: { to: string; label: string }[]
+}) {
+  if (items.length === 0) return null
+  return (
+    <section className="engage-related">
+      <h2 className="engage-related__title">{title}</h2>
+      <ul>
+        {items.map((item) => (
+          <li key={item.to}>
+            <LocaleLink to={item.to}>{item.label}</LocaleLink>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

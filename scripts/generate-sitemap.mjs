@@ -53,12 +53,16 @@ async function loadData() {
     const { MONEY_PAGES } = await server.ssrLoadModule('/src/data/moneyPages.ts')
     const { staticPostsWithIds } = await server.ssrLoadModule('/src/blog/posts.ts')
     const { hasAffiliatePrograms } = await server.ssrLoadModule('/src/data/providers.ts')
+    const { hasOfferPrograms } = await server.ssrLoadModule('/src/content/offers.ts')
+    const { CONTENT_PAGES } = await server.ssrLoadModule('/src/content/load.ts')
     return {
       REVIEWS,
       REVIEW_CATEGORIES,
       MONEY_PAGES,
       staticPostsWithIds,
       hasAffiliatePrograms,
+      hasOfferPrograms,
+      CONTENT_PAGES,
     }
   } finally {
     await server.close()
@@ -72,8 +76,11 @@ function buildEntries({
   MONEY_PAGES,
   staticPostsWithIds,
   hasAffiliatePrograms,
+  hasOfferPrograms,
+  CONTENT_PAGES,
 }) {
   const today = new Date().toISOString().slice(0, 10)
+  const liveReviewCategories = new Set(REVIEWS.map((review) => review.category))
 
   /** @type {Entry[]} */
   const entries = [
@@ -83,13 +90,13 @@ function buildEntries({
     { path: '/about', changefreq: 'monthly', priority: '0.4' },
   ]
 
-  if (hasAffiliatePrograms()) {
+  if (hasAffiliatePrograms() || hasOfferPrograms()) {
     entries.push({ path: '/disclosure', changefreq: 'yearly', priority: '0.3' })
   }
 
-  // Review category hubs.
+  // Review category hubs. A category goes live as soon as it has a review.
   for (const cat of REVIEW_CATEGORIES) {
-    if (!cat.live) continue
+    if (!cat.live && !liveReviewCategories.has(cat.id)) continue
     entries.push({
       path: `/reviews/${cat.id}`,
       changefreq: 'weekly',
@@ -125,6 +132,15 @@ function buildEntries({
       changefreq: 'monthly',
       priority: '0.7',
       lastmod: post.dateISO,
+    })
+  }
+
+  for (const page of CONTENT_PAGES) {
+    entries.push({
+      path: `/p/${page.slug}`,
+      changefreq: 'monthly',
+      priority: '0.5',
+      lastmod: page.updated,
     })
   }
 

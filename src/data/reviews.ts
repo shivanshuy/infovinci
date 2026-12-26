@@ -13,7 +13,13 @@
  *   - `method`       how we arrived at the score
  */
 
-import type { ReviewCategoryId } from './reviewCategories'
+import { CONTENT_REVIEWS } from '../content/load'
+import type { ContentReview } from '../content/types'
+import {
+  REVIEW_CATEGORIES,
+  type ReviewCategory,
+  type ReviewCategoryId,
+} from './reviewCategories'
 
 export type Rating = 1 | 2 | 3 | 4 | 5
 
@@ -36,6 +42,8 @@ export type Review = {
   author: string
   /** One-sentence summary shown under the score. */
   summary: string
+  /** Short personality line for cards, e.g. "The steady studio". */
+  nickname: string
   pros: string[]
   cons: string[]
   /** What we actually did on the platform, so the reader can judge the depth. */
@@ -52,6 +60,13 @@ export type Review = {
     docs: Rating
     support: Rating
   }
+  scoreLabels?: Partial<Record<'price' | 'reliability' | 'docs' | 'support', string>>
+  offerId?: string
+  seoTitle?: string
+  seoDescription?: string
+  seoImage?: string
+  specs?: { label: string; value: string }[]
+  relatedGuideSlugs?: string[]
 }
 
 export type ReviewUseCaseId = 'cheapest' | 'training' | 'inference' | 'beginners'
@@ -101,6 +116,7 @@ export const REVIEWS: Review[] = [
     author: 'Infovinci editorial',
     summary:
       'Unbeatable on price per hour. You are renting from an individual host, and the variance that comes with that is real.',
+    nickname: 'The bargain bench',
     pros: [
       'Lowest H100 and A100 rates we found — often half of RunPod',
       'Per-second billing with no minimum commitment',
@@ -117,6 +133,7 @@ export const REVIEWS: Review[] = [
       'Rented a single H100 SXM and an A100 80GB across four sessions totalling roughly 42 GPU-hours, running fine-tuning jobs and measuring time-to-first-token on a small inference workload. Prices sampled daily for two weeks.',
     useCases: ['cheapest', 'training'],
     scores: { price: 5, reliability: 3, docs: 3, support: 3 },
+    offerId: 'vast-ai',
   },
   {
     slug: 'runpod',
@@ -129,6 +146,7 @@ export const REVIEWS: Review[] = [
     author: 'Infovinci editorial',
     summary:
       'The best balance of predictable pricing and low friction. Serverless billing is the reason to pick it over a raw marketplace.',
+    nickname: 'The steady studio',
     pros: [
       'Fixed pod pricing — the rate you see is the rate you pay',
       'Serverless workers scale to zero, so idle time is not billed',
@@ -144,6 +162,7 @@ export const REVIEWS: Review[] = [
       'Ran a persistent pod for a week of iterative development plus a serverless endpoint for a small model, roughly 60 GPU-hours total. Compared billed hours against wall-clock time to measure idle overhead.',
     useCases: ['inference', 'beginners'],
     scores: { price: 4, reliability: 5, docs: 4, support: 4 },
+    offerId: 'runpod',
   },
   {
     slug: 'lambda',
@@ -156,6 +175,7 @@ export const REVIEWS: Review[] = [
     author: 'Infovinci editorial',
     summary:
       'The cleanest experience for multi-GPU training. Pricier per hour than the others, and capacity is the catch.',
+    nickname: 'The training bench',
     pros: [
       'Lambda Stack ships CUDA, PyTorch, and cuDNN preinstalled',
       'Per-GPU rate falls as the instance grows — 8x is cheapest',
@@ -172,8 +192,20 @@ export const REVIEWS: Review[] = [
       'Provisioned a 1x H100 PCIe and an 8x H100 SXM node for a distributed training run, 24 GPU-hours total. Recorded provisioning wait time and setup effort against a bare-metal baseline.',
     useCases: ['training', 'beginners'],
     scores: { price: 3, reliability: 5, docs: 5, support: 4 },
+    offerId: 'lambda',
   },
 ]
+
+function fromContent(review: ContentReview): Review {
+  return {
+    ...review,
+    providerSlug: review.providerSlug ?? '',
+    testedHours: review.testedHours ?? null,
+    useCases: review.useCases ?? [],
+  }
+}
+
+REVIEWS.push(...CONTENT_REVIEWS.map(fromContent))
 
 export const REVIEWS_BY_PROVIDER = Object.fromEntries(
   REVIEWS.filter((r) => r.providerSlug).map((r) => [r.providerSlug, r]),
@@ -207,4 +239,14 @@ export function reviewsForUseCase(id: ReviewUseCaseId): Review[] {
 /** Use cases that have at least one review, in declared order. */
 export function activeUseCases(): ReviewUseCase[] {
   return REVIEW_USE_CASES.filter((c) => reviewsForUseCase(c.id).length > 0)
+}
+
+/** Categories that have at least one review. Adding a review is enough to go live. */
+export function populatedCategories(): ReviewCategory[] {
+  return REVIEW_CATEGORIES.filter((c) => reviewsInCategory(c.id).length > 0)
+}
+
+/** Newest review date, used wherever the site says when the desk was last updated. */
+export function lastReviewed(): string {
+  return REVIEWS.map((review) => review.reviewedOn).sort().at(-1) ?? ''
 }

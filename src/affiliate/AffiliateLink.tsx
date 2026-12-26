@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { useT } from '../i18n/I18nProvider'
 import { hasAffiliatePrograms, type Provider } from '../data/providers'
+import { hasOfferPrograms } from '../content/offers'
+import type { Offer } from '../content/types'
 
 /**
  * Every outbound commercial link goes through here.
@@ -43,6 +45,36 @@ export function AffiliateLink({
   )
 }
 
+/** Same outbound policy as AffiliateLink, for any offer in the catalog. */
+export function OfferLink({
+  offer,
+  className,
+  children,
+  placement = 'default',
+}: {
+  offer: Offer
+  className?: string
+  children: ReactNode
+  placement?: string
+}) {
+  const isAffiliate = offer.affiliateUrl.trim().length > 0
+  const href = isAffiliate ? offer.affiliateUrl : offer.merchantUrl
+
+  return (
+    <a
+      className={className}
+      href={href}
+      target="_blank"
+      rel={isAffiliate ? 'sponsored nofollow noopener' : 'noopener'}
+      data-offer={offer.id}
+      data-placement={placement}
+      data-affiliate={isAffiliate ? 'true' : 'false'}
+    >
+      {children}
+    </a>
+  )
+}
+
 /**
  * Disclosure that must appear above any affiliate link.
  *
@@ -52,6 +84,6 @@ export function AffiliateLink({
  */
 export function AffiliateDisclosure() {
   const t = useT()
-  if (!hasAffiliatePrograms()) return null
+  if (!hasAffiliatePrograms() && !hasOfferPrograms()) return null
   return <p className="aff-note">{t('disclosure.short')}</p>
 }

@@ -1,11 +1,14 @@
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Seo } from '../seo/Seo'
-import { HeroBlock, ListCard, FeedSearch } from '../ui/HeroBlock'
+import { FeedSearch } from '../ui/HeroBlock'
 import { CategoryFilter } from '../ui/CategoryFilter'
 import { PanelGroup, PanelList } from '../ui/SplitLayout'
-import { Grid, Page, Prose, SectionTitle } from '../ui'
+import { Card, Grid, Page, Prose, SectionTitle } from '../ui'
+import { LocaleLink } from '../ui/LocaleLink'
+import { GuideScene, guideScene } from '../ui/playful'
 import { useI18n } from '../i18n/I18nProvider'
+import { NoResults } from '../ui/Feedback'
 import { staticPostsWithIds } from '../blog/posts'
 import {
   GUIDE_CATEGORIES,
@@ -18,9 +21,8 @@ import {
 /**
  * Guides index.
  *
- * Uses the same components as the reviews index — `HeroBlock`, `PanelGroup`,
- * `FeedSearch`, `ListCard` — so the two pages are structurally identical. The
- * filter appears once, in the left panel, never duplicated in the feed.
+ * Same sidebar-plus-feed shell as reviews, with illustrated tiles so the
+ * notebook feels like the rest of the playful site.
  */
 export function GuidesPage() {
   const { t } = useI18n()
@@ -87,12 +89,15 @@ export function GuidesPage() {
     </PanelGroup>
   )
 
+  const HeroArt = activeCat ? guideScene(activeCat) : GuideScene
+
   return (
     <Page>
       <Seo
         title={activeMeta ? activeMeta.label : t('page.guides.title')}
         description={activeMeta ? activeMeta.blurb : t('page.guides.lead')}
         path="/posts"
+        noIndex={Boolean(query.trim() || activeCat)}
       />
 
       <div className="landing">
@@ -102,12 +107,20 @@ export function GuidesPage() {
           </aside>
 
           <div className="landing__feed">
-            <HeroBlock
-              eyebrow={t('nav.learn')}
-              title={activeMeta ? activeMeta.label : t('page.guides.title')}
-              verdict={activeMeta ? activeMeta.blurb : t('page.guides.lead')}
-              showDisclosure={false}
-            />
+            <section className="play-guide-hero" aria-labelledby="guides-title">
+              <div className="play-guide-hero__copy">
+                <p className="play-hero__eyebrow">{t('page.guides.kicker')}</p>
+                <h1 className="play-guide-hero__title" id="guides-title">
+                  {activeMeta ? activeMeta.label : t('page.guides.title')}
+                </h1>
+                <p className="play-guide-hero__lead">
+                  {activeMeta ? activeMeta.blurb : t('page.guides.lead')}
+                </p>
+              </div>
+              <div className="play-guide-hero__art">
+                <HeroArt className="play-art play-art--guide-hero" />
+              </div>
+            </section>
 
             <SectionTitle>
               {activeMeta
@@ -125,8 +138,6 @@ export function GuidesPage() {
               resultLabel={query.trim() ? t('guides.resultsLabel') : undefined}
             />
 
-            {/* Category filter row. Mirrors the left panel so a reader can filter
-                from either place, and so this page and the reviews index match. */}
             <CategoryFilter
               chips={GUIDE_CATEGORIES.filter(
                 (c) => guidesInCategory(slugs, c.id).length > 0,
@@ -141,22 +152,34 @@ export function GuidesPage() {
             />
 
             {rest.length === 0 ? (
-              <Prose>{t('category.empty')}</Prose>
+              query.trim() ? (
+                <NoResults query={query.trim()} onClear={() => updateQuery('')} />
+              ) : (
+                <Prose>{t('category.empty')}</Prose>
+              )
             ) : (
-              <Grid min="14rem">
-                {rest.map((post) => (
-                  <ListCard
-                    key={post.slug}
-                    kind={
-                      GUIDE_CATEGORIES_BY_ID[GUIDE_CATEGORY_BY_SLUG[post.slug]]?.label ??
-                      post.category
-                    }
-                    title={post.title}
-                    summary={post.summary}
-                    href={`/post/${post.slug}`}
-                    ctaLabel={t('guides.readFull')}
-                  />
-                ))}
+              <Grid min="15rem">
+                {rest.map((post) => {
+                  const catId = GUIDE_CATEGORY_BY_SLUG[post.slug]
+                  const Scene = guideScene(catId)
+                  return (
+                    <Card key={post.slug} as="section" accent={false} className="play-guide">
+                      <div className={`play-guide__art play-guide__art--${catId ?? 'guide'}`}>
+                        <Scene className="play-art play-art--guide" />
+                      </div>
+                      <span className="aff-card__kind">
+                        {GUIDE_CATEGORIES_BY_ID[catId]?.label ?? post.category}
+                      </span>
+                      <h3 className="aff-card__title">
+                        <LocaleLink to={`/post/${post.slug}`}>{post.title}</LocaleLink>
+                      </h3>
+                      <p className="aff-card__verdict">{post.summary}</p>
+                      <LocaleLink to={`/post/${post.slug}`} className="aff-cta aff-cta--ghost">
+                        {t('guides.readFull')}
+                      </LocaleLink>
+                    </Card>
+                  )
+                })}
               </Grid>
             )}
           </div>

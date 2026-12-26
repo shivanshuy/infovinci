@@ -1,9 +1,9 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { BestPage, GuidePage, VersusPage } from './pages/AffiliatePages'
 import { HomePage, SiteFooter } from './pages/HomePage'
 import { AboutPage, DisclosurePage } from './pages/StaticPages'
+import { ContentPage } from './pages/ContentPage'
 import { ReviewPage, ReviewCategoryPage, ReviewsPage } from './pages/ReviewsPage'
 import { GuidesPage } from './pages/GuidesPage'
 import { ErrorBoundary, Loading } from './ui/Feedback'
@@ -20,6 +20,15 @@ import { applyTheme, readStoredTheme, type AppTheme } from './theme'
  */
 const LazyPostPage = lazy(() =>
   import('./pages/PostPage').then((m) => ({ default: m.PostPage })),
+)
+const LazyBestPage = lazy(() =>
+  import('./pages/AffiliatePages').then((m) => ({ default: m.BestPage })),
+)
+const LazyVersusPage = lazy(() =>
+  import('./pages/AffiliatePages').then((m) => ({ default: m.VersusPage })),
+)
+const LazyGuidePage = lazy(() =>
+  import('./pages/AffiliatePages').then((m) => ({ default: m.GuidePage })),
 )
 
 function useTheme() {
@@ -74,11 +83,12 @@ const ROUTE_DEFS: { path: string; element: ReactNode }[] = [
   { path: '/reviews/:category', element: <ReviewCategoryPage /> },
   { path: '/review/:slug', element: <ReviewPage /> },
   { path: '/products', element: <ProductsRedirect /> },
-  { path: '/best/:slug', element: <BestPage /> },
-  { path: '/vs/:pair', element: <VersusPage /> },
-  { path: '/guides/:slug', element: <GuidePage /> },
+  { path: '/best/:slug', element: <LazyBestPage /> },
+  { path: '/vs/:pair', element: <LazyVersusPage /> },
+  { path: '/guides/:slug', element: <LazyGuidePage /> },
   { path: '/about', element: <AboutPage /> },
   { path: '/disclosure', element: <DisclosurePage /> },
+  { path: '/p/:slug', element: <ContentPage /> },
 ]
 
 /** The route table for both bare and locale-prefixed paths. */
@@ -136,8 +146,7 @@ function AppShell() {
     pathWithoutLocale.startsWith('/review/') ||
     pathWithoutLocale === '/reviews/gpu-cloud' ||
     pathWithoutLocale.startsWith('/best/') ||
-    pathWithoutLocale.startsWith('/vs/') ||
-    pathWithoutLocale.startsWith('/guides/')
+    pathWithoutLocale.startsWith('/vs/')
   const guidesActive =
     pathWithoutLocale === '/posts' || pathWithoutLocale.startsWith('/post/')
 

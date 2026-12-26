@@ -30,22 +30,46 @@ export const en = {
   'common.perGpuHour': '/GPU-hr',
   'common.updated': 'Updated {date}',
   'common.verified': 'Verified {date}',
+  'common.reviewed': 'Reviewed {date}',
   'common.verifiedOn': 'Rates verified {date}.',
 
   'disclosure.short':
     'Infovinci earns a commission when you sign up through links on this page. It does not change the price you pay, and it does not affect how we rank providers.',
 
-  'home.title': 'GPU cloud reviews and prices',
+  'home.title': 'Tech reviews and guides',
   'home.lead':
-    'On-demand GPU prices per hour, read from each provider’s own pricing page.',
-  'home.kicker': 'Independent GPU cloud reviews',
-  'home.heroTitle': 'Pick a GPU cloud with the price, the catch, and the review in one place',
+    'Infovinci reviews tech products and gadgets, and writes guides that explain the tech.',
+  'home.kicker': 'Infovinci',
+  'home.heroTitle': 'We review products. We also write the guides.',
   'home.heroLead':
-    'We rent the machines, date every rate, and write the downside next to the headline number. Start with the comparison, then read the review before you sign up.',
+    'Infovinci is a review site for tech and gadgets. Read a review when you want a clear verdict, and a guide when you want the idea explained.',
+  'home.heroPhotoAlt': 'A scored phone with a review card, a laptop and camera on the test bench, and an open guide',
+  'home.product.kicker': 'Today’s pick',
+  'home.product.title': '{name} is the cheapest verified H100 hour right now',
+  'home.benefitsTitle': 'Reviews you can trust',
+  'home.benefit.dated': 'Clear verdicts',
+  'home.benefit.datedBody': 'Each review says what the product is good at, and who should skip it.',
+  'home.benefit.tested': 'The catch, written down',
+  'home.benefit.testedBody': 'The downside sits next to the pretty claim, so you can decide with both.',
+  'home.benefit.catch': 'Guides that explain',
+  'home.benefit.catchBody': 'When a review uses a term you have not met yet, a guide walks through it.',
+  'home.benefit.score': 'Independent scores',
+  'home.benefit.scoreBody': 'Rankings follow the review, not a sales pitch.',
+  'home.howTitle': 'How it works',
+  'home.how.1': 'Compare the hour',
+  'home.how.1Body': 'See who is cheapest for the GPU you actually need.',
+  'home.how.2': 'Read the review',
+  'home.how.2Body': 'Check what held, what broke, and how long we tested.',
+  'home.how.3': 'Rent with your eyes open',
+  'home.how.3Body': 'Open the provider page when the job and the price both fit.',
   'home.ctaCompare': 'Compare prices',
   'home.ctaReviews': 'Read reviews',
   'home.ctaGuides': 'Browse guides',
-  'home.featuredReviews': 'Provider reviews',
+  'home.featuredReviews': 'Reviews',
+  'home.reviewsLead': 'Reliable reviews of the products we cover. Start with a score, then read the full verdict.',
+  'home.featuredGuides': 'Guides',
+  'home.guidesLead': 'Short notes that explain the tech, so a review never has to assume you already know the jargon.',
+  'home.allReviews': 'All reviews',
   'home.chooseTitle': 'Choose by what you are doing',
   'home.chooseLead':
     'The cheapest hour is the wrong answer if the machine disappears mid-run. Match the provider to the job.',
@@ -117,49 +141,62 @@ export const en = {
   'home.newsletter.done': 'Thanks — check your inbox to confirm.',
 
   'footer.compare': 'Compare',
-  'footer.learn': 'Learn',
+  'footer.reviews': 'Reviews',
+  'footer.learn': 'Guides',
+  'footer.specGuide': 'How to read a spec sheet',
   'footer.about': 'About',
   'footer.disclosure': 'Affiliate disclosure',
+  'footer.hello': 'Write anytime. We read every note.',
   'footer.blurb':
-    'GPU cloud prices, read from each provider’s own pricing page and dated so you know how fresh they are.',
-  'footer.updated': 'Prices verified {date}',
+    'Reliable reviews of tech and gadgets, plus guides that explain the tech.',
+  'footer.updated': 'Updated {date}',
 
-  'about.title': 'How Infovinci works',
+  'about.title': 'Hi. I review gadgets, and I write the guides that explain them.',
   'about.lead':
-    'We compare GPU cloud prices so you can pick a provider without opening nine pricing pages.',
+    'Infovinci is a desk of product reviews, plus the short guides that sit beside them.',
+  'about.kicker': 'The person behind the notebook',
+  'about.jump': 'On this page',
+  'about.bioTitle': 'Who writes this',
+  'about.bioBody':
+    'I review tech and gadgets — keyboards, monitors, software, and whatever else is worth a verdict. Each review says what works, what does not, and who should skip it. When a word on the box needs explaining, I write a guide.',
+  'about.bioBody2':
+    'The reviews are meant to be reliable: a score, the catch next to the praise, and a date. If a review feels too kind, or a guide skipped the part you needed, write me. I read every note.',
+  'about.emailLabel': 'Write to me',
+  'about.hello': 'Corrections, questions, and “this review looks wrong” notes all land in the same inbox.',
   'about.howWeWork': 'What we do',
   'about.howWeWorkBody':
-    'Infovinci tracks what GPU cloud providers charge per GPU-hour, normalises every rate to the same unit, and shows it in one table. Where a provider runs a marketplace with variable pricing, we show the median and the floor rather than a single misleading number.',
-  'about.method': 'How we collect prices',
-  'about.methodRead': 'We read the source.',
+    'Infovinci reviews tech products and gadgets, then writes guides that explain the ideas behind them. A review is for the verdict. A guide is for the how and the why.',
+  'about.method': 'How we write reviews',
+  'about.methodRead': 'We look at the product.',
   'about.methodReadBody':
-    'Every price comes from the provider’s own pricing page. We do not use aggregator estimates or second-hand figures.',
-  'about.methodNormalise': 'We normalise.',
+    'Each review starts from the product itself: what it claims, what it is for, and where those two things do not match.',
+  'about.methodNormalise': 'We write the catch.',
   'about.methodNormaliseBody':
-    'Rates are converted to USD per GPU per hour, on demand, for a single GPU, so the comparison is like for like. Multi-GPU discounts are noted, not hidden.',
-  'about.methodVerify': 'We date everything.',
+    'The downside sits next to the praise. A score without the reason is just a number.',
+  'about.methodVerify': 'We date the work.',
   'about.methodVerifyBody':
-    'Each provider carries the date its prices were read. The catalog was last verified {date}. If a price is stale, it is marked, not quietly kept.',
+    'Reviews and guides carry a date. The latest review is from {date}. If something is stale, it is marked, not quietly kept.',
   'about.howWeEarn': 'How we make money',
   'about.howWeEarnBody':
-    'Infovinci does not currently earn affiliate commissions. Links go to each provider’s own pricing page. If that changes, this page and a disclosure will say so before any paid link goes live.',
+    'Infovinci does not currently earn affiliate commissions. Links go to the product or provider page. If that changes, this page and a disclosure will say so before any paid link goes live.',
   'about.independence': 'Editorial independence',
   'about.independenceBody':
-    'Tables are sorted by price, which is a number, not an opinion. Rankings follow the measured rates and the written review, not a commercial relationship.',
-  'about.covered': 'Providers we track',
+    'Scores follow the written review, not a sales pitch. A product ranks because of what the review found, not because of a commercial relationship.',
+  'about.covered': 'What we cover',
+  'about.moreSoon': 'More categories go live after hands-on testing.',
 
   'disclosure.title': 'How links work',
   'disclosure.lead':
     'Infovinci does not currently take affiliate commissions. This page will change if that becomes true.',
   'disclosure.how': 'Where the links go',
   'disclosure.howBody':
-    'Check price and Visit open the provider’s own pricing or product page. They are ordinary outbound links.',
+    'Check price and Visit open the product or merchant page. They are ordinary outbound links.',
   'disclosure.what': 'What that means for you',
   'disclosure.whatBody':
     'You pay the provider directly. Infovinci does not add a fee, and it does not currently receive a commission from those clicks.',
   'disclosure.ranking': 'How ranking works',
   'disclosure.rankingBody':
-    'Price tables are sorted by verified GPU-hour rate, cheapest first. Reviews are scored from the written pros, cons, and test method.',
+    'Reviews are scored from the written pros, cons, and test method. Price tables, where they exist, are sorted from verified rates.',
   'disclosure.links': 'If this changes',
   'disclosure.linksBody':
     'If Infovinci joins an affiliate program, paid links will be marked, and a disclosure will appear on pages that carry them.',
@@ -171,7 +208,7 @@ export const en = {
   'state.loadingPrices': 'Loading verified prices',
   'state.loadingPage': 'Loading page',
   'state.error.title': 'That didn’t load',
-  'state.error.body': 'Something went wrong on our side. Try again, or compare providers instead.',
+  'state.error.body': 'Something went wrong on our side. Try again, or go back to the reviews.',
   'state.error.retry': 'Try again',
   'state.noResults': 'Nothing matches “{query}”.',
   'state.clearSearch': 'Clear search',
@@ -180,7 +217,7 @@ export const en = {
 
   'review.overall': 'Overall',
   'review.by': 'Reviewed by {author}',
-  'review.reviewedOn': 'last used {date}',
+  'review.reviewedOn': 'reviewed {date}',
   'review.tested': '{hours} GPU-hours tested',
   'review.pros': 'What works',
   'review.cons': 'What doesn’t',
@@ -193,19 +230,20 @@ export const en = {
   'review.readFull': 'Read the full review',
   'review.reviews': 'Reviews',
 
-  'page.reviews.title': 'GPU cloud provider reviews',
+  'page.reviews.title': 'Tech and gadget reviews',
   'page.reviews.lead':
-    'Hands-on reviews of the providers we track. Each one states how many GPU-hours we ran and what we ran on them.',
+    'Reliable reviews of the products we cover. Each one says what works, what does not, and who it is for.',
 
   'page.guides.title': 'Guides',
+  'page.guides.kicker': 'The notebook',
   'page.guides.lead':
-    'Training, inference, agents, and infrastructure explainers. Use them to decide which GPU and which provider the work actually needs.',
+    'Short, practical notes that explain the tech. Read one when a review uses a term you want unpacked.',
   'guides.readFull': 'Read the guide',
-  'guides.nextStep': 'Need a GPU for this?',
+  'guides.nextStep': 'Want the verdict too?',
   'guides.nextStepBody':
-    'Compare current GPU-hour rates, then read the provider review before you rent a machine.',
-  'guides.compareCta': 'Compare GPU prices',
-  'guides.reviewCta': 'Read provider reviews',
+    'A guide explains the idea. A review tells you whether the product is worth it.',
+  'guides.compareCta': 'Browse reviews',
+  'guides.reviewCta': 'Read the reviews',
 
   'category.all': 'All',
   'category.filter': 'Filter by category',
@@ -248,6 +286,17 @@ export const en = {
   'home.use.training': 'Multi-GPU training',
   'home.use.inference': 'Serving a model',
   'home.use.beginners': 'First GPU cloud',
+
+  'engage.share': 'Share',
+  'engage.copy': 'Copy link',
+  'engage.copied': 'Copied',
+  'engage.toc': 'On this page',
+  'engage.related': 'Related',
+  'engage.offer': 'Where to get it',
+  'engage.readTime': '{minutes} min read',
+  'engage.page': 'Page',
+  'engage.shareX': 'Share on X',
+  'engage.shareLinkedIn': 'Share on LinkedIn',
 }
 
 export type Messages = typeof en

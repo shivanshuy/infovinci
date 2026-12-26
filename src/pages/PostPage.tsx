@@ -13,6 +13,10 @@ import { LocaleBreadcrumbs, LocaleLink } from '../ui/LocaleLink'
 import { Callout, Kicker, Page, PageTitle, Lead } from '../ui'
 import { useI18n } from '../i18n/I18nProvider'
 import { categoryForGuide } from '../data/guideCategories'
+import { seoFrom, readingMinutes, sectionId } from '../content/seo'
+import { CONTENT_GUIDES_BY_SLUG } from '../content/load'
+import { OfferBox, RelatedLinks, ShareBar, Toc } from '../ui/Engage'
+import { REVIEWS_BY_SLUG } from '../data/reviews'
 
 /**
  * One guide.
@@ -48,6 +52,18 @@ export function PostPage() {
 
   const cat = categoryForGuide(post.slug)
   const url = `${SITE_URL}/post/${post.slug}`
+  const seo = seoFrom(post, { title: post.title, description: post.summary })
+  const contentGuide = CONTENT_GUIDES_BY_SLUG[post.slug]
+  const toc = (contentGuide?.sections ?? []).map((section, index) => ({
+    id: sectionId(section.heading, index),
+    label: section.heading,
+  }))
+  const relatedReview = post.relatedReviewSlug
+    ? REVIEWS_BY_SLUG[post.relatedReviewSlug]
+    : undefined
+  const minutes = readingMinutes(
+    `${post.summary} ${contentGuide?.sections.map((s) => s.body).join(' ') ?? post.summary}`,
+  )
 
   const crumbs = [
     { label: t('nav.home'), to: '/' },
@@ -59,8 +75,9 @@ export function PostPage() {
   return (
     <Page>
       <Seo
-        title={post.title}
-        description={post.summary}
+        title={seo.title}
+        description={seo.description}
+        image={seo.image}
         path={`/post/${post.slug}`}
         type="article"
         publishedTime={post.dateISO}
@@ -80,6 +97,9 @@ export function PostPage() {
       <Kicker>{cat?.label ?? post.category}</Kicker>
       <PageTitle>{post.title}</PageTitle>
       <Lead>{post.summary}</Lead>
+      <p className="engage-readtime">{t('engage.readTime', { minutes })}</p>
+      <ShareBar title={post.title} />
+      <Toc items={toc} />
 
       {post.slug === EDGE_STACK_SLUG ? (
         <div className="panel panel--article">
@@ -97,6 +117,15 @@ export function PostPage() {
         <div className="panel panel--article">
           <A2uiGuide />
         </div>
+      ) : contentGuide ? (
+        <div className="panel panel--article">
+          {contentGuide.sections.map((section, index) => (
+            <section key={section.heading} id={sectionId(section.heading, index)}>
+              <h2 className="engage-section-title">{section.heading}</h2>
+              <p>{section.body}</p>
+            </section>
+          ))}
+        </div>
       ) : post.richDoc ? (
         <div className="panel panel--article">
           <ArticleBody doc={post.richDoc} />
@@ -107,14 +136,24 @@ export function PostPage() {
         </div>
       )}
 
+      <OfferBox offerId={post.offerId} placement="guide-page" />
+      <RelatedLinks
+        title={t('engage.related')}
+        items={
+          relatedReview
+            ? [{ to: `/review/${relatedReview.slug}`, label: relatedReview.subject }]
+            : []
+        }
+      />
+
       <Callout label={t('guides.nextStep')}>
         <p>{t('guides.nextStepBody')}</p>
         <div className="home-hero__actions">
-          <LocaleLink className="aff-cta" to="/reviews/gpu-cloud">
+          <LocaleLink className="aff-cta" to="/reviews">
             {t('guides.compareCta')}
           </LocaleLink>
-          <LocaleLink className="aff-cta aff-cta--ghost" to="/reviews">
-            {t('guides.reviewCta')}
+          <LocaleLink className="aff-cta aff-cta--ghost" to="/posts">
+            {t('home.allGuides')}
           </LocaleLink>
         </div>
       </Callout>
