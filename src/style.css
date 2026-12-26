@@ -1,4 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@400;500;600;700&display=swap');
+/* Fonts are loaded via <link> in index.html, not @import.
+ *
+ * @import creates a request chain (HTML → CSS → font CSS → font files) where
+ * each step waits for the previous one. A <link> in the document head is
+ * discovered immediately and loads in parallel with the stylesheet.
+ *
+ * The families, weights, and fallbacks are identical; only the delivery changed.
+ * Weights in use: 400, 500, 600, 700. Italics are synthesised, which is why the
+ * italic axis is no longer requested.
+ */
 
 :root {
   /* White Dwarf — DD.NYC–style light theme (black + #f35422 + neutral grays, awwwards.com/sites/dd-nyc) */
@@ -18,6 +27,8 @@
   --accent: #f35422;
   --accent-muted: #d63d12;
   --header-bg: #f0f0f0;
+  --header-fg: #0a0a0a;
+  --header-muted: #5c5c5c;
   --section-head-bg: #ffffff;
   /* Playground + React Flow–style dot grid (faded neutral) */
   --arkmind-playground-dot: rgba(100, 100, 112, 0.22);
@@ -68,6 +79,8 @@
   --accent: #f59e0b;
   --accent-muted: #fbbf24;
   --header-bg: #111827;
+  --header-fg: #f9fafb;
+  --header-muted: #9ca3af;
   --section-head-bg: var(--bg);
   --arkmind-playground-dot: rgba(249, 250, 251, 0.18);
   --arkmind-playground-surface: var(--paper);
@@ -111,13 +124,12 @@ body {
   width: 100%;
   max-width: min(1600px, 100%);
   margin: 0 auto;
-  height: 100%;
+  /* Document-level scrolling: the footer, anchor links, and browser scroll
+     restoration all depend on this. Do not restore height:100%/overflow:hidden. */
   min-height: 100%;
-  max-height: 100%;
   padding-top: 4px;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   background: var(--bg);
   border: 1px solid var(--border-strong);
   border-top: none;
@@ -205,7 +217,6 @@ code {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   text-align: left;
 }
 
@@ -238,7 +249,7 @@ code {
   font-size: 1.625rem;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: var(--fg);
+  color: var(--header-fg);
   line-height: 1.12;
 }
 
@@ -254,7 +265,7 @@ code {
   border: 1px solid var(--border-strong);
   border-radius: 2px;
   background: var(--control-on-chrome-bg);
-  color: var(--fg);
+  color: var(--header-fg);
   cursor: pointer;
   font-size: 0.6875rem;
   font-weight: 600;
@@ -363,84 +374,103 @@ button.app__header-nav-link {
 }
 
 .theme-switch {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
+  position: relative;
 }
 
-.theme-switch__label {
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.theme-switch__control {
+.theme-switch__trigger {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-}
-
-.theme-switch__option {
-  font-size: 0.62rem;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-}
-
-.theme-switch__option--active {
-  color: var(--fg);
-  font-weight: 600;
-}
-
-.theme-switch__toggle {
-  position: relative;
-  width: 2.6rem;
-  height: 1.3rem;
-  display: inline-flex;
-  align-items: center;
-}
-
-.theme-switch__toggle input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  border: 0;
-  padding: 0;
-  clip: rect(0 0 0 0);
-  overflow: hidden;
-}
-
-.theme-switch__slider {
-  position: absolute;
-  inset: 0;
+  height: 1.9rem;
+  padding: 0 0.5rem;
   border: 1px solid var(--border-strong);
-  background: var(--panel-bg);
-  border-radius: 999px;
-  transition: border-color 0.15s ease;
+  border-radius: 4px;
+  background: var(--control-on-chrome-bg);
+  color: var(--header-fg);
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
-.theme-switch__slider::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 0.85rem;
-  height: 0.85rem;
-  border-radius: 999px;
-  background: var(--accent);
-  transition:
-    transform 0.18s ease,
-    background 0.15s ease;
+.theme-switch__trigger:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--control-on-chrome-bg-hover);
 }
 
-.theme-switch__toggle input:checked + .theme-switch__slider::after {
-  transform: translateX(1.25rem);
-}
-
-.theme-switch__toggle input:focus-visible + .theme-switch__slider {
+.theme-switch__trigger:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.theme-switch__current {
+  max-width: 7.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.theme-switch__swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(10, 10, 10, 0.18);
+  flex-shrink: 0;
+}
+
+.theme-switch__swatch--white-dwarf {
+  background: #f35422;
+}
+
+.theme-switch__swatch--black-hole {
+  background: #f59e0b;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.theme-switch__menu {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  z-index: 40;
+  min-width: 11.5rem;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  box-shadow: 0 12px 28px -14px rgba(10, 10, 10, 0.28);
+}
+
+[data-scheme='dark'] .theme-switch__menu {
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.6);
+}
+
+.theme-switch__choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  text-align: left;
+}
+
+.theme-switch__choice:hover,
+.theme-switch__choice--active {
+  background: var(--panel-bg);
+}
+
+.theme-switch__choice--active {
+  font-weight: 600;
 }
 
 .app__header-rail .theme-switch {
@@ -451,14 +481,12 @@ button.app__header-nav-link {
   flex: 1;
   min-height: 0;
   display: flex;
-  overflow: auto;
 }
 
 .app__main {
   flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
-  overflow: auto;
 }
 
 .enduser-chat {
@@ -749,6 +777,56 @@ button.app__header-nav-link {
   gap: 1rem;
 }
 
+/* —— Clear separation between the two panes ——
+ * The mockup's defining trait: a visible vertical rule at the sidebar edge and
+ * generous space before the content column. Without this the panes read as one
+ * flow, which is what made the reviews page look mixed.
+ */
+
+@media (min-width: 960px) {
+  .landing__sidebar {
+    padding-right: 1.35rem;
+    border-right: 1px solid var(--border);
+  }
+}
+
+/* —— In-feed page header ——
+ * Lives inside the feed column, not above the grid, so the sidebar starts at the
+ * same vertical position as the title. This is what keeps the left edge filled.
+ */
+
+.rev-head {
+  margin: 0 0 1rem;
+}
+
+.rev-head__eyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-muted);
+}
+
+.rev-head__title {
+  margin: 0 0 0.4rem;
+  font-family: 'Outfit', var(--sans);
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+
+.rev-head__lead {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text);
+  max-width: 44rem;
+}
+
 .landing-widget {
   border: 1px solid var(--border);
   border-radius: 4px;
@@ -757,7 +835,7 @@ button.app__header-nav-link {
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
 }
 
-[data-theme='black-hole'] .landing-widget {
+[data-scheme='dark'] .landing-widget {
   box-shadow: none;
 }
 
@@ -1101,7 +1179,7 @@ button.app__header-nav-link {
   box-shadow: 0 10px 28px -12px rgba(10, 10, 10, 0.12);
 }
 
-[data-theme='black-hole'] .landing-feature:hover {
+[data-scheme='dark'] .landing-feature:hover {
   box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.45);
 }
 
@@ -1217,7 +1295,7 @@ button.app__header-nav-link {
     linear-gradient(90deg, var(--muted), var(--panel-bg));
 }
 
-[data-theme='black-hole'] .landing-thumb--v4 {
+[data-scheme='dark'] .landing-thumb--v4 {
   background-image: linear-gradient(
       to top,
       color-mix(in srgb, var(--fg) 25%, transparent) 0%,
@@ -1323,7 +1401,13 @@ button.app__header-nav-link {
   box-shadow: 0 10px 24px -14px rgba(10, 10, 10, 0.12);
 }
 
-[data-theme='black-hole'] .landing-card:hover {
+.landing-card:focus-visible,
+.landing-feature:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[data-scheme='dark'] .landing-card:hover {
   box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.4);
 }
 
@@ -1369,9 +1453,9 @@ button.app__header-nav-link {
 
 .landing-card__cat {
   font-family: var(--mono);
-  font-size: 0.58rem;
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent-muted);
 }
@@ -1427,7 +1511,7 @@ button.app__header-nav-link {
   grid-template-columns: 1fr;
   gap: 1.25rem;
   padding: 1.25rem 0 1rem;
-  background: var(--header-bg);
+  background: transparent;
   color: var(--text);
   padding-left: 0;
   padding-right: 0;
@@ -1475,7 +1559,7 @@ button.app__header-nav-link {
   font-size: 0.6875rem;
   color: var(--muted);
   border-top: 1px solid var(--border);
-  background: var(--header-bg);
+  background: transparent;
 }
 
 /* —— Long-form article body (structured blocks) —— */

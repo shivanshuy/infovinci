@@ -1,5 +1,4 @@
 import type { RichArticleDoc } from './types'
-
 import webServerArticle from './content/webServerContent.js'
 import elasticContent from './content/elasticContent.js'
 import capArticle from './content/capContent.js'
@@ -8,7 +7,6 @@ import mcpContent from './content/mcpContent.js'
 import transformersContent from './content/transformersContent.js'
 import neuralNetsContent from './content/neuralNetsContent.js'
 import ggufContent from './content/ggufContent.js'
-import lmFromScratchContent from './content/lmFromScratchContent.js'
 import promptEngineeringContent from './content/promptEngineeringContent.js'
 import datasetsContent from './content/datasetsContent.js'
 import peftPhiMiniContent from './content/peftPhiMiniContent.js'
@@ -16,7 +14,7 @@ import peftUsingUnslothContent from './content/peftUsingUnslothContent.js'
 import installUnslothContent from './content/installUnslothContent.js'
 import developmentInPythonContent from './content/developmentInPythonContent.js'
 import aiAgentContentM from './content/aiAgentContent.js'
-import langChainLangGraphAIAgentContent from './content/langChainLangGraphAIAgentContent.js'
+import instructionDatasetsContent from './content/langChainLangGraphAIAgentContent.js'
 import llamaCppContent from './content/llamaCppContent.js'
 import peftContent from './content/peftContent.js'
 import instructionTuningContent from './content/instructionTuningContent.js'
@@ -54,7 +52,6 @@ export const BUNDLED_ARTICLES: BundledArticle[] = [
   { slug: 'cuda', dateISO: '2026-05-15', category: 'Article', doc: cudaContent as RichArticleDoc },
   { slug: 'cap', dateISO: '2026-05-14', category: 'Article', doc: capArticle as RichArticleDoc },
   { slug: 'gguf', dateISO: '2026-05-13', category: 'Article', doc: ggufContent as RichArticleDoc },
-  { slug: 'create-lm', dateISO: '2026-05-12', category: 'Article', doc: lmFromScratchContent as RichArticleDoc },
   { slug: 'prompt', dateISO: '2026-05-11', category: 'Article', doc: promptEngineeringContent as RichArticleDoc },
   { slug: 'function-call', dateISO: '2026-05-10', category: 'Article', doc: functionCallingContent as RichArticleDoc },
   { slug: 'dev-python', dateISO: '2026-05-09', category: 'Article', doc: developmentInPythonContent as RichArticleDoc },
@@ -68,10 +65,10 @@ export const BUNDLED_ARTICLES: BundledArticle[] = [
   { slug: 'install-llamacpp', dateISO: '2026-05-01', category: 'Article', doc: llamaCppContent as RichArticleDoc },
   { slug: 'ai-agent', dateISO: '2026-04-30', category: 'Article', doc: aiAgentContentM as RichArticleDoc },
   {
-    slug: 'ai-agent-langchain',
+    slug: 'instruction-datasets',
     dateISO: '2026-04-29',
     category: 'Article',
-    doc: langChainLangGraphAIAgentContent as RichArticleDoc,
+    doc: instructionDatasetsContent as RichArticleDoc,
   },
   {
     slug: 'tune-phi3.5-mini',

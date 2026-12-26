@@ -1,0 +1,936 @@
+/* —— Mockup-exact spacing and type ——
+ *
+ * The reference mockup (`infovinci-affiliate-layout.html`) is the design source
+ * of truth for spacing, type scale, and component sizing. Infovinci had drifted
+ * ~30% larger on every measure, which is why it read as loose rather than crisp.
+ *
+ * This file is loaded last and restates the mockup's values exactly, mapped onto
+ * the site's existing tokens and class names. Everything below is a direct
+ * translation of a rule in the mockup:
+ *
+ *   .iv-body          padding 14px, gap 16px, grid 200px / 1fr
+ *   .iv-side          gap 12px
+ *   .iv-widget        padding 11px 12px 12px
+ *   .iv-widget h4     margin 0 0 8px, 10.5px
+ *   .iv-wtext         margin 0 0 8px, 11px
+ *   .iv-field         height 30px, margin-bottom 7px
+ *   .iv-btn           height 30px
+ *   .iv-btn--ghost    height 28px
+ *   ul                margin 0 0 9px, gap 8px
+ *   .iv-feed          gap 12px
+ *   .iv-hero          padding 12px 14px
+ *   .iv-eyebrow       margin 0 0 5px, 9px
+ *   .iv-h1            margin 0 0 6px, 19px
+ *   .iv-verdict       margin 0 0 9px, 12px
+ *   .iv-chips         gap 5px, margin-bottom 9px
+ *   .iv-chips span    padding 4px 8px, 8.5px
+ *   .iv-disc          padding 7px 9px, 10px
+ *   th                padding 7px 10px, 8.5px
+ *   td                padding 8px 10px, 11px
+ *   .iv-cta           height 26px, padding 0 11px, 8.5px
+ *   .iv-hdr           padding 10px 14px
+ *   .iv-navlink       padding 6px 9px, 9.5px
+ */
+
+/* —— Page shell: 14px, not 20–32px —— */
+
+.page {
+  padding: 14px;
+}
+
+@media (min-width: 720px) {
+  .page {
+    padding: 14px 16px 18px;
+  }
+}
+
+/* —— Header: 10px 14px, tighter row gap —— */
+
+.app__header {
+  padding: 10px 14px;
+}
+
+.app__header-bar {
+  gap: 10px 14px;
+  min-height: 2.75rem;
+}
+
+.app__title {
+  font-size: 1.1875rem; /* 19px, matching .iv-brand */
+}
+
+.app__header-nav {
+  gap: 5px;
+}
+
+.app__header-nav-link {
+  padding: 6px 9px;
+  font-size: 0.59375rem; /* 9.5px, matching .iv-navlink */
+  letter-spacing: 0.06em;
+  min-height: 0;
+}
+
+.app__header-rail {
+  gap: 8px;
+}
+
+.app__chat-toggle {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.lang__trigger {
+  height: 1.9rem;
+  font-size: 0.59375rem;
+  min-height: 0;
+}
+
+.theme-switch__trigger,
+.theme-switch__current {
+  font-size: 0.59375rem;
+}
+
+/* —— Two-pane shell: 200px sidebar, 16px gap —— */
+
+.landing {
+  padding-inline: 0;
+}
+
+.landing__shell {
+  gap: 12px;
+  padding-top: 0;
+}
+
+@media (min-width: 960px) {
+  .landing__shell {
+    grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr); /* 200px */
+    gap: 16px;
+  }
+}
+
+.landing__sidebar {
+  gap: 12px;
+}
+
+@media (min-width: 960px) {
+  .landing__sidebar {
+    padding-right: 0;
+    border-right: 1px solid var(--border);
+  }
+}
+
+.landing__feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* —— Widgets: 11px 12px 12px —— */
+
+.landing-widget {
+  padding: 11px 12px 12px;
+  border-radius: 4px;
+}
+
+.landing-widget__title {
+  margin: 0 0 8px;
+  font-family: var(--sans);
+  font-size: 0.65625rem; /* 10.5px, matching .iv-widget h4 */
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.landing-widget__title-icon {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+}
+
+.landing-widget__text {
+  margin: 0 0 8px;
+  font-size: 0.6875rem; /* 11px */
+  line-height: 1.45;
+}
+
+/* —— Panel rows inside widgets —— */
+
+.panel-list {
+  gap: 1px;
+  margin: 0 0 9px;
+}
+
+.panel-row {
+  min-height: 26px;
+  padding: 0 4px;
+  font-size: 0.6875rem; /* 11px, matching .iv-pmeta b */
+  border: 1px solid transparent;
+  border-radius: 2px;
+}
+
+.panel-row__count {
+  font-size: 0.59375rem; /* 9.5px */
+}
+
+.split__note {
+  margin: 6px 0 0;
+  font-size: 0.59375rem; /* 9.5px */
+  line-height: 1.45;
+}
+
+/* —— Inputs and buttons: 30px / 28px —— */
+
+.landing-newsletter__input {
+  height: 30px;
+  padding: 0 8px;
+  font-size: 0.6875rem;
+  margin-bottom: 7px;
+  border-radius: 2px;
+}
+
+.landing-newsletter__btn {
+  height: 30px;
+  border-radius: 4px;
+  font-size: 0.59375rem; /* 9.5px */
+  letter-spacing: 0.06em;
+}
+
+.landing-widget__btn {
+  height: 28px;
+  font-size: 0.5625rem; /* 9px, matching .iv-btn--ghost */
+}
+
+.aff-cta {
+  height: 26px;
+  padding: 0 11px;
+  font-size: 0.53125rem; /* 8.5px, matching .iv-cta */
+  letter-spacing: 0.05em;
+  border-radius: 3px;
+}
+
+.home-picks__cta {
+  height: 22px;
+  padding: 0 7px;
+  font-size: 0.5rem; /* 8px */
+}
+
+/* —— Sidebar list rows: 8px gap, 11px name / 10px meta —— */
+
+.home-picks,
+.home-providers {
+  gap: 8px;
+  margin: 0 0 9px;
+}
+
+.home-picks__row,
+.home-providers__row {
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
+.home-picks__meta b,
+.home-providers__name {
+  font-size: 0.6875rem; /* 11px */
+}
+
+.home-picks__meta em,
+.home-providers__best {
+  font-size: 0.625rem; /* 10px */
+}
+
+.home-picks__model {
+  font-size: 0.5rem; /* 8px */
+  padding: 2px 4px;
+}
+
+/* —— Hero: 12px 14px, 19px title, 12px verdict —— */
+
+.home-hero {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-left-width: 4px;
+  border-radius: 4px;
+}
+
+.home-hero__eyebrow {
+  margin: 0 0 5px;
+  font-size: 0.5625rem; /* 9px, matching .iv-eyebrow */
+  letter-spacing: 0.09em;
+}
+
+.home-hero__title {
+  margin: 0 0 6px;
+  font-size: 1.1875rem; /* 19px, matching .iv-h1 */
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.home-hero__verdict {
+  margin: 0 0 9px;
+  font-size: 0.75rem; /* 12px, matching .iv-verdict */
+  line-height: 1.5;
+}
+
+.home-hero__chips {
+  gap: 5px;
+  margin-bottom: 9px;
+}
+
+.home-hero__chips a {
+  padding: 4px 8px;
+  font-size: 0.53125rem; /* 8.5px */
+  border-radius: 2px;
+}
+
+/* —— Disclosure: 7px 9px, 10px —— */
+
+.aff-note {
+  margin: 0 0 12px;
+  padding: 7px 9px;
+  border-left-width: 3px;
+  border-radius: 2px;
+  font-size: 0.625rem; /* 10px, matching .iv-disc */
+  line-height: 1.5;
+}
+
+/* Inside the hero block the disclosure is the last element, so it carries no
+   bottom margin — otherwise the box gets a ragged bottom edge. */
+.home-hero .aff-note {
+  margin-bottom: 0;
+}
+
+/* —— Feed search: one implementation, used above every list —— */
+
+.feed-search {
+  margin: 0 0 10px;
+  max-width: 20rem;
+}
+
+.feed-search .landing-search {
+  width: 100%;
+  max-width: none;
+  height: 30px;
+  font-size: 0.6875rem;
+}
+
+/* —— Hero meta row: hours, score, and the primary action ——
+ * Sits above the disclosure inside the hero box so the block reads as one unit.
+ */
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 9px;
+  font-family: var(--mono);
+  font-size: 0.59375rem; /* 9.5px */
+  color: var(--muted);
+}
+
+.hero-meta__text {
+  color: var(--muted);
+}
+
+.hero-meta__score {
+  font-family: 'Outfit', var(--sans);
+  font-size: 1.125rem; /* 18px */
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-muted);
+}
+
+.hero-meta__score em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 1px;
+}
+
+/* The CTA always sits at the far right of the meta row. */
+.hero-meta__cta {
+  margin-left: auto;
+}
+
+@media (max-width: 560px) {
+  .hero-meta__cta {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* —— Tables: th 7px 10px, td 8px 10px —— */
+
+.aff-table th {
+  padding: 7px 10px;
+  font-size: 0.53125rem; /* 8.5px, matching th */
+}
+
+.aff-table td {
+  padding: 8px 10px;
+  font-size: 0.6875rem; /* 11px, matching td */
+}
+
+.aff-table-wrap {
+  margin-bottom: 12px;
+  border-radius: 4px;
+}
+
+.aff-provider {
+  font-size: 0.71875rem; /* 11.5px, matching td b */
+}
+
+.aff-cell-note {
+  font-size: 0.59375rem; /* 9.5px, matching td em */
+  margin-top: 1px;
+}
+
+.aff-cell-price b {
+  font-size: 0.71875rem;
+}
+
+.aff-cell-price em {
+  font-size: 0.59375rem;
+}
+
+.aff-cell-billing,
+.aff-cell-bestfor {
+  font-size: 0.6875rem;
+}
+
+/* —— Calculator —— */
+
+.aff-calc {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.aff-calc__title {
+  font-size: 0.8125rem; /* 13px, matching .iv-feedhead h3 */
+  margin-bottom: 2px;
+}
+
+.aff-calc__lead {
+  font-size: 0.6875rem;
+  margin-bottom: 10px;
+}
+
+.aff-calc__controls {
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.aff-calc__field {
+  font-size: 0.5625rem; /* 9px */
+}
+
+.aff-calc__field select,
+.aff-calc__field input[type='number'] {
+  height: 30px;
+  font-size: 0.6875rem;
+}
+
+.aff-calc__rows {
+  gap: 5px;
+  margin-bottom: 9px;
+}
+
+.aff-calc__row {
+  padding: 6px 8px;
+  gap: 8px;
+}
+
+.aff-calc__name {
+  font-size: 0.6875rem;
+}
+
+.aff-calc__name em,
+.aff-calc__total em {
+  font-size: 0.59375rem;
+}
+
+.aff-calc__total {
+  font-size: 0.6875rem;
+}
+
+.aff-calc__saving {
+  font-size: 0.6875rem;
+  margin-bottom: 6px;
+}
+
+.aff-calc__stamp {
+  font-size: 0.5625rem; /* 9px */
+}
+
+/* —— Page headings and prose —— */
+
+.aff-h1 {
+  margin: 0 0 6px;
+  font-size: 1.1875rem; /* 19px, matching .iv-h1 */
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.aff-h2 {
+  margin: 14px 0 6px;
+  font-size: 0.8125rem; /* 13px, matching .iv-feedhead h3 */
+  letter-spacing: -0.01em;
+}
+
+.aff-h3 {
+  font-size: 0.75rem;
+}
+
+.aff-verdict {
+  margin: 0 0 9px;
+  font-size: 0.75rem; /* 12px, matching .iv-verdict */
+  line-height: 1.5;
+}
+
+.aff-prose {
+  margin: 0 0 10px;
+  font-size: 0.6875rem; /* 11px */
+  line-height: 1.55;
+}
+
+.aff-bullets {
+  margin: 0 0 10px;
+  font-size: 0.6875rem;
+  line-height: 1.55;
+}
+
+.aff-links {
+  gap: 4px 10px;
+  margin-bottom: 12px;
+}
+
+.aff-links a {
+  font-size: 0.6875rem;
+}
+
+/* —— In-feed header (reviews index) —— */
+
+.rev-head {
+  margin: 0 0 12px;
+}
+
+.rev-head__eyebrow {
+  margin: 0 0 5px;
+  font-size: 0.5625rem; /* 9px */
+  letter-spacing: 0.09em;
+}
+
+.rev-head__title {
+  margin: 0 0 6px;
+  font-size: 1.1875rem; /* 19px */
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.rev-head__lead {
+  margin: 0;
+  font-size: 0.75rem; /* 12px */
+  line-height: 1.5;
+}
+
+/* —— Feature block: 12px 14px, 4px accent rule —— */
+
+.split-feature {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  gap: 12px;
+  border-left-width: 4px;
+  border-radius: 4px;
+}
+
+.split-feature__kicker {
+  font-size: 0.5625rem; /* 9px */
+  letter-spacing: 0.09em;
+}
+
+.split-feature__title {
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+}
+
+.split-feature__verdict {
+  margin: 3px 0 0;
+  font-size: 0.75rem; /* 12px */
+  line-height: 1.5;
+}
+
+.split-feature__meta {
+  font-size: 0.59375rem; /* 9.5px */
+}
+
+.split-feature__cta {
+  margin-top: 6px;
+  font-size: 0.5625rem; /* 9px */
+}
+
+.split-feature__score {
+  min-width: 3.75rem;
+  padding-left: 12px;
+}
+
+.split-feature__scoreNum {
+  font-size: 1.375rem; /* 22px */
+}
+
+.split-feature__scoreOf {
+  font-size: 0.5625rem;
+}
+
+/* —— Cards and grids: 12px gap —— */
+
+.ui-grid {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ui-card {
+  padding: 11px 12px 12px;
+  border-radius: 4px;
+  border-left-width: 3px;
+}
+
+.aff-card__kind {
+  font-size: 0.53125rem; /* 8.5px */
+  letter-spacing: 0.07em;
+}
+
+.aff-card__title {
+  margin: 3px 0 4px;
+  font-size: 0.71875rem; /* 11.5px */
+  line-height: 1.25;
+}
+
+.aff-card__verdict {
+  font-size: 0.625rem; /* 10px */
+  line-height: 1.45;
+}
+
+.aff-card__meta {
+  margin: 4px 0 0;
+  font-size: 0.59375rem; /* 9.5px */
+}
+
+.aff-card__more {
+  margin-top: 6px;
+  font-size: 0.5625rem;
+}
+
+/* —— Review strip —— */
+
+.rev-strip {
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.rev-strip__item {
+  width: 11.5rem;
+}
+
+.rev-strip__link {
+  padding: 9px 10px;
+  gap: 3px;
+  border-left-width: 3px;
+}
+
+.rev-strip__kind {
+  font-size: 0.53125rem;
+}
+
+.rev-strip__name {
+  font-size: 0.75rem;
+}
+
+.rev-strip__date {
+  font-size: 0.5625rem;
+}
+
+/* —— Review blocks —— */
+
+.ui-review {
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-left-width: 3px;
+}
+
+.ui-review__title {
+  font-size: 0.9375rem; /* 15px */
+}
+
+.ui-review__byline {
+  font-size: 0.5625rem; /* 9px */
+}
+
+.ui-review__summary {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.ui-review__proscons {
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ui-review__subhead {
+  margin: 0 0 4px;
+  font-size: 0.53125rem;
+}
+
+.ui-review__pros ul,
+.ui-review__cons ul {
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  padding-left: 14px;
+}
+
+.ui-review__pros li + li,
+.ui-review__cons li + li {
+  margin-top: 4px;
+}
+
+.ui-review__scores {
+  gap: 4px 12px;
+  margin-bottom: 10px;
+  padding-top: 8px;
+}
+
+.ui-review__scoreRow dt {
+  font-size: 0.6875rem;
+}
+
+.ui-review__method {
+  margin-bottom: 10px;
+  font-size: 0.6875rem;
+}
+
+.ui-review__method summary {
+  font-size: 0.5625rem;
+}
+
+.ui-review__actions {
+  gap: 8px;
+}
+
+/* —— Stars —— */
+
+.ui-stars {
+  gap: 6px;
+}
+
+.ui-stars__track {
+  width: 3.75rem;
+  height: 0.5rem;
+}
+
+.ui-stars--small .ui-stars__track {
+  width: 2.75rem;
+  height: 0.4375rem;
+}
+
+.ui-stars__value {
+  font-size: 0.6875rem;
+}
+
+.ui-stars--small .ui-stars__value {
+  font-size: 0.59375rem;
+}
+
+/* —— Callouts and notes —— */
+
+.aff-callout {
+  padding: 9px 10px;
+  margin-bottom: 12px;
+  border-left-width: 3px;
+}
+
+.aff-callout__label {
+  margin-bottom: 3px;
+  font-size: 0.53125rem;
+}
+
+.aff-callout p {
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+.aff-crumbs {
+  margin-bottom: 8px;
+}
+
+.aff-crumbs ol {
+  font-size: 0.5625rem;
+}
+
+/* —— Category chips —— */
+
+.ui-chips {
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.ui-chip {
+  min-height: 26px;
+  padding: 0 9px;
+  font-size: 0.5625rem;
+  border-radius: 2px;
+}
+
+.ui-chip__count {
+  font-size: 0.53125rem;
+}
+
+.ui-cathead {
+  margin-bottom: 8px;
+}
+
+.ui-cathead__title {
+  font-size: 0.8125rem;
+  margin-bottom: 2px;
+}
+
+.ui-cathead__count {
+  font-size: 0.59375rem;
+}
+
+.ui-cathead__blurb {
+  font-size: 0.6875rem;
+  line-height: 1.45;
+}
+
+.ui-catblock {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+}
+
+/* —— Guides search —— */
+
+.guides-search {
+  margin-bottom: 10px;
+  max-width: 20rem;
+}
+
+.guides-search .landing-search {
+  height: 30px;
+  font-size: 0.6875rem;
+}
+
+/* —— Footer —— */
+
+.landing-footer {
+  margin-top: 18px;
+}
+
+.landing-footer__cols {
+  gap: 14px;
+  padding: 14px 0 12px;
+}
+
+.landing-footer__col-title {
+  font-size: 0.59375rem;
+  margin-bottom: 5px;
+}
+
+.landing-footer__links {
+  font-size: 0.6875rem;
+  line-height: 1.45;
+}
+
+.landing-footer__links li + li {
+  margin-top: 3px;
+}
+
+.landing-footer__blurb {
+  font-size: 0.6875rem;
+  line-height: 1.45;
+}
+
+.landing-footer__copy {
+  padding: 8px 0 6px;
+  font-size: 0.59375rem;
+}
+
+/* —— Feedback surfaces —— */
+
+.ui-error {
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.ui-error__title {
+  font-size: 0.8125rem;
+  margin-bottom: 3px;
+}
+
+.ui-error__body {
+  font-size: 0.6875rem;
+  margin-bottom: 8px;
+}
+
+.ui-notice {
+  padding: 6px 9px;
+  margin-bottom: 12px;
+  font-size: 0.625rem;
+}
+
+/* —— Responsive: keep the mockup's compact rhythm on small screens —— */
+
+@media (max-width: 860px) {
+  .landing__shell {
+    gap: 12px;
+  }
+
+  .landing__sidebar {
+    padding-bottom: 12px;
+  }
+
+  .panel-list {
+    gap: 4px;
+  }
+
+  .panel-row {
+    min-height: 34px;
+    padding: 0 9px;
+  }
+
+  .aff-cta {
+    height: 34px;
+    font-size: 0.625rem;
+  }
+
+  .landing-newsletter__btn,
+  .landing-widget__btn {
+    height: 34px;
+    font-size: 0.625rem;
+  }
+
+  .aff-calc__field select,
+  .aff-calc__field input[type='number'] {
+    height: 36px;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 10px;
+  }
+
+  .app__header {
+    padding: 8px 10px;
+  }
+
+  .home-hero,
+  .split-feature {
+    padding: 10px 11px;
+  }
+}

@@ -1231,16 +1231,16 @@
 .edge-solid__front { fill: var(--panel-bg); }
 .edge-solid__side { fill: var(--header-bg); }
 
-[data-theme='black-hole'] .edge-solid__top { fill: var(--panel-bg); }
-[data-theme='black-hole'] .edge-solid__front { fill: var(--paper); }
-[data-theme='black-hole'] .edge-solid__side { fill: var(--bg); }
+[data-scheme='dark'] .edge-solid__top { fill: var(--panel-bg); }
+[data-scheme='dark'] .edge-solid__front { fill: var(--paper); }
+[data-scheme='dark'] .edge-solid__side { fill: var(--bg); }
 
 .edge-solid__shadow {
   fill: rgba(20, 16, 12, 0.13);
   stroke: none;
 }
 
-[data-theme='black-hole'] .edge-solid__shadow {
+[data-scheme='dark'] .edge-solid__shadow {
   fill: rgba(0, 0, 0, 0.4);
 }
 
@@ -1248,7 +1248,7 @@
   fill: color-mix(in srgb, var(--accent) 7%, var(--bg));
 }
 
-[data-theme='black-hole'] .edge-solid--deck .edge-solid__top {
+[data-scheme='dark'] .edge-solid--deck .edge-solid__top {
   fill: color-mix(in srgb, var(--accent) 14%, var(--panel-bg));
 }
 
@@ -1265,8 +1265,8 @@
 .edge-cyl__body { fill: var(--header-bg); }
 .edge-cyl__top { fill: var(--bg); }
 
-[data-theme='black-hole'] .edge-cyl__body { fill: var(--bg); }
-[data-theme='black-hole'] .edge-cyl__top { fill: var(--panel-bg); }
+[data-scheme='dark'] .edge-cyl__body { fill: var(--bg); }
+[data-scheme='dark'] .edge-cyl__top { fill: var(--panel-bg); }
 
 .edge-cyl--screw .edge-cyl__top,
 .edge-cyl--screw .edge-cyl__body {

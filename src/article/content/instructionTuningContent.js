@@ -75,7 +75,7 @@ const instructionTuningContent = {
         },
         {
             type: "text",
-            text: `We are going to choose Qwen2–0.5B and Phi-3-mini beacuse they are small and powerful.`
+            text: `We are going to choose Qwen2–0.5B and Phi-3-mini because they are small and powerful.`
         },
         {
             type: "reference",

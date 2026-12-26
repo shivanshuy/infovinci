@@ -1,6 +1,6 @@
 const aiAgentContent = {
     header: "Transformers",
-    text: `<>`,
+    text: `Transformers are the architecture behind modern language models. This guide explains attention, tokens, and why the same design now sits under chat, search, and code tools.`,
     contents: [
         {
             type: "header",
@@ -8,7 +8,7 @@ const aiAgentContent = {
         },
         {
             type: "text",
-            text: "<>"
+            text: "Yes, in a limited and useful sense. A model can map text to tokens, attend to the words that matter, and produce a continuation that fits the prompt. That is pattern matching over language, not human understanding, which is why the rest of this guide stays close to the architecture rather than the marketing."
         },
         {
             type: "header",

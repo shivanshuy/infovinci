@@ -1,0 +1,13 @@
+# Infovinci
+User-agent: *
+Allow: /
+
+# Filtered and parameterised views duplicate the canonical page.
+Disallow: /reviews?*
+Disallow: /posts?*
+
+# Nothing behind these paths is public.
+Disallow: /api/
+Disallow: /agent/
+
+Sitemap: https://infovinci.com/sitemap.xml

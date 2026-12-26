@@ -1,0 +1,659 @@
+/* —— Affiliate layer ——
+ * Every value below is an existing theme token from style.css.
+ * No new colors are introduced; both themes are supported automatically.
+ */
+
+.aff-note {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+  background: var(--panel-bg);
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  max-width: 48rem;
+}
+
+/* —— Comparison table —— */
+
+.aff-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.aff-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.aff-table th,
+.aff-table td {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.aff-table thead th {
+  background: var(--panel-bg);
+  border-bottom: 1px solid var(--border-strong);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.aff-table tbody tr:last-child th,
+.aff-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.aff-row--best {
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+}
+
+.aff-row--best .aff-cell-name {
+  border-left: 3px solid var(--accent);
+}
+
+.aff-cell-name {
+  font-weight: 400;
+  white-space: normal;
+}
+
+.aff-provider {
+  display: block;
+  font-family: 'Outfit', var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1.2;
+}
+
+.aff-cell-note {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: var(--muted);
+  font-weight: 400;
+  max-width: 26rem;
+}
+
+.aff-cell-bestfor {
+  font-size: 0.8125rem;
+  color: var(--text);
+}
+
+.aff-cell-price {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--fg);
+  white-space: nowrap;
+}
+
+.aff-cell-price b {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.aff-cell-price em {
+  display: block;
+  font-style: normal;
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.aff-cell-price--best {
+  color: var(--accent-muted);
+  font-weight: 600;
+}
+
+.aff-cell-billing {
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.aff-cell-score {
+  white-space: nowrap;
+}
+
+.aff-cell-score__link {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.aff-cell-score__link:hover {
+  opacity: 0.8;
+}
+
+.aff-cell-score__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.aff-cell-score__none {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--muted);
+}
+
+.aff-cell-cta {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* —— Buttons (same treatment as .landing-newsletter__btn) —— */
+
+.aff-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.9rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.aff-cta:hover {
+  background: var(--accent-muted);
+  border-color: var(--accent-muted);
+}
+
+.aff-cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.aff-cta--ghost {
+  background: var(--panel-bg);
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+
+.aff-cta--ghost:hover {
+  background: var(--bg);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* —— Badges —— */
+
+.aff-badge {
+  display: inline-block;
+  margin-top: 0.25rem;
+  margin-right: 0.25rem;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--panel-bg);
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.aff-badge--best {
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-strong));
+  color: var(--accent-muted);
+}
+
+.aff-empty {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* —— Page typography for money pages —— */
+
+.aff-h1 {
+  margin: 0 0 0.4rem;
+  font-family: 'Outfit', var(--sans);
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+  max-width: 40rem;
+}
+
+.aff-h2 {
+  margin: 1.4rem 0 0.5rem;
+  font-family: 'Outfit', var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.aff-verdict {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text);
+  max-width: 44rem;
+}
+
+.aff-verdict b {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.aff-prose {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text);
+  max-width: 44rem;
+}
+
+.aff-links {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.aff-links a {
+  font-size: 0.8125rem;
+  color: var(--accent-muted);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.aff-links a:hover {
+  color: var(--accent);
+}
+
+.aff-versus {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.aff-versus__card {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  padding: 0.85rem 0.95rem 1rem;
+}
+
+.aff-versus__card .aff-h2 {
+  margin-top: 0;
+}
+
+.aff-specs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.2rem 0.6rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.75rem;
+}
+
+.aff-specs dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.aff-specs dd {
+  margin: 0;
+  color: var(--fg);
+}
+
+/* —— Breadcrumbs —— */
+
+.aff-crumbs {
+  margin: 0 0 0.75rem;
+}
+
+.aff-crumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.aff-crumbs li {
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+}
+
+.aff-crumbs a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.aff-crumbs a:hover {
+  color: var(--accent);
+}
+
+.aff-crumbs [aria-current='page'] {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.aff-crumbs__sep {
+  color: var(--border-strong);
+}
+
+/* —— At-a-glance callout —— */
+
+.aff-callout {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+  background: var(--panel-bg);
+  padding: 0.7rem 0.9rem 0.8rem;
+  margin-bottom: 1rem;
+  max-width: 48rem;
+}
+
+.aff-callout__label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-muted);
+}
+
+.aff-callout p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.aff-callout b {
+  color: var(--fg);
+}
+
+/* —— Money page cards —— */
+
+.aff-cards {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+}
+
+.aff-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.8rem 0.9rem 0.85rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 3px;
+  background: var(--bg);
+  text-decoration: none;
+  color: inherit;
+}
+
+.aff-card:hover {
+  border-color: var(--border-strong);
+  border-left-color: var(--accent-muted);
+}
+
+.aff-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.aff-card__kind {
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-muted);
+}
+
+.aff-card__title {
+  margin: 0.25rem 0 0.3rem;
+  font-family: 'Outfit', var(--sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--fg);
+}
+
+.aff-card__verdict {
+  flex: 1;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.aff-card__more {
+  margin-top: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.aff-h3 {
+  margin: 0 0 0.4rem;
+  font-family: 'Outfit', var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.aff-bullets {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  max-width: 44rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.aff-bullets li + li {
+  margin-top: 0.45rem;
+}
+
+.aff-bullets b {
+  color: var(--fg);
+}
+
+.aff-prose a {
+  color: var(--accent-muted);
+}
+
+.aff-prose a:hover {
+  color: var(--accent);
+}
+
+/* —— Calculator —— */
+
+.aff-calc {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 2px;
+  background: var(--panel-bg);
+  padding: 1rem 1.15rem 1.1rem;
+  margin-bottom: 1.25rem;
+}
+
+.aff-calc__title {
+  margin: 0 0 0.3rem;
+  font-family: 'Outfit', var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.aff-calc__lead {
+  margin: 0 0 0.85rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.aff-calc__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.aff-calc__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.aff-calc__field--wide {
+  flex: 1 1 12rem;
+  min-width: 10rem;
+}
+
+.aff-calc__field select,
+.aff-calc__field input[type='number'] {
+  height: 2.1rem;
+  min-width: 7rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.aff-calc__field select:focus,
+.aff-calc__field input[type='number']:focus,
+.aff-calc__field input[type='range']:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.aff-calc__field input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.aff-calc__rows {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.aff-calc__row {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg);
+}
+
+.aff-calc__rank {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.aff-calc__name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fg);
+  min-width: 0;
+}
+
+.aff-calc__name em {
+  display: block;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.aff-calc__total {
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fg);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.aff-calc__total em {
+  display: block;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.625rem;
+  color: var(--muted);
+}
+
+.aff-calc__saving {
+  margin: 0 0 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--text);
+}
+
+.aff-calc__saving b {
+  color: var(--accent-muted);
+}
+
+.aff-calc__stamp {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  color: var(--muted);
+}
+
+/* —— Responsive table rules live in responsive.css ——
+ * They are kept in one place so the breakpoint behaviour of the whole site can
+ * be read and changed together, rather than scattered across component files.
+ */

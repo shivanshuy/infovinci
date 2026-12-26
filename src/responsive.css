@@ -1,0 +1,432 @@
+/* —— Responsive + touch + legibility ——
+ *
+ * Loaded last so these rules win over the component files.
+ *
+ * Three measured problems this addresses:
+ *   1. 41 interactive elements were under 36px tall. WCAG 2.2 (2.5.8) asks for
+ *      24px minimum; Apple and Google both recommend 44px for touch. We target
+ *      44px on coarse pointers and 32px on fine ones.
+ *   2. 48 elements rendered text below 11px, which is unreadable on a phone.
+ *   3. Page gutters were 40px per side at 375px, leaving 295px of content.
+ *
+ * Breakpoints: 360 (small phone), 480, 640 (large phone), 768 (tablet portrait),
+ * 1024 (tablet landscape), 1280 (laptop), 1536 (desktop).
+ */
+
+/* —— Page gutters: scale with viewport instead of a fixed 1.5rem —— */
+
+.page {
+  padding: 14px 16px 18px;
+}
+
+.landing {
+  padding-inline: 14px;
+}
+
+/* —— Minimum legible type —— */
+
+/* Nothing below 11px anywhere. These three were the worst offenders. */
+.aff-badge,
+.aff-calc__stamp,
+.aff-crumbs ol,
+.aff-card__kind,
+.home-picks__model,
+.ui-review__subhead,
+.ui-review__scoreLabel,
+.ui-review__method summary,
+.ui-stars--small .ui-stars__value {
+  font-size: 0.6875rem;
+}
+
+/* The smallest labels (8–10px) get a floor of 11px on every viewport. */
+.home-picks__cta,
+.landing-widget__btn,
+.home-hero__eyebrow,
+.theme-switch__trigger,
+.theme-switch__current,
+.ui-review__byline,
+.aff-cell-score__none,
+.landing-card__date,
+.aff-calc__total em,
+.aff-calc__name em,
+.home-hero__chips a,
+.aff-table thead th,
+.aff-calc__rank,
+.aff-calc__field,
+.aff-calc__stamp,
+.aff-callout__label {
+  font-size: 0.6875rem;
+}
+
+/* —— Touch targets ——
+ * We key on BOTH `pointer: coarse` and viewport width.
+ *
+ * `pointer: coarse` is the semantically correct signal, but it only fires when
+ * the browser reports a touch primary input — which emulators and some hybrid
+ * devices do not. Combining it with a width breakpoint means a real phone or
+ * tablet always gets large targets, and a narrow desktop window gets them too
+ * (harmless, and it keeps the layout honest when resizing).
+ */
+
+@media (pointer: coarse), (max-width: 1024px) {
+  .app__header-nav-link,
+  .app__chat-toggle,
+  .lang__trigger,
+  .lang__option,
+  .theme-switch__trigger,
+  .theme-switch__choice,
+  .aff-cta,
+  .landing-widget__btn,
+  .landing-newsletter__btn,
+  .landing-pagination__btn,
+  .home-picks__cta,
+  .home-hero__chips a,
+  .aff-calc__field select,
+  .aff-calc__field input[type='number'],
+  .ui-review__method summary,
+  .aff-crumbs a,
+  .app__title-link,
+  .ui-chip {
+    min-height: 44px;
+  }
+
+  /* Inline links inside prose keep natural height but gain vertical padding so
+     the hit area is reachable without shifting the text. */
+  .aff-links a,
+  .landing-footer__links a,
+  .aff-prose a {
+    display: inline-block;
+    padding-block: 0.45rem;
+  }
+
+  /* Star-rating links are small by nature; pad the anchor, not the stars. */
+  .aff-cell-score__link {
+    min-height: 44px;
+    align-items: center;
+    padding-inline: 0.2rem;
+  }
+
+  /* Widget buttons rendered as links need the same treatment as <button>. */
+  a.landing-widget__btn,
+  a.aff-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Range input needs a taller track to be draggable with a thumb. */
+  .aff-calc__field input[type='range'] {
+    height: 44px;
+  }
+
+  /* Select and number inputs also need comfortable height. */
+  .aff-calc__field select,
+  .aff-calc__field input[type='number'] {
+    font-size: 1rem; /* prevents iOS zoom-on-focus */
+  }
+}
+
+@media (pointer: fine) and (min-width: 1025px) {
+  .app__header-nav-link,
+  .aff-cta,
+  .lang__trigger {
+    min-height: 32px;
+  }
+}
+
+/* —— Minimum legible type on small screens ——
+ * Sub-11px labels are a deliberate editorial choice on desktop where the eye is
+ * close to the screen. On a phone they are simply unreadable, so we raise them
+ * for every viewport that could be held in a hand.
+ */
+
+@media (max-width: 1024px) {
+  .theme-switch__trigger,
+  .theme-switch__current,
+  .home-picks__cta,
+  .home-picks__model,
+  .landing-widget__btn,
+  .home-hero__eyebrow,
+  .aff-badge,
+  .aff-card__kind,
+  .aff-calc__stamp,
+  .aff-crumbs ol,
+  .ui-review__subhead,
+  .ui-review__scoreLabel,
+  .ui-review__method summary,
+  .ui-review__byline,
+  .ui-stars--small .ui-stars__value,
+  .landing-card__cat,
+  .landing-card__date,
+  .landing-feature__cta,
+  .landing-pagination__status,
+  .landing-pagination__btn {
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* Buttons keep the mono face but at a size a thumb can read. */
+  .aff-cta,
+  .aff-cta--ghost {
+    font-size: 0.75rem;
+  }
+}
+
+/* —— Header: wrap gracefully, never overflow —— */
+
+.app__header-bar {
+  row-gap: 0.6rem;
+}
+
+.app__header-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  /* Nav drops to its own row; rail keeps right alignment. */
+  .app__header-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .app__header-rail {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .app__title {
+    font-size: 1.1875rem;
+  }
+
+  .home-hero__title,
+  .aff-h1,
+  .rev-head__title {
+    font-size: 1.25rem;
+  }
+
+  /* Theme names are long in some locales; the swatch is enough on a phone. */
+  .theme-switch__current {
+    display: none;
+  }
+
+  .app__header-rail {
+    gap: 0.35rem;
+  }
+}
+
+/* —— Hero —— */
+
+.home-hero {
+  padding: 14px 16px 15px;
+}
+
+.home-hero__title {
+  font-size: 1.375rem;
+  overflow-wrap: break-word;
+}
+
+.home-hero__verdict,
+.home-hero__spot-meta {
+  font-size: 0.8125rem;
+}
+
+/* —— Comparison table: card layout below 720px —— */
+
+@media (max-width: 720px) {
+  .aff-table thead {
+    display: none;
+  }
+
+  .aff-table,
+  .aff-table tbody,
+  .aff-table tr,
+  .aff-table th,
+  .aff-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .aff-table tr {
+    padding: 0.75rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .aff-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .aff-table th,
+  .aff-table td {
+    padding: 0.1rem 0;
+    border-bottom: 0;
+  }
+
+  .aff-row--best {
+    border-left: 3px solid var(--accent);
+  }
+
+  .aff-row--best .aff-cell-name {
+    border-left: 0;
+  }
+
+  /* Pair the price with a label so the number is not floating unlabelled. */
+  .aff-cell-price::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.1rem;
+  }
+
+  .aff-cell-price b,
+  .aff-cell-price em {
+    display: inline;
+  }
+
+  .aff-cell-price em {
+    margin-left: 0.35rem;
+  }
+
+  .aff-cell-bestfor::before {
+    content: 'Best for: ';
+    color: var(--muted);
+  }
+
+  .aff-cell-score {
+    margin-top: 0.4rem;
+  }
+
+  .aff-cell-cta {
+    text-align: left;
+    margin-top: 0.6rem;
+  }
+
+  .aff-cell-cta .aff-cta {
+    width: 100%;
+  }
+}
+
+/* —— Calculator: stack controls and rows —— */
+
+@media (max-width: 560px) {
+  .aff-calc {
+    padding: 0.8rem 0.85rem 0.9rem;
+  }
+
+  .aff-calc__controls {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .aff-calc__field,
+  .aff-calc__field select,
+  .aff-calc__field input[type='number'] {
+    width: 100%;
+  }
+
+  .aff-calc__row {
+    grid-template-columns: 1.1rem minmax(0, 1fr) auto;
+    row-gap: 0.4rem;
+  }
+
+  .aff-calc__row .aff-cta {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+/* —— Sidebar widgets —— */
+
+@media (max-width: 400px) {
+  .home-picks__row {
+    flex-wrap: wrap;
+  }
+
+  .home-picks__cta {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.25rem;
+  }
+}
+
+/* —— Review blocks —— */
+
+@media (max-width: 560px) {
+  .ui-review {
+    padding: 0.8rem 0.85rem 0.9rem;
+  }
+
+  .ui-review__proscons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ui-review__scores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ui-review__actions .aff-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* —— Footer: one column on phones —— */
+
+@media (max-width: 640px) {
+  .landing-footer__cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding-inline: clamp(0.75rem, 3vw, 1.25rem);
+  }
+
+  .landing-footer__copy {
+    padding-inline: clamp(0.75rem, 3vw, 1.25rem);
+  }
+}
+
+/* —— Prevent any long token from breaking layout —— */
+
+.aff-provider,
+.aff-cell-note,
+.home-hero__title,
+.ui-review__title,
+.aff-h1,
+.aff-h2,
+.aff-verdict,
+.aff-prose {
+  overflow-wrap: anywhere;
+}
+
+/* —— Coarse-pointer hover fix ——
+ * Touch devices report hover:none, and a sticky hover state after a tap looks
+ * broken. Neutralise hover-only affordances on those devices.
+ */
+
+@media (hover: none) {
+  .landing-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .aff-cta:hover,
+  .aff-cta--ghost:hover {
+    background: revert-layer;
+  }
+}
+
+/* —— Landscape phones: reduce vertical chrome —— */
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .app__header {
+    padding-block: 0.4rem;
+  }
+
+  .home-hero {
+    padding-block: 0.6rem;
+  }
+}

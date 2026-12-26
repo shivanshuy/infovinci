@@ -21,14 +21,18 @@ export type BlogPost = {
 }
 
 function summarizeArticle(doc: RichArticleDoc): string {
-  const lead = (doc.text ?? '').replace(/\s+/g, ' ').trim()
+  const usable = (value: string) => {
+    const s = value.replace(/\s+/g, ' ').trim()
+    return s && s !== '<>' ? s : ''
+  }
+  const lead = usable(doc.text ?? '')
   if (lead.length >= 80) {
     return lead.length > 220 ? `${lead.slice(0, 217)}…` : lead
   }
-  const firstText = doc.contents?.find((c) => c.type === 'text') as
-    | { type: 'text'; text: string }
-    | undefined
-  const s = (firstText?.text ?? lead).replace(/\s+/g, ' ').trim()
+  const firstText = doc.contents?.find(
+    (c) => c.type === 'text' && usable((c as { text?: string }).text ?? ''),
+  ) as { type: 'text'; text: string } | undefined
+  const s = usable(firstText?.text ?? lead)
   return s.length > 220 ? `${s.slice(0, 217)}…` : s || doc.header
 }
 

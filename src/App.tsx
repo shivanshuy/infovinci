@@ -1,273 +1,208 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
-import { NavLink, Route, Routes } from 'react-router-dom'
-import { streamAgentChat } from './agent/chat'
-import { PostPage } from './pages/PostPage'
-import { PostsPage } from './pages/PostsPage'
+import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { BestPage, GuidePage, VersusPage } from './pages/AffiliatePages'
+import { HomePage, SiteFooter } from './pages/HomePage'
+import { AboutPage, DisclosurePage } from './pages/StaticPages'
+import { ReviewPage, ReviewCategoryPage, ReviewsPage } from './pages/ReviewsPage'
+import { GuidesPage } from './pages/GuidesPage'
+import { ErrorBoundary, Loading } from './ui/Feedback'
+import { I18nProvider, useI18n, withLocale } from './i18n/I18nProvider'
+import { LanguageSwitcher } from './ui/LanguageSwitcher'
+import { ThemeSwitcher } from './ui/ThemeSwitcher'
+import { LOCALE_CODES } from './i18n/locales'
+import { applyTheme, readStoredTheme, type AppTheme } from './theme'
 
-type AppTheme = 'white-dwarf' | 'black-hole'
-type ChatMessage = {
-  role: 'user' | 'assistant'
-  content: string
-}
+/**
+ * Article guides pull in `three.js`, which is over half the bundle. Loading them
+ * lazily keeps the money pages fast, which matters because LCP is the metric
+ * most sites fail and speed has a measured effect on conversion.
+ */
+const LazyPostPage = lazy(() =>
+  import('./pages/PostPage').then((m) => ({ default: m.PostPage })),
+)
 
 function useTheme() {
-  const [theme, setTheme] = useState<AppTheme>(() => {
-    if (typeof window === 'undefined') return 'white-dwarf'
-    const stored = window.localStorage.getItem('arkmind-theme')
-    return stored === 'black-hole' ? 'black-hole' : 'white-dwarf'
-  })
+  const [theme, setTheme] = useState<AppTheme>(() => readStoredTheme())
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    window.localStorage.setItem('arkmind-theme', theme)
+    applyTheme(theme)
   }, [theme])
 
   return { theme, setTheme }
 }
 
-export default function App() {
-  const { theme, setTheme } = useTheme()
-  const [chatOpen, setChatOpen] = useState(false)
-  const [chatInput, setChatInput] = useState('')
-  const [chatLoading, setChatLoading] = useState(false)
-  const [chatError, setChatError] = useState<string | null>(null)
-  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([
-    {
-      role: 'assistant',
-      content: 'Hi. Ask me about Infovinci posts.',
-    },
-  ])
-  const [chatThreadId] = useState(() => {
-    if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
-      return crypto.randomUUID()
-    }
-    return `chat-${Date.now()}`
-  })
-  const streamingAssistantIndexRef = useRef<number | null>(null)
+/**
+ * Scrolls to the top on route change.
+ *
+ * Only needed because the app no longer traps scrolling in an inner container —
+ * with document scrolling the browser handles this, but React Router keeps the
+ * old position on push navigations.
+ */
+function useScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [pathname])
+}
 
-  const themeSwitcher = useMemo(
-    () => (
-      <div className="theme-switch" role="group" aria-label="Choose your destination">
-        <div className="theme-switch__control">
-          <span
-            className={`theme-switch__option${theme === 'white-dwarf' ? ' theme-switch__option--active' : ''}`}
-          >
-            White Dwarf
-          </span>
-          <label className="theme-switch__toggle">
-            <input
-              type="checkbox"
-              checked={theme === 'black-hole'}
-              onChange={(e) =>
-                setTheme(e.target.checked ? 'black-hole' : 'white-dwarf')
-              }
-              aria-label="Toggle between White Dwarf and Black Hole theme"
-            />
-            <span className="theme-switch__slider" aria-hidden="true" />
-          </label>
-          <span
-            className={`theme-switch__option${theme === 'black-hole' ? ' theme-switch__option--active' : ''}`}
-          >
-            Black Hole
-          </span>
-        </div>
-      </div>
-    ),
-    [setTheme, theme],
+/**
+ * Legacy `/products` redirect.
+ *
+ * The Products page was merged into Reviews because two hubs made the nav say
+ * the same thing twice. Old links and any indexed URLs still land somewhere
+ * useful instead of a 404.
+ */
+function ProductsRedirect() {
+  const { locale } = useI18n()
+  return <Navigate to={withLocale('/reviews', locale)} replace />
+}
+
+/**
+ * Route definitions, mounted twice: once bare (default locale) and once per
+ * non-default locale with a prefix.
+ *
+ * This is explicit rather than using a `/:locale/*` wildcard because a wildcard
+ * competes with real paths — `/reviews` would match it with `locale="reviews"`,
+ * and the page would 404. Enumerating keeps every path unambiguous.
+ */
+const ROUTE_DEFS: { path: string; element: ReactNode }[] = [
+  { path: '/', element: <HomePage /> },
+  { path: '/posts', element: <GuidesPage /> },
+  { path: '/post/:id', element: <LazyPostPage /> },
+  { path: '/reviews', element: <ReviewsPage /> },
+  { path: '/reviews/:category', element: <ReviewCategoryPage /> },
+  { path: '/review/:slug', element: <ReviewPage /> },
+  { path: '/products', element: <ProductsRedirect /> },
+  { path: '/best/:slug', element: <BestPage /> },
+  { path: '/vs/:pair', element: <VersusPage /> },
+  { path: '/guides/:slug', element: <GuidePage /> },
+  { path: '/about', element: <AboutPage /> },
+  { path: '/disclosure', element: <DisclosurePage /> },
+]
+
+/** The route table for both bare and locale-prefixed paths. */
+function AppRoutes() {
+  const { t } = useI18n()
+
+  const routes = useMemo(() => {
+    const built: { key: string; path: string; element: ReactNode }[] = []
+
+    // Default locale: no prefix.
+    for (const def of ROUTE_DEFS) {
+      built.push({ key: `bare${def.path}`, path: def.path, element: def.element })
+    }
+
+    // Other locales: prefixed, e.g. `/de/reviews`.
+    for (const code of LOCALE_CODES) {
+      if (code === 'en') continue
+      for (const def of ROUTE_DEFS) {
+        const path = def.path === '/' ? `/${code}` : `/${code}${def.path}`
+        built.push({ key: `${code}${def.path}`, path, element: def.element })
+      }
+    }
+
+    return built
+  }, [])
+
+  return (
+    <ErrorBoundary>
+      <Suspense fallback={<Loading label={t('state.loadingPage')} />}>
+        <Routes>
+          {routes.map((r) => (
+            <Route key={r.key} path={r.path} element={r.element} />
+          ))}
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
   )
+}
 
-  async function sendChatMessage(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const text = chatInput.trim()
-    if (!text || chatLoading) return
+/**
+ * App shell.
+ *
+ * Static site: every page renders from bundled data. There is no API call and no
+ * chat panel — the Python backend in `infovinci-serve` is kept in the repo for
+ * later, but the UI does not depend on it.
+ */
+function AppShell() {
+  const { theme, setTheme } = useTheme()
+  const { t, localizedPath, pathWithoutLocale } = useI18n()
+  useScrollToTop()
 
-    setChatInput('')
-    setChatError(null)
-    setChatLoading(true)
-    setChatMessages((messages) => {
-      const next: ChatMessage[] = [
-        ...messages,
-        { role: 'user', content: text },
-        { role: 'assistant', content: '' },
-      ]
-      streamingAssistantIndexRef.current = next.length - 1
-      return next
-    })
+  const reviewsActive =
+    pathWithoutLocale === '/reviews' ||
+    pathWithoutLocale.startsWith('/review/') ||
+    pathWithoutLocale === '/reviews/gpu-cloud' ||
+    pathWithoutLocale.startsWith('/best/') ||
+    pathWithoutLocale.startsWith('/vs/') ||
+    pathWithoutLocale.startsWith('/guides/')
+  const guidesActive =
+    pathWithoutLocale === '/posts' || pathWithoutLocale.startsWith('/post/')
 
-    const updateAssistant = (content: string) => {
-      const idx = streamingAssistantIndexRef.current
-      if (idx == null || idx < 0) return
-      setChatMessages((messages) => {
-        if (idx >= messages.length) return messages
-        const next = [...messages]
-        next[idx] = { role: 'assistant', content }
-        return next
-      })
-    }
-
-    try {
-      const assistantText = await streamAgentChat(chatThreadId, text, {
-        onToken: updateAssistant,
-      })
-      setChatMessages((messages) => {
-        const idx = streamingAssistantIndexRef.current
-        if (idx == null || idx >= messages.length) return messages
-        const current = messages[idx]?.content ?? ''
-        const finalText =
-          assistantText.trim() || current.trim() || 'I could not generate a response.'
-        if (finalText === current) return messages
-        const next = [...messages]
-        next[idx] = { role: 'assistant', content: finalText }
-        return next
-      })
-    } catch (err) {
-      const detail = err instanceof Error ? err.message : 'unknown error'
-      setChatMessages((messages) => {
-        const idx = streamingAssistantIndexRef.current
-        const next = [...messages]
-        if (
-          idx != null &&
-          idx < next.length &&
-          next[idx].role === 'assistant' &&
-          !next[idx].content.trim()
-        ) {
-          next.splice(idx, 1)
-        }
-        return next
-      })
-      setChatError(
-        detail.includes('agent ')
-          ? `Chat failed (${detail}). Is \`langgraph dev\` running on :2024 with Ollama up?`
-          : `Chat failed: ${detail}`,
-      )
-    } finally {
-      streamingAssistantIndexRef.current = null
-      setChatLoading(false)
-    }
-  }
+  const navClass = (active: boolean) =>
+    `app__header-nav-link${active ? ' app__header-nav-link--active' : ''}`
+  const navLinkClass = ({ isActive }: { isActive: boolean }) => navClass(isActive)
 
   return (
     <div className="app">
+      <a className="skip-link" href="#main">
+        {t('nav.skipToContent')}
+      </a>
+
       <header className="app__header">
         <div className="app__header-bar">
           <div className="app__header-brand">
-            <h1 className="app__title">Infovinci</h1>
+            <NavLink to={localizedPath('/')} className="app__title-link">
+              <p className="app__title">Infovinci</p>
+            </NavLink>
           </div>
           <nav className="app__header-nav" aria-label="Primary navigation">
+            <NavLink to={localizedPath('/')} end className={navLinkClass}>
+              {t('nav.home')}
+            </NavLink>
             <NavLink
-              to="/"
+              to={localizedPath('/reviews')}
               end
-              className={({ isActive }) =>
-                `app__header-nav-link${isActive ? ' app__header-nav-link--active' : ''}`
-              }
+              className={navClass(reviewsActive)}
+              aria-current={reviewsActive ? 'page' : undefined}
             >
-              Home
+              {t('review.reviews')}
             </NavLink>
             <NavLink
-              to="/posts"
-              className={({ isActive }) =>
-                `app__header-nav-link${isActive ? ' app__header-nav-link--active' : ''}`
-              }
+              to={localizedPath('/posts')}
+              className={navClass(guidesActive)}
+              aria-current={guidesActive ? 'page' : undefined}
             >
-              Posts
+              {t('nav.learn')}
             </NavLink>
-            <button type="button" className="app__header-nav-link">
-              About
-            </button>
+            <NavLink to={localizedPath('/about')} className={navLinkClass}>
+              {t('nav.about')}
+            </NavLink>
           </nav>
           <div className="app__header-rail">
-            <button
-              type="button"
-              className={`app__chat-toggle${chatOpen ? ' app__chat-toggle--active' : ''}`}
-              aria-label="Open chat"
-              aria-expanded={chatOpen}
-              onClick={() => setChatOpen((open) => !open)}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="app__chat-toggle-icon">
-                <path className="bot-icon__line" d="M12 3.6v4.1" />
-                <circle className="bot-icon__antenna" cx="12" cy="3" r="1.45" />
-                <path className="bot-icon__ear" d="M3.1 12.2h2.35v5.2H3.1a1.35 1.35 0 0 1-1.35-1.35v-2.5A1.35 1.35 0 0 1 3.1 12.2Z" />
-                <path className="bot-icon__ear" d="M20.9 12.2h-2.35v5.2h2.35a1.35 1.35 0 0 0 1.35-1.35v-2.5a1.35 1.35 0 0 0-1.35-1.35Z" />
-                <rect className="bot-icon__head" x="4.75" y="7.6" width="14.5" height="12.25" rx="2.65" />
-                <path className="bot-icon__shine" d="M7.2 8.85h4.9v9.15H7.2a1.15 1.15 0 0 1-1.15-1.15V10A1.15 1.15 0 0 1 7.2 8.85Z" />
-                <circle className="bot-icon__eye" cx="9.25" cy="13.1" r="1.05" />
-                <circle className="bot-icon__eye-dot" cx="9.25" cy="13.1" r="0.28" />
-                <circle className="bot-icon__eye" cx="14.75" cy="13.1" r="1.05" />
-                <circle className="bot-icon__eye-dot" cx="14.75" cy="13.1" r="0.28" />
-                <path className="bot-icon__smile" d="M9.1 16.15c1.55 1.05 4.25 1.05 5.8 0" />
-              </svg>
-            </button>
-            {themeSwitcher}
+            <LanguageSwitcher />
+            <ThemeSwitcher theme={theme} onTheme={setTheme} />
           </div>
         </div>
       </header>
 
       <div className="app__content">
-        <main className="app__main">
-          <Routes>
-            <Route path="/" element={<PostsPage variant="landing" />} />
-            <Route path="/posts" element={<PostsPage variant="posts" />} />
-            <Route path="/post/:id" element={<PostPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+        <main className="app__main" id="main">
+          <AppRoutes />
         </main>
-
-        {chatOpen && (
-          <aside className="enduser-chat" aria-label="Infovinci chat">
-            <div className="enduser-chat__header">
-              <div>
-                <div className="enduser-chat__title">Infovinci Chat</div>
-                <div className="enduser-chat__subtitle">Ask about blog posts</div>
-              </div>
-              <button
-                type="button"
-                className="enduser-chat__close"
-                aria-label="Close chat"
-                onClick={() => setChatOpen(false)}
-              >
-                x
-              </button>
-            </div>
-
-            <div className="enduser-chat__messages">
-              {chatMessages.map((message, index) => {
-                const isStreamingAssistant =
-                  chatLoading && index === streamingAssistantIndexRef.current
-                const display =
-                  message.content || (isStreamingAssistant ? 'Thinking…' : '')
-                return (
-                  <div
-                    key={`${message.role}-${index}`}
-                    className={`enduser-chat__message enduser-chat__message--${message.role}`}
-                  >
-                    {display}
-                  </div>
-                )
-              })}
-              {chatError && <div className="enduser-chat__error">{chatError}</div>}
-            </div>
-
-            <form className="enduser-chat__form" onSubmit={sendChatMessage}>
-              <label className="visually-hidden" htmlFor="enduser-chat-input">
-                Message
-              </label>
-              <input
-                id="enduser-chat-input"
-                className="enduser-chat__input"
-                value={chatInput}
-                onChange={(event) => setChatInput(event.target.value)}
-                placeholder="Ask about posts..."
-                disabled={chatLoading}
-              />
-              <button type="submit" className="enduser-chat__send" disabled={chatLoading}>
-                Send
-              </button>
-            </form>
-          </aside>
-        )}
       </div>
+
+      <SiteFooter />
     </div>
   )
 }
 
+export default function App() {
+  return (
+    <I18nProvider>
+      <AppShell />
+    </I18nProvider>
+  )
+}

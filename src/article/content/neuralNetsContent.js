@@ -1,5 +1,5 @@
 const aiAgentContent = {
-    header: "Neural Netrwork and Types",
+    header: "Neural Network and Types",
     text: `A neural network is a computational model inspired by the structure and function of the human brain, primarily used in machine learning and artificial intelligence. It consists of interconnected nodes, or artificial neurons, organized into layers: an input layer, one or more hidden layers, and an output layer. Each node processes input data and transmits outputs to other nodes, mimicking how biological neurons operate in the brain.`,
     contents: [
         {

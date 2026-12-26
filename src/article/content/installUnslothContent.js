@@ -1,5 +1,5 @@
 const installUnslothContent = {
-    header: "Installiing Unsloth on Windows",
+    header: "Installing Unsloth on Windows",
     text: `Unsloth is an open-source Python framework that speeds up the fine-tuning of large language models (LLMs). It's designed to help developers and researchers create custom models more quickly and efficiently. 
         Unsloth makes finetuning large language models like Llama-3, Mistral, Phi-4 and Gemma 2x faster, use 70% less memory, and with no degradation in accuracy. It is fully compatible with the Hugging Face ecosystem (Hub, transformers, PEFT, TRL). 
         The library is actively developed by the Unsloth team (Daniel and Michael) and the open source community. The library supports most NVIDIA GPUs –from GTX 1070 all the way up to H100s–, and can be used with the entire trainer suite from the TRL library (SFTTrainer, DPOTrainer, PPOTrainer).`,

@@ -1,88 +1,85 @@
-import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { fetchPostById, postFullToBlogPost } from '../blog/api'
-import { getPostByRouteParam, type BlogPost } from '../blog/posts'
+import { useMemo } from 'react'
+import { useParams } from 'react-router-dom'
+import { getPostByRouteParam } from '../blog/posts'
 import { ArticleBody } from '../article/ArticleBody'
 import { EdgeStackGuide } from '../article/edge-stack/EdgeStackGuide'
 import { PiiGuide } from '../article/pii/PiiGuide'
 import { A2aGuide } from '../article/a2a/A2aGuide'
 import { A2uiGuide } from '../article/a2ui/A2uiGuide'
 import { A2A_SLUG, A2UI_SLUG, EDGE_STACK_SLUG, PII_AGENTS_SLUG } from '../article/registry'
+import { Seo, SITE_URL } from '../seo/Seo'
+import { articleJsonLd, breadcrumbJsonLd, graph } from '../seo/jsonLd'
+import { LocaleBreadcrumbs, LocaleLink } from '../ui/LocaleLink'
+import { Callout, Kicker, Page, PageTitle, Lead } from '../ui'
+import { useI18n } from '../i18n/I18nProvider'
+import { categoryForGuide } from '../data/guideCategories'
 
+/**
+ * One guide.
+ *
+ * Reads bundled content only — there is no API call. Each guide has its own
+ * indexable URL with full metadata: title, description, canonical, hreflang,
+ * Open Graph, and `TechArticle` + `BreadcrumbList` schema.
+ */
 export function PostPage() {
   const { id } = useParams()
-  const [post, setPost] = useState<BlogPost | null | undefined>(undefined)
-  const [error, setError] = useState<string | null>(null)
+  const { t } = useI18n()
 
-  useEffect(() => {
-    if (!id) {
-      setPost(null)
-      setError(null)
-      return
-    }
+  const post = useMemo(() => (id ? getPostByRouteParam(id) : undefined), [id])
 
-    let cancelled = false
-    setPost(undefined)
-    setError(null)
-
-    ;(async () => {
-      try {
-        const full = await fetchPostById(id)
-        if (cancelled) return
-        setPost(postFullToBlogPost(full))
-        setError(null)
-      } catch {
-        const local = getPostByRouteParam(id)
-        if (cancelled) return
-        if (local) {
-          setPost(local)
-          setError(null)
-        } else {
-          setPost(null)
-          setError('not_found')
-        }
-      }
-    })()
-
-    return () => {
-      cancelled = true
-    }
-  }, [id])
-
-  if (post === undefined) {
+  if (!post) {
     return (
-      <div className="page page--post">
-        <span className="kicker">Loading</span>
-        <p className="lead">Fetching article…</p>
-      </div>
+      <Page>
+        <Seo
+          title={t('common.notFound.title')}
+          description={t('common.notFound.body')}
+          path={`/post/${id ?? ''}`}
+          noIndex
+        />
+        <Kicker>404</Kicker>
+        <PageTitle>{t('common.notFound.title')}</PageTitle>
+        <Lead>{t('common.notFound.body')}</Lead>
+        <LocaleLink className="aff-cta" to="/posts">
+          {t('nav.learn')}
+        </LocaleLink>
+      </Page>
     )
   }
 
-  if (!post || error === 'not_found') {
-    return (
-      <div className="page page--post">
-        <span className="kicker">Not found</span>
-        <p className="lead">That post doesn’t exist.</p>
-        <Link className="app__header-nav-link" to="/">
-          Back home
-        </Link>
-      </div>
-    )
-  }
+  const cat = categoryForGuide(post.slug)
+  const url = `${SITE_URL}/post/${post.slug}`
+
+  const crumbs = [
+    { label: t('nav.home'), to: '/' },
+    { label: t('nav.learn'), to: '/posts' },
+    ...(cat ? [{ label: cat.label, to: `/posts?category=${cat.id}` }] : []),
+    { label: post.title },
+  ]
 
   return (
-    <div className="page page--post">
-      <span className="kicker">{post.category}</span>
-      <h2 style={{ margin: '0 0 0.35rem', fontFamily: "'Outfit', var(--sans)" }}>
-        {post.title}
-      </h2>
-      <p className="lead" style={{ marginBottom: '1rem' }}>
-        {new Date(post.dateISO).toLocaleDateString(undefined, {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        })}
-      </p>
+    <Page>
+      <Seo
+        title={post.title}
+        description={post.summary}
+        path={`/post/${post.slug}`}
+        type="article"
+        publishedTime={post.dateISO}
+        jsonLd={graph(
+          articleJsonLd({
+            headline: post.title,
+            description: post.summary,
+            url,
+            datePublished: post.dateISO,
+          }),
+          breadcrumbJsonLd(crumbs),
+        )}
+      />
+
+      <LocaleBreadcrumbs items={crumbs} />
+
+      <Kicker>{cat?.label ?? post.category}</Kicker>
+      <PageTitle>{post.title}</PageTitle>
+      <Lead>{post.summary}</Lead>
 
       {post.slug === EDGE_STACK_SLUG ? (
         <div className="panel panel--article">
@@ -110,11 +107,24 @@ export function PostPage() {
         </div>
       )}
 
-      <div style={{ marginTop: '1rem' }}>
-        <Link className="app__header-nav-link" to="/">
-          ← Back to feed
-        </Link>
+      <Callout label={t('guides.nextStep')}>
+        <p>{t('guides.nextStepBody')}</p>
+        <div className="home-hero__actions">
+          <LocaleLink className="aff-cta" to="/reviews/gpu-cloud">
+            {t('guides.compareCta')}
+          </LocaleLink>
+          <LocaleLink className="aff-cta aff-cta--ghost" to="/reviews">
+            {t('guides.reviewCta')}
+          </LocaleLink>
+        </div>
+      </Callout>
+
+      <div className="aff-links" style={{ marginTop: '1rem' }}>
+        <LocaleLink to="/posts">← {t('nav.learn')}</LocaleLink>
+        {cat && (
+          <LocaleLink to={`/posts?category=${cat.id}`}>{cat.label}</LocaleLink>
+        )}
       </div>
-    </div>
+    </Page>
   )
 }

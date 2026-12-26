@@ -1,20 +1,14 @@
-const langChainLangGraphAIAgentContent = {
-    header: "What is an AI agent?",
-    text: `AI Agents be described as a system that can use a LLM to reason through a problem, create a plan to solve the problem, and execute the plan with the help of a provided set of tools.`,
+const instructionDatasetsContent = {
+    header: "Instruction Fine-Tuning Datasets",
+    text: `Instruction datasets pair a task description with the expected response, which is what separates instruction tuning from plain supervised fine-tuning. The input and output follow a template — Alpaca, Vicuna, Databricks, and LIMA are the common ones.`,
     contents: [
         {
-            type: "link",
-            href: "#/ai-agent-langchain",
-            text: "ai agent using langchain"
-        },
-        {
             type: "header",
-            text: "Instruction Fine-Tuning Datasets"
+            text: "What an instruction dataset looks like"
         },
         {
             type: "text",
-            text: `These datasets consist of instructions paired with expected responses, guiding the model to execute tasks based on user commands.
-            The input and output string follow a template known as an instruction dataset format. Some popular ones are Alpaca, Vicuna, Databricks, LIMA.`
+            text: `Each record has three fields: an instruction (the task), an optional input (context), and the output (the desired response). The model learns to follow the instruction rather than memorise the input-output mapping.`
         },
         {
             type: "reference",
@@ -46,4 +40,4 @@ const langChainLangGraphAIAgentContent = {
         }
     ]
 }
-export default langChainLangGraphAIAgentContent;
+export default instructionDatasetsContent;
