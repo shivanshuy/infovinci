@@ -68,6 +68,27 @@ function socialImage(image: string | undefined): string {
   return image.startsWith('http') ? image : `${SITE_URL}${image}`
 }
 
+/**
+ * Trims a description to what a search result actually shows.
+ *
+ * Google renders roughly 155–160 characters on desktop and less on a phone;
+ * anything past that is cut mid-word with an ellipsis. Article summaries in the
+ * content files run long (some past 200 characters), so the cut is made here
+ * once rather than asking every content file to fit. The break is on a word
+ * boundary so the snippet never ends in a partial word.
+ */
+export function metaDescription(text: string, max = 155): string {
+  const clean = text.replace(/\s+/g, ' ').trim()
+  if (clean.length <= max) return clean
+  const cut = clean.slice(0, max)
+  const lastSpace = cut.lastIndexOf(' ')
+  const trimmed = (lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(
+    /[\s,;:—–-]+$/,
+    '',
+  )
+  return `${trimmed}…`
+}
+
 type HeadTag = {
   tag: 'meta' | 'link' | 'script'
   attrs: Record<string, string>
@@ -184,6 +205,9 @@ export function Seo({
   const url = localeUrl(path, locale)
   const ogImage = socialImage(image)
   const robots = noIndex ? 'noindex,follow' : 'index,follow,max-image-preview:large'
+  // Article summaries can run past what a result snippet shows; the cut belongs
+  // here so every page gets a description that fits.
+  const summary = metaDescription(description)
 
   const tags: HeadTag[] = [
     { tag: 'link', attrs: { rel: 'canonical', href: url } },
@@ -219,7 +243,7 @@ export function Seo({
 
     { tag: 'meta', attrs: { name: 'twitter:card' }, content: 'summary_large_image' },
     { tag: 'meta', attrs: { name: 'twitter:title' }, content: fullTitle },
-    { tag: 'meta', attrs: { name: 'twitter:description' }, content: description },
+    { tag: 'meta', attrs: { name: 'twitter:description' }, content: summary },
     { tag: 'meta', attrs: { name: 'twitter:image' }, content: ogImage },
 
     ...(jsonLd
@@ -232,7 +256,7 @@ export function Seo({
   // navigation. Registering them here as well would duplicate all four.
   config({
     title: fullTitle,
-    description,
+    description: summary,
     Head: tags.map((tag, index) => renderTag(tag, `seo-${index}`)),
   })
 

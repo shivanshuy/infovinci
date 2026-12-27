@@ -6,6 +6,7 @@ import { AboutScene } from '../ui/playful'
 import { useI18n } from '../i18n/I18nProvider'
 import { hasAffiliatePrograms } from '../data/providers'
 import { lastReviewed, populatedCategories } from '../data/reviews'
+import { breadcrumbJsonLd, graph, organizationJsonLd } from '../seo/jsonLd'
 
 const CONTACT_EMAIL = 'shiv.orian@gmail.com'
 
@@ -20,7 +21,15 @@ export function AboutPage() {
 
   return (
     <Page>
-      <Seo title={t('about.title')} description={t('about.lead')} path="/about" />
+      <Seo
+        title={t('about.title')}
+        description={t('about.lead')}
+        path="/about"
+        jsonLd={graph(
+          organizationJsonLd(),
+          breadcrumbJsonLd([{ label: t('nav.home'), to: '/' }, { label: t('nav.about') }]),
+        )}
+      />
 
       <div className="landing">
         <div className="landing__shell">

@@ -5,6 +5,8 @@ import { FeedSearch } from '../ui/HeroBlock'
 import { CategoryFilter } from '../ui/CategoryFilter'
 import { PanelGroup, PanelList } from '../ui/SplitLayout'
 import { Card, Grid, Page, Prose, SectionTitle } from '../ui'
+import { SITE_URL } from '../seo/Seo'
+import { breadcrumbJsonLd, graph, itemListJsonLd } from '../seo/jsonLd'
 import { LocaleLink } from '../ui/LocaleLink'
 import { GuideScene, guideScene } from '../ui/playful'
 import { useI18n } from '../i18n/I18nProvider'
@@ -103,6 +105,23 @@ export function GuidesPage() {
         description={activeMeta ? activeMeta.blurb : t('page.guides.lead')}
         path="/posts"
         noIndex={Boolean(query.trim() || activeCat)}
+        jsonLd={
+          activeCat || query.trim()
+            ? null
+            : graph(
+                itemListJsonLd({
+                  name: t('page.guides.title'),
+                  items: posts.map((post) => ({
+                    name: post.title,
+                    url: `${SITE_URL}/post/${post.slug}`,
+                  })),
+                }),
+                breadcrumbJsonLd([
+                  { label: t('nav.home'), to: '/' },
+                  { label: t('nav.learn') },
+                ]),
+              )
+        }
       />
 
       <div className="landing">
