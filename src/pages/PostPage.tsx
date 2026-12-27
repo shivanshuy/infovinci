@@ -118,25 +118,29 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
           <Kicker>{cat?.label ?? post.category}</Kicker>
           <PageTitle>{post.title}</PageTitle>
           <Lead>{post.summary}</Lead>
-          <p className="engage-readtime">{t('engage.readTime', { minutes })}</p>
         </div>
 
         <div className="post__layout">
           <aside className="post__aside">
-            <Toc items={toc} />
-            <section className="landing-widget post__meta">
+            <section className="landing-widget post__tag">
               <h2 className="landing-widget__title">
                 <span className="landing-widget__title-icon" aria-hidden />
                 {cat?.label ?? post.category}
               </h2>
-              <p className="landing-widget__text">
-                {t('engage.readTime', { minutes })}
-              </p>
               <p className="landing-widget__text post__meta-date">
                 {t('common.updated', { date: post.dateISO })}
               </p>
+            </section>
+
+            <section className="landing-widget post__readtime">
+              <h2 className="landing-widget__title">
+                <span className="landing-widget__title-icon" aria-hidden />
+                {t('engage.readTime', { minutes })}
+              </h2>
               <ShareBar title={post.title} />
             </section>
+
+            <Toc items={toc} />
           </aside>
 
           <div className="post__body">

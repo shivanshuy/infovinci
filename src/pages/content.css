@@ -54,26 +54,32 @@
 /*
  * The contents list sits inside the widget box, so it is styled as rows rather
  * than a numbered list: a numbered outline inside a card reads as two competing
- * systems. Each row keeps its number as a small monospace prefix, which is
- * enough to show order without a hanging indent.
+ * systems.
+ *
+ * These selectors are deliberately two classes deep. The older `.engage-toc ol`
+ * rule further down sets a 1.1rem left padding, and class+element outranks a
+ * single class — that padding is what pushed every row to the right of the
+ * "On this page" heading and made the card look broken.
  */
-.engage-toc__list {
+.engage-toc .engage-toc__list {
   margin: 0;
   padding: 0;
   list-style: none;
   counter-reset: toc;
 }
 
-.engage-toc__list li {
+.engage-toc .engage-toc__list li {
   counter-increment: toc;
   margin: 0;
 }
 
-.engage-toc__list a {
+.engage-toc .engage-toc__list a {
   display: grid;
-  grid-template-columns: 1.35rem minmax(0, 1fr);
-  gap: 0.15rem;
-  padding: 0.28rem 0.35rem;
+  grid-template-columns: 1.15rem minmax(0, 1fr);
+  gap: 0.3rem;
+  /* No horizontal padding: the rows must start on the same left edge as the
+     "On this page" heading above them, or the card reads as two columns. */
+  padding: 0.22rem 0;
   border: 1px solid transparent;
   border-radius: 2px;
   color: var(--text);
@@ -82,36 +88,39 @@
   text-decoration: none;
 }
 
-.engage-toc__list a::before {
+.engage-toc .engage-toc__list a::before {
   content: counter(toc);
   font-family: var(--mono);
   font-size: 0.6875rem;
   font-weight: 700;
   color: var(--accent);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
-.engage-toc__list a:hover {
+.engage-toc .engage-toc__list a:hover {
   border-color: var(--border);
   background: var(--panel-bg);
   color: var(--fg);
 }
 
-/* The share row is its own box, matching the contents card above it. The radius
-   and padding follow `.landing-widget` as `polish.css` sets it, so the two cards
-   read as one family. */
-.post__aside .engage-share {
-  margin-top: 0.85rem;
-  padding: 11px 12px 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--bg);
+/*
+ * The tag and reading-time cards are single-line widgets, matching the compact
+ * boxes in the home page panel. Their title is the only heading, so the bottom
+ * margin that normally separates a widget title from a list is removed.
+ */
+.post__tag .landing-widget__title,
+.post__readtime .landing-widget__title {
+  margin-bottom: 0;
 }
 
-/* Inside the meta card the share row is a plain section, not a second box. */
-.post__meta .engage-share {
-  margin-top: 0.6rem;
-  padding: 0.6rem 0 0;
+.post__tag .post__meta-date {
+  margin: 0.3rem 0 0;
+}
+
+/* The share row is a plain section inside its card, not a second box. */
+.post__readtime .engage-share {
+  margin-top: 0.55rem;
+  padding: 0.55rem 0 0;
   border: 0;
   border-top: 1px solid var(--border);
   border-radius: 0;
