@@ -199,22 +199,51 @@
 }
 
 /* Priority pills in the checklist table. */
+/*
+ * Priority badges.
+ *
+ * These used three different treatments — a solid orange block, an orange
+ * outline, and a grey outline — so a column of them read as three unrelated
+ * things rather than one scale. They now share a single shape: same box, same
+ * type, same radius, with the level carried by a small filled dot. The dot is
+ * the legend, and it reads in order: filled orange, hollow orange, grey.
+ */
 .seo-pill {
-  display: inline-block;
-  padding: 0.1rem 0.4rem;
-  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.12rem 0.45rem 0.12rem 0.35rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--bg);
   font-family: var(--mono);
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  border: 1px solid;
+  line-height: 1.5;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.seo-pill::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: transparent;
 }
 
 .seo-pill--critical {
   border-color: var(--accent);
+  color: var(--accent);
+}
+
+.seo-pill--critical::before {
   background: var(--accent);
-  color: var(--ink-on-accent);
+  border-color: var(--accent);
 }
 
 .seo-pill--high {

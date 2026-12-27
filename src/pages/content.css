@@ -198,24 +198,50 @@
 }
 
 /*
- * The article fills its column rather than sitting in a narrow cap.
+ * Type scale for the article.
  *
- * Capping the measure left a band of empty space at the right edge — the same
- * complaint as before, one level in. The column now fills, and the type is set
- * larger so the line length stays readable: at 1.1875rem a 926px line runs to
- * about 97 characters, which suits a technical guide made of short paragraphs.
+ * The previous values inverted the hierarchy: a section heading was set at
+ * 1.5rem while the page title is 1.375rem, so `h2` rendered larger than `h1`,
+ * and body copy at 1.1875rem sat close enough to the title to flatten the whole
+ * page. The scale below steps down clearly at each level:
+ *
+ *   h1 22px (set by .aff-h1) · h2 18px · h3 15.5px · body 15.5px
+ *
+ * Body and h3 share a size on purpose — an h3 is a run-in label, not a new
+ * section, and giving it extra weight keeps it distinct without competing.
  */
 .post__body > .panel--article {
   max-width: none;
 }
 
 .post__body {
-  font-size: 1.1875rem;
-  line-height: 1.72;
+  font-size: 0.96875rem;
+  line-height: 1.7;
 }
 
-/* A phone column is ~366px, where 19px body text runs to about 38 characters —
-   short enough to feel choppy. Step back to a normal reading size there. */
+.post__body .seo-guide h2 {
+  font-size: 1.125rem;
+}
+
+.post__body .seo-guide h3 {
+  font-size: 0.96875rem;
+  font-weight: 700;
+}
+
+/*
+ * The article panel carries a 3px accent border plus its own padding, which
+ * pushed the prose to the right of the page title above it. The negative margin
+ * has to cancel the border and the padding together, or the border alone leaves
+ * the text 3px off:
+ *
+ *   panel left 270.6 + 3px border + 11.4px padding = 285 = title left
+ */
+.post__body > .panel--article {
+  padding-left: 0.7125rem;
+  padding-right: 0;
+  margin-left: -0.9rem;
+}
+
 @media (max-width: 860px) {
   .post__body {
     font-size: 1rem;
@@ -223,20 +249,12 @@
   }
 
   .post__body .seo-guide h2 {
-    font-size: 1.28rem;
+    font-size: 1.125rem;
   }
 
   .post__body .seo-guide h3 {
     font-size: 1rem;
   }
-}
-
-.post__body .seo-guide h2 {
-  font-size: 1.5rem;
-}
-
-.post__body .seo-guide h3 {
-  font-size: 1.15rem;
 }
 
 .post__foot {
