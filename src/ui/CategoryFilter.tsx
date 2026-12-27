@@ -21,17 +21,29 @@ export function CategoryFilter({
   basePath,
   allLabel,
   paramName = 'category',
+  hrefFor: hrefOverride,
 }: {
   chips: CategoryChip[]
   activeId: string | null
   basePath: string
   allLabel: string
   paramName?: string
+  /**
+   * Overrides the link target for a chip.
+   *
+   * Categories that have a real page (`/reviews/gpu-cloud`) are linked as a
+   * path rather than as `?category=gpu-cloud`. A query string is invisible to
+   * crawlers as a distinct page, so a hub reachable only that way gets no
+   * internal links and never accumulates authority — the hub pages would sit in
+   * the sitemap while every click pointed somewhere else.
+   */
+  hrefFor?: (id: string | null) => string
 }) {
   const t = useT()
   const [params] = useSearchParams()
 
   function hrefFor(id: string | null) {
+    if (hrefOverride) return hrefOverride(id)
     const next = new URLSearchParams(params)
     if (id) next.set(paramName, id)
     else next.delete(paramName)

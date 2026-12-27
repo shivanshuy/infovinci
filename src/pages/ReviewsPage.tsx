@@ -101,13 +101,6 @@ export function ReviewsPage() {
     return items
   }, [activeCat, activeUse, query])
 
-  function setParam(key: 'category' | 'use', value: string | null) {
-    const next = new URLSearchParams(params)
-    if (value) next.set(key, value)
-    else next.delete(key)
-    setParams(next, { replace: true })
-  }
-
   function updateQuery(next: string) {
     const nextParams = new URLSearchParams(params)
     if (next.trim()) nextParams.set('q', next)
@@ -141,14 +134,14 @@ export function ReviewsPage() {
                     label: t('category.all'),
                     count: REVIEWS.length,
                     active: activeCat === null,
-                    onSelect: () => setParam('category', null),
+                    href: '/reviews',
                   },
                   ...live.map((cat) => ({
                     id: cat.id,
                     label: cat.label,
                     count: reviewsInCategory(cat.id).length,
                     active: activeCat === cat.id,
-                    onSelect: () => setParam('category', cat.id),
+                    href: `/reviews/${cat.id}`,
                   })),
                 ]}
               />
@@ -208,7 +201,10 @@ export function ReviewsPage() {
 
             {/* Category filter row. Mirrors the left panel so a reader can
                 filter from either place. The use-case axis lives on the category
-                hub, where the reader is choosing between products. */}
+                hub, where the reader is choosing between products.
+                Each category has a real page, so the chip links to it directly
+                instead of to `?category=…`: a query string is not a page as far
+                as a crawler is concerned, and the hub pages need those links. */}
             <CategoryFilter
               chips={live.map((cat) => ({
                 id: cat.id,
@@ -218,6 +214,7 @@ export function ReviewsPage() {
               activeId={activeCat}
               basePath="/reviews"
               allLabel={t('category.all')}
+              hrefFor={(id) => (id ? `/reviews/${id}` : '/reviews')}
             />
 
             {pool.length === 0 ? (

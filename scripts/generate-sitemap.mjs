@@ -89,9 +89,16 @@ function renderRobots() {
 User-agent: *
 Allow: /
 
-# Filtered and parameterised views duplicate the canonical page.
-Disallow: /reviews?*
-Disallow: /posts?*
+# Site search is unbounded and has no crawl value. Nothing links to it, so
+# blocking it costs nothing.
+Disallow: /*?q=
+Disallow: /*&q=
+
+# Filtered category views (/reviews?category=…, /posts?category=…) are
+# deliberately *not* blocked. Each one serves the unfiltered page and carries a
+# canonical pointing at it, so crawlers must be able to fetch them to see that
+# canonical and consolidate them. Blocking a URL also blocks its canonical,
+# which leaves duplicates stranded in the index.
 
 # Nothing behind these paths is public.
 Disallow: /api/
