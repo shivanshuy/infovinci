@@ -25,15 +25,16 @@ export const SEO_GUIDE_HEADINGS = [
 
 const guide: ContentGuide = {
   slug: 'seo-for-react-vite-affiliate-sites',
-  title: 'How to enable SEO on a React + Vite website',
+  title: 'React SEO: How to Make Your App SEO-Friendly with Vite',
   summary:
     'React ships an empty shell by default. This guide turns a Vite affiliate site into one Google can crawl: prerendered HTML, per-page metadata, canonicals, structured data, and the Search Console checks that prove it worked.',
   dateISO: '2026-12-27',
   category: 'infrastructure',
 
-  seoTitle: 'SEO for React + Vite: complete affiliate guide',
+  seoTitle: 'React SEO: How to Make Your App SEO-Friendly with Vite',
   seoDescription:
-    'Prerender React + Vite pages, fix canonicals, add structured data, and verify indexing in Search Console. A practical SEO guide for affiliate marketers.',
+    'Learn how to make your React app SEO-friendly with Vite using meta tags, prerendering, sitemaps, and Google Search Console.',
+  seoKeywords: ['React SEO-friendly', 'Vite SEO'],
 
   sections: [
     {

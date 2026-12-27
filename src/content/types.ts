@@ -13,6 +13,16 @@ export type SeoFields = {
   seoTitle?: string
   seoDescription?: string
   seoImage?: string
+  /**
+   * Focus and related terms for this page.
+   *
+   * Google ignores `<meta name="keywords">` for ranking, so these are not a
+   * ranking lever. They are emitted anyway because several other places still
+   * read them — internal search, some SEO audit tools, and site search on
+   * smaller engines — and having the intended terms recorded beside the content
+   * keeps them from drifting out of sync with the copy.
+   */
+  seoKeywords?: string[]
 }
 
 /** One merchant or affiliate destination. Add the offer once, reuse it everywhere. */

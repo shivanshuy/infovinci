@@ -37,6 +37,15 @@ export type SeoProps = {
   type?: 'website' | 'article'
   /** ISO date, emitted as `article:published_time` when `type` is article. */
   publishedTime?: string
+  /**
+   * Focus and related search terms.
+   *
+   * Google has ignored `<meta name="keywords">` since 2009, so this is not a
+   * ranking lever and its absence would cost nothing in search. It is emitted
+   * for the tools and site-search boxes that still read it, and to keep the
+   * intended terms recorded next to the content they describe.
+   */
+  keywords?: string[]
   /** When true, adds `noindex` — used for 404s and filtered duplicates. */
   noIndex?: boolean
 }
@@ -120,6 +129,7 @@ const MANAGED = [
   'link[rel="canonical"]',
   'link[rel="alternate"][hreflang]',
   'meta[name="robots"]',
+  'meta[name="keywords"]',
   'meta[property="og:type"]',
   'meta[property="og:site_name"]',
   'meta[property="og:url"]',
@@ -196,6 +206,7 @@ export function Seo({
   image,
   type = 'website',
   publishedTime,
+  keywords,
   noIndex,
 }: SeoProps) {
   const { locale, localeMeta } = useI18n()
@@ -229,6 +240,11 @@ export function Seo({
     // Filtered or missing pages must not be indexed, or they compete with the
     // canonical page for the same query.
     { tag: 'meta', attrs: { name: 'robots' }, content: robots },
+
+    // Emitted for the tools that still read it; not a Google ranking signal.
+    ...(keywords && keywords.length > 0
+      ? [{ tag: 'meta' as const, attrs: { name: 'keywords' }, content: keywords.join(', ') }]
+      : []),
 
     { tag: 'meta', attrs: { property: 'og:type' }, content: type },
     { tag: 'meta', attrs: { property: 'og:site_name' }, content: SITE_NAME },

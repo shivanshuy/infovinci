@@ -24,6 +24,8 @@ export type BlogPost = {
   seoTitle?: string
   seoDescription?: string
   seoImage?: string
+  /** Focus and related search terms, emitted as `<meta name="keywords">`. */
+  seoKeywords?: string[]
   offerId?: string
   relatedReviewSlug?: string
   guideCategory?: string
@@ -95,6 +97,7 @@ POSTS.push(
     seoTitle: guide.seoTitle,
     seoDescription: guide.seoDescription,
     seoImage: guide.seoImage,
+    seoKeywords: guide.seoKeywords,
     offerId: guide.offerId,
     relatedReviewSlug: guide.relatedReviewSlug,
     guideCategory: guide.category,

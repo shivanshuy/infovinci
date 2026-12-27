@@ -98,6 +98,7 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
         title={seo.title}
         description={seo.description}
         image={seo.image}
+        keywords={post.seoKeywords}
         path={`/post/${post.slug}`}
         type="article"
         publishedTime={post.dateISO}
