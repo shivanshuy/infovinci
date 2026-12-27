@@ -206,9 +206,9 @@ export function GuidesPage() {
                       <div className={`play-guide__art play-guide__art--${catId ?? 'guide'}`}>
                         <Scene className="play-art play-art--guide" />
                       </div>
-                      <span className="aff-card__kind">
-                        {GUIDE_CATEGORIES_BY_ID[catId]?.label ?? post.category}
-                      </span>
+                      {/* No category tag above the title: the chips above the
+                          list already filter by the same categories, so the
+                          label repeated on every card was noise. */}
                       <h3 className="aff-card__title">
                         <LocaleLink to={`/post/${post.slug}`}>{post.title}</LocaleLink>
                       </h3>

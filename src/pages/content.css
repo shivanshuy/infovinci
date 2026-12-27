@@ -19,15 +19,18 @@
   max-width: none;
 }
 
-/* The title block sits in the article column, level with the top of the rail —
-   the same arrangement as the home page, where the left panel and the opening
-   copy start on one line. Its accent rule is set further down. */
-
 /*
  * Desktop puts the contents in a sticky rail beside the article. A single
  * full-width column of body text runs past 120 characters on a wide monitor,
  * which is uncomfortable to read and is exactly what the review pages avoid by
- * pairing a rail with a wide feed. Below 960px the rail stacks above the body.
+ * pairing a rail with a wide feed. Below 960px the rail stacks between the
+ * title and the body.
+ *
+ * The title block is a grid child of its own — not a header nested inside the
+ * body column — for two reasons. On a phone it must be the first thing on the
+ * page, above the info card and the contents list. On desktop it has to share
+ * the rail's row, and the rail has to span every row, or its sticky containing
+ * block is only as tall as the rail itself and it cannot move at all.
  */
 .post__layout {
   display: grid;
@@ -38,19 +41,43 @@
 
 @media (min-width: 960px) {
   .post__layout {
+    /* Two explicit rows so `grid-row: 1 / -1` on the rail resolves against a
+       real grid. With only implicit rows, `-1` collapses to the first line and
+       the rail spans nothing, which is why it could never stick. */
     grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr);
-    gap: 1.5rem;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 1rem 1.5rem;
+  }
+
+  .post__head {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .post__body {
+    grid-column: 2;
+    grid-row: 2;
   }
 
   .post__aside {
+    grid-column: 1;
+    /* Span both rows so the rail has the full height of the article to travel
+       through. Without this the sticky area ends where the rail ends and the
+       rail scrolls away with the first screen. */
+    grid-row: 1 / -1;
     position: sticky;
     /* The desktop header scrolls away — it is `position: relative`, not sticky —
-       so the rail has to clear nothing but the viewport edge. The old 4.5rem
-       reserved room for a sticky header that does not exist at this width, and
-       left the rail floating below the top of the screen once you scrolled. */
-    top: 0.75rem;
-    max-height: calc(100vh - 1.5rem);
+       so the rail only has to clear the viewport edge. `top: 0` keeps it flush
+       with the top of the screen; the old 0.75rem left it floating below the
+       top once the page was scrolled. */
+    top: 0;
+    max-height: 100vh;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Padding plus an equal negative margin keeps the first card level with the
+       title while letting the rail's box itself reach the top edge. */
+    padding-top: 0.75rem;
+    margin-top: -0.75rem;
   }
 }
 
@@ -256,32 +283,47 @@
 
 .post__head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
+  flex-direction: column;
+  gap: 0.35rem;
   margin-bottom: 0.85rem;
   padding-left: 0.5625rem;
   margin-left: -0.5625rem;
   border-left: 3px solid var(--accent);
 }
 
-.post__head-copy {
-  flex: 1 1 22rem;
-  min-width: 0;
+/* The category label and the actions share one row. The label is short, so the
+   share and back buttons fit beside it at the top-right of the title block
+   instead of dropping onto a row of their own below the summary. */
+.post__head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  min-height: 1.6rem;
 }
 
-/* Share and back sit as one action group, right-aligned against the title block
-   and pinned to its top so they line up with the kicker. The auto margin keeps
-   the group on the right after it wraps onto its own line on a phone, where a
-   lone item would otherwise be placed at the start of the line. */
+/* Below the two-column breakpoint the negative margin has nothing to pull into:
+   the page gutter is 8px, so subtracting 9px put the accent rule 3px from the
+   screen edge, where it read as a stray line rather than a marker on the
+   headline. The rule now sits in the gutter and the copy starts just inside it,
+   close enough to the body text's left edge to read as one column. */
+@media (max-width: 959px) {
+  .post__head {
+    margin-left: -0.5rem;
+    /* Rule in the gutter, then just enough padding that the headline starts on
+       the body text's left edge (4px gutter + 3px rule + 5px = 12px). */
+    padding-left: 0.3125rem;
+  }
+}
+
+/* Share and back sit as one action group on the kicker's row, right-aligned
+   against the title block. */
 .post__head-actions {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   flex: 0 0 auto;
   margin-left: auto;
-  padding-top: 0.1rem;
 }
 
 /* The label is redundant beside a right-aligned group, and its absence keeps the
@@ -333,6 +375,14 @@
    the rule width to land on the same axis as the body text below. */
 .post__head > .aff-h1 {
   margin-left: -3px;
+}
+
+/* On a phone the header no longer pulls itself into the gutter (see the
+   breakpoint above), so the title keeps its place beside the rule. */
+@media (max-width: 959px) {
+  .post__head > .aff-h1 {
+    margin-left: 0;
+  }
 }
 
 @media (max-width: 860px) {

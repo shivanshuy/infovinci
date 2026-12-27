@@ -116,6 +116,29 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
 
       <div className="post">
         <div className="post__layout">
+          {/*
+            The title block is the first child so a phone opens on the headline
+            and its summary. On desktop the grid places it in the article column,
+            beside the top of the rail — see `content.css`.
+          */}
+          <div className="post__head">
+            {/*
+              The kicker and the action group share the first row: the category
+              label is short, so the share and back buttons fit beside it at the
+              top-right of the title block, and the headline and summary keep the
+              full column width beneath them.
+            */}
+            <div className="post__head-top">
+              <Kicker>{cat?.label ?? post.category}</Kicker>
+              <div className="post__head-actions">
+                <ShareBar title={post.title} />
+                <BackButton />
+              </div>
+            </div>
+            <PageTitle>{post.title}</PageTitle>
+            <Lead>{post.summary}</Lead>
+          </div>
+
           <aside className="post__aside">
             <section className="landing-widget post__info">
               <figure className="post__info-art" aria-hidden>
@@ -146,64 +169,52 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
           </aside>
 
           <div className="post__body">
-            <div className="post__head">
-              <div className="post__head-copy">
-                <Kicker>{cat?.label ?? post.category}</Kicker>
-                <PageTitle>{post.title}</PageTitle>
-                <Lead>{post.summary}</Lead>
+            {Guide ? (
+              <div className="panel panel--article">
+                <Guide />
               </div>
-              <div className="post__head-actions">
-                <ShareBar title={post.title} />
-                <BackButton />
+            ) : post.slug === EDGE_STACK_SLUG ? (
+              <div className="panel panel--article">
+                <Suspense fallback={<p>{t('state.loadingPage')}</p>}>
+                  <EdgeStackGuide />
+                </Suspense>
               </div>
-            </div>
-
-          {Guide ? (
-        <div className="panel panel--article">
-          <Guide />
-        </div>
-      ) : post.slug === EDGE_STACK_SLUG ? (
-        <div className="panel panel--article">
-          <Suspense fallback={<p>{t('state.loadingPage')}</p>}>
-            <EdgeStackGuide />
-          </Suspense>
-        </div>
-      ) : post.slug === PII_AGENTS_SLUG ? (
-        <div className="panel panel--article">
-          <Suspense fallback={<p>{t('state.loadingPage')}</p>}>
-            <PiiGuide />
-          </Suspense>
-        </div>
-      ) : post.slug === A2A_SLUG ? (
-        <div className="panel panel--article">
-          <Suspense fallback={<p>{t('state.loadingPage')}</p>}>
-            <A2aGuide />
-          </Suspense>
-        </div>
-      ) : post.slug === A2UI_SLUG ? (
-        <div className="panel panel--article">
-          <Suspense fallback={<p>{t('state.loadingPage')}</p>}>
-            <A2uiGuide />
-          </Suspense>
-        </div>
-      ) : contentGuide ? (
-        <div className="panel panel--article">
-          {contentGuide.sections.map((section, index) => (
-            <section key={section.heading} id={sectionId(section.heading, index)}>
-              <h2 className="engage-section-title">{section.heading}</h2>
-              <p>{section.body}</p>
-            </section>
-          ))}
-        </div>
-      ) : post.richDoc ? (
-        <div className="panel panel--article">
-          <ArticleBody doc={post.richDoc} />
-        </div>
-      ) : (
-        <div className="panel">
-          <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{post.body}</p>
-        </div>
-      )}
+            ) : post.slug === PII_AGENTS_SLUG ? (
+              <div className="panel panel--article">
+                <Suspense fallback={<p>{t('state.loadingPage')}</p>}>
+                  <PiiGuide />
+                </Suspense>
+              </div>
+            ) : post.slug === A2A_SLUG ? (
+              <div className="panel panel--article">
+                <Suspense fallback={<p>{t('state.loadingPage')}</p>}>
+                  <A2aGuide />
+                </Suspense>
+              </div>
+            ) : post.slug === A2UI_SLUG ? (
+              <div className="panel panel--article">
+                <Suspense fallback={<p>{t('state.loadingPage')}</p>}>
+                  <A2uiGuide />
+                </Suspense>
+              </div>
+            ) : contentGuide ? (
+              <div className="panel panel--article">
+                {contentGuide.sections.map((section, index) => (
+                  <section key={section.heading} id={sectionId(section.heading, index)}>
+                    <h2 className="engage-section-title">{section.heading}</h2>
+                    <p>{section.body}</p>
+                  </section>
+                ))}
+              </div>
+            ) : post.richDoc ? (
+              <div className="panel panel--article">
+                <ArticleBody doc={post.richDoc} />
+              </div>
+            ) : (
+              <div className="panel">
+                <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{post.body}</p>
+              </div>
+            )}
           </div>
         </div>
 

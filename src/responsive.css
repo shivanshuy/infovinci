@@ -217,8 +217,15 @@
     padding-top: 0;
   }
 
+  /* One source of truth for the phone tab bar's height. The bar and the space
+     reserved for it below the content both read these, so the two can never
+     drift apart and leave a strip of page background under the icons. */
   .app {
-    padding-bottom: calc(5.1rem + env(safe-area-inset-bottom, 0px));
+    --phone-tabbar-height: 56px;
+    --phone-tabbar-inset: env(safe-area-inset-bottom, 0px);
+    padding-bottom: calc(
+      var(--phone-tabbar-height) + var(--phone-tabbar-inset) + 8px
+    );
   }
 
   .app__header {
@@ -258,6 +265,16 @@
     gap: 6px;
   }
 
+  /*
+   * The phone tab bar.
+   *
+   * It was 71px tall — a 62px link plus padding — because each link stacked a
+   * 36px icon above an 11px label. The bar is chrome, not content, so it is now
+   * 56px: a smaller icon, a tighter label, and fixed height rather than
+   * `min-height`, so it cannot grow when the labels reflow while scrolling.
+   * `padding-bottom` reserves the home-indicator inset; the icons stay inside
+   * the 56px above it.
+   */
   .app__header-nav {
     position: fixed;
     left: 0;
@@ -268,8 +285,9 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
     width: 100%;
+    height: calc(var(--phone-tabbar-height) + var(--phone-tabbar-inset));
     margin: 0;
-    padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+    padding: 0 4px var(--phone-tabbar-inset);
     border-top: 1px solid var(--border);
     background: var(--header-bg);
     box-shadow: 0 -8px 24px -18px rgba(10, 10, 10, 0.35);
@@ -283,10 +301,13 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 1px;
     min-width: 0;
-    min-height: 62px;
-    padding: 6px 2px 5px;
+    /* Fixed, not minimum: a `min-height` let the bar grow with its contents,
+       which is what made it look taller while scrolling. */
+    height: var(--phone-tabbar-height);
+    min-height: 0;
+    padding: 3px 2px 2px;
     border: 0;
     border-radius: 8px;
     background: transparent;
@@ -304,21 +325,21 @@
   .app__tab-icon {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 26px;
+    height: 26px;
   }
 
   .app__tab-icon svg {
-    width: 34px;
-    height: 34px;
+    width: 26px;
+    height: 26px;
   }
 
   .app__tab-label {
     max-width: 100%;
     overflow: hidden;
-    font-size: 0.6875rem;
+    font-size: 0.625rem;
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.1;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
