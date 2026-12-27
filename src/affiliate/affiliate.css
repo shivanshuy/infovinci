@@ -367,6 +367,35 @@
   color: var(--border-strong);
 }
 
+/*
+ * A deep trail drops its current page and the separator before it.
+ *
+ * The final crumb is the page title, which on a guide runs to 54 characters.
+ * Repeating it at the end of the trail costs a row on a phone and, on a wider
+ * screen, still says nothing the `<h1>` directly below does not already say.
+ * The rule applies at every width so the trail reads the same on a phone, a
+ * tablet, and a desktop.
+ *
+ * The crumb stays in the DOM and is hidden visually rather than removed, so the
+ * trail still ends at the current page for assistive tech and the markup keeps
+ * matching the `BreadcrumbList` structured data.
+ *
+ * Two-crumb trails are left alone: hiding the page there would leave a single
+ * "Home" and no path at all.
+ */
+.aff-crumbs--deep .aff-crumbs__item--current,
+.aff-crumbs--deep .aff-crumbs__sep--before-current {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* —— At-a-glance callout —— */
 
 .aff-callout {
