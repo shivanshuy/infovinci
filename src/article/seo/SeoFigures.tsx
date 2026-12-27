@@ -21,6 +21,21 @@ const MINT = '#7cc9ef'
 const BLUSH = '#f7b3a4'
 const PAPER = '#f8f7fa'
 
+/**
+ * Label sizes, in viewBox units.
+ *
+ * These were 7–9 before the mobile pass. At a 390px viewport the drawings scale
+ * by about 0.63, so an 8-unit label painted at 5 CSS pixels — present, and
+ * unreadable. The floor is 12 units, which keeps the smallest text near 11px on
+ * a phone and still sits comfortably inside the 480-unit canvas at desktop size.
+ *
+ * `LABEL` is a section name, `TINY` is an annotation, and `BODY` is a filename
+ * or list item.
+ */
+const LABEL = 16
+const BODY = 14
+const TINY = 12
+
 /** Thin outline every shape shares, so the set reads as one hand. */
 function stroke(width = 1.5) {
   const thin = width > 1.6 ? Math.max(0.9, width * 0.45) : width
@@ -34,7 +49,15 @@ function stroke(width = 1.5) {
 
 type FigureProps = { caption?: string; className?: string }
 
-/** Wraps a drawing with its caption, using the guide's figure styling. */
+/**
+ * Wraps a drawing with its caption, using the guide's figure styling.
+ *
+ * The white plate is deliberate. These drawings use fixed ink and flat fills so
+ * they read the same in both themes, and that only works if they sit on a light
+ * surface — in the dark theme the page background is #1f2937, which would put
+ * #121212 labels at roughly 1.5:1 contrast. `HeroScene` and the rest of the site
+ * illustrations paint the same plate for the same reason.
+ */
 function Figure({
   children,
   caption,
@@ -48,11 +71,15 @@ function Figure({
   viewBox: string
   className?: string
 }) {
+  const [width, height] = viewBox.split(' ').slice(2).map(Number)
   return (
     <figure className={`seo-fig ${className}`}>
-      <svg viewBox={viewBox} role="img" aria-label={label} preserveAspectRatio="xMidYMid meet">
-        {children}
-      </svg>
+      <div className="seo-fig__scroll">
+        <svg viewBox={viewBox} role="img" aria-label={label} preserveAspectRatio="xMidYMid meet">
+          <rect x={0} y={0} width={width} height={height} fill={WHITE} stroke="none" />
+          {children}
+        </svg>
+      </div>
       {caption ? <figcaption>{caption}</figcaption> : null}
     </figure>
   )
@@ -89,7 +116,7 @@ export function ThreeFoundations({ caption }: FigureProps) {
             x={70}
             y={layer.y + 18}
             fontFamily="Outfit, system-ui, sans-serif"
-            fontSize={13}
+            fontSize={18}
             fontWeight={700}
             fill={i === 2 ? WHITE : INK}
           >
@@ -99,7 +126,7 @@ export function ThreeFoundations({ caption }: FigureProps) {
             x={70}
             y={layer.y + 32}
             fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-            fontSize={8.5}
+            fontSize={BODY}
             fill={i === 2 ? WHITE : '#5c5c5c'}
           >
             {layer.detail}
@@ -136,7 +163,7 @@ export function EmptyShellVsPrerendered({ caption }: FigureProps) {
         x={24}
         y={70}
         fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-        fontSize={8.5}
+        fontSize={BODY}
         fill="#5c5c5c"
       >
         {'<div id="root">'}
@@ -147,7 +174,7 @@ export function EmptyShellVsPrerendered({ caption }: FigureProps) {
         y={122}
         textAnchor="middle"
         fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-        fontSize={8}
+        fontSize={TINY}
         fill="#9a9a9a"
       >
         empty
@@ -156,7 +183,7 @@ export function EmptyShellVsPrerendered({ caption }: FigureProps) {
         x={24}
         y={166}
         fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-        fontSize={8.5}
+        fontSize={BODY}
         fill="#5c5c5c"
       >
         {'</div>'}
@@ -166,7 +193,7 @@ export function EmptyShellVsPrerendered({ caption }: FigureProps) {
         y={196}
         textAnchor="middle"
         fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-        fontSize={8}
+        fontSize={TINY}
         fontWeight={700}
         fill={ORANGE_DEEP}
       >
@@ -179,7 +206,7 @@ export function EmptyShellVsPrerendered({ caption }: FigureProps) {
       <circle cx={262} cy={37} r={3.2} fill={BLUSH} {...stroke(0.9)} />
       <circle cx={274} cy={37} r={3.2} fill={ORANGE} {...stroke(0.9)} />
       <circle cx={286} cy={37} r={3.2} fill={SKY_DEEP} {...stroke(0.9)} />
-      <text x={260} y={66} fontFamily="Outfit, system-ui, sans-serif" fontSize={10} fontWeight={700} fill={INK}>
+      <text x={260} y={66} fontFamily="Outfit, system-ui, sans-serif" fontSize={BODY} fontWeight={700} fill={INK}>
         Best budget headphones
       </text>
       <rect x={260} y={74} width={132} height={4} rx={2} fill={PAPER} stroke="none" />
@@ -189,7 +216,7 @@ export function EmptyShellVsPrerendered({ caption }: FigureProps) {
       <rect x={312} y={104} width={44} height={30} rx={2} fill={SKY} {...stroke(1)} />
       <rect x={364} y={104} width={44} height={30} rx={2} fill={SKY} {...stroke(1)} />
       <rect x={260} y={144} width={78} height={16} rx={2} fill={ORANGE} {...stroke(1)} />
-      <text x={299} y={155} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7.5} fill={WHITE}>
+      <text x={299} y={155} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill={WHITE}>
         READ REVIEW
       </text>
       <text
@@ -197,7 +224,7 @@ export function EmptyShellVsPrerendered({ caption }: FigureProps) {
         y={196}
         textAnchor="middle"
         fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-        fontSize={8}
+        fontSize={TINY}
         fontWeight={700}
         fill={ORANGE_DEEP}
       >
@@ -235,7 +262,7 @@ export function RenderingStrategies({ caption }: FigureProps) {
             y={36}
             textAnchor="middle"
             fontFamily="Outfit, system-ui, sans-serif"
-            fontSize={11}
+            fontSize={LABEL}
             fontWeight={700}
             fill={row.key === 'SSG' ? WHITE : INK}
           >
@@ -246,7 +273,7 @@ export function RenderingStrategies({ caption }: FigureProps) {
             y={58}
             textAnchor="middle"
             fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-            fontSize={8}
+            fontSize={TINY}
             fill="#5c5c5c"
           >
             {row.sub}
@@ -270,7 +297,7 @@ export function RenderingStrategies({ caption }: FigureProps) {
                 y={94}
                 textAnchor="middle"
                 fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-                fontSize={7.5}
+                fontSize={TINY}
                 fill="#9a9a9a"
               >
                 empty
@@ -292,7 +319,7 @@ export function RenderingStrategies({ caption }: FigureProps) {
         y={148}
         textAnchor="middle"
         fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-        fontSize={8.5}
+        fontSize={BODY}
         fontWeight={700}
         fill={ORANGE_DEEP}
       >
@@ -330,7 +357,7 @@ export function CrawlerChecklist({ caption }: FigureProps) {
         x={76}
         y={33}
         fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-        fontSize={8.5}
+        fontSize={BODY}
         fill="#5c5c5c"
       >
         curl -L https://your-site.example/
@@ -349,7 +376,7 @@ export function CrawlerChecklist({ caption }: FigureProps) {
               x={x + 22}
               y={y + 8}
               fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-              fontSize={9}
+              fontSize={BODY}
               fill={INK}
             >
               {item}
@@ -362,7 +389,7 @@ export function CrawlerChecklist({ caption }: FigureProps) {
         y={164}
         textAnchor="middle"
         fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-        fontSize={8}
+        fontSize={TINY}
         fill="#5c5c5c"
       >
         if the body is empty, JavaScript is drawing the page
@@ -383,35 +410,35 @@ export function MetadataAnatomy({ caption }: FigureProps) {
       caption={caption}
     >
       <rect x={16} y={14} width={408} height={82} rx={4} fill={PAPER} {...stroke(1.4)} />
-      <text x={30} y={32} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={9} fill={ORANGE_DEEP} fontWeight={700}>
+      <text x={30} y={32} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={BODY} fill={ORANGE_DEEP} fontWeight={700}>
         {'<head>'}
       </text>
-      <text x={44} y={50} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={8.5} fill={INK}>
+      <text x={44} y={50} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill={INK}>
         {'<title>Best Budget Headphones | DealNest</title>'}
       </text>
-      <text x={44} y={64} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={8.5} fill={INK}>
+      <text x={44} y={64} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill={INK}>
         {'<meta name="description" content="Compare…">'}
       </text>
-      <text x={44} y={78} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={8.5} fill={INK}>
-        {'<link rel="canonical" href="/reviews/budget-headphones">'}
+      <text x={44} y={78} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill={INK}>
+        {'<link rel="canonical" href="/reviews/…">'}
       </text>
-      <text x={30} y={92} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={9} fill={ORANGE_DEEP} fontWeight={700}>
+      <text x={30} y={92} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={BODY} fill={ORANGE_DEEP} fontWeight={700}>
         {'</head>'}
       </text>
 
       <path d="M220 96 v 12" {...stroke(1.3)} strokeDasharray="3 3" />
 
       <rect x={16} y={110} width={408} height={76} rx={4} fill={WHITE} {...stroke(1.4)} />
-      <text x={30} y={128} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={9} fill={ORANGE_DEEP} fontWeight={700}>
+      <text x={30} y={128} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={BODY} fill={ORANGE_DEEP} fontWeight={700}>
         {'<body>'}
       </text>
-      <text x={44} y={148} fontFamily="Outfit, system-ui, sans-serif" fontSize={13} fontWeight={700} fill={INK}>
+      <text x={44} y={148} fontFamily="Outfit, system-ui, sans-serif" fontSize={18} fontWeight={700} fill={INK}>
         Best Budget Headphones
       </text>
-      <text x={44} y={162} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={8} fill="#5c5c5c">
+      <text x={44} y={162} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
         {'<h1> — exactly one per page'}
       </text>
-      <text x={44} y={176} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={8} fill="#5c5c5c">
+      <text x={44} y={176} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
         {'<a href="/reviews/…"> — crawlable internal links'}
       </text>
     </Figure>
@@ -461,7 +488,7 @@ export function PrerenderOutput({ caption }: FigureProps) {
               x={x + 17}
               y={y}
               fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-              fontSize={9}
+              fontSize={BODY}
               fill={INK}
             >
               {node.name}
@@ -471,7 +498,7 @@ export function PrerenderOutput({ caption }: FigureProps) {
                 x={200}
                 y={y}
                 fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-                fontSize={7.5}
+                fontSize={TINY}
                 fill="#9a9a9a"
               >
                 {node.note}
@@ -502,19 +529,19 @@ export function SitemapAndRobots({ caption }: FigureProps) {
       <path d="M46 60 q 8 6 16 0" fill="none" {...stroke(1.4)} />
       <path d="M54 30 v -8" {...stroke(1.3)} />
       <circle cx={54} cy={20} r={2.6} fill={ORANGE} {...stroke(1)} />
-      <text x={54} y={90} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7.5} fill="#5c5c5c">
+      <text x={54} y={90} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
         CRAWLER
       </text>
 
       {/* robots.txt */}
       <rect x={110} y={34} width={104} height={44} rx={3} fill={WHITE} {...stroke(1.3)} />
-      <text x={120} y={50} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={8} fontWeight={700} fill={ORANGE_DEEP}>
+      <text x={120} y={50} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fontWeight={700} fill={ORANGE_DEEP}>
         robots.txt
       </text>
-      <text x={120} y={62} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7} fill="#5c5c5c">
+      <text x={120} y={62} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
         Allow: /
       </text>
-      <text x={120} y={71} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7} fill="#5c5c5c">
+      <text x={120} y={71} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
         Sitemap: …
       </text>
       <path d="M78 52 h 28" {...stroke(1.3)} />
@@ -522,13 +549,13 @@ export function SitemapAndRobots({ caption }: FigureProps) {
 
       {/* sitemap.xml */}
       <rect x={110} y={96} width={104} height={44} rx={3} fill={WHITE} {...stroke(1.3)} />
-      <text x={120} y={112} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={8} fontWeight={700} fill={ORANGE_DEEP}>
+      <text x={120} y={112} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fontWeight={700} fill={ORANGE_DEEP}>
         sitemap.xml
       </text>
-      <text x={120} y={124} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7} fill="#5c5c5c">
+      <text x={120} y={124} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
         {'<loc> × 44'}
       </text>
-      <text x={120} y={133} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7} fill="#5c5c5c">
+      <text x={120} y={133} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
         canonical URLs only
       </text>
       <path d="M78 60 v 58 h 28" {...stroke(1.3)} fill="none" />
@@ -544,7 +571,7 @@ export function SitemapAndRobots({ caption }: FigureProps) {
           <path d={`M214 ${118} h 24 v ${-60 + i * 52} h 26`} {...stroke(1.1)} fill="none" strokeDasharray="3 3" />
         </g>
       ))}
-      <text x={342} y={186} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7.5} fill="#5c5c5c">
+      <text x={342} y={186} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
         must return 200, not a redirect
       </text>
     </Figure>
@@ -569,7 +596,7 @@ export function CanonicalConsolidation({ caption }: FigureProps) {
       ].map((dup) => (
         <g key={dup.text}>
           <rect x={16} y={dup.y} width={168} height={30} rx={3} fill={WHITE} {...stroke(1.2)} />
-          <text x={26} y={dup.y + 19} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7} fill="#5c5c5c">
+          <text x={26} y={dup.y + 19} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
             {dup.text}
           </text>
           <path
@@ -582,20 +609,20 @@ export function CanonicalConsolidation({ caption }: FigureProps) {
       ))}
 
       <rect x={262} y={54} width={182} height={62} rx={4} fill={ORANGE} {...stroke(1.5)} />
-      <text x={276} y={78} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7.5} fill={WHITE} opacity={0.85}>
+      <text x={276} y={78} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill={WHITE} opacity={0.85}>
         CANONICAL
       </text>
-      <text x={276} y={94} fontFamily="Outfit, system-ui, sans-serif" fontSize={11} fontWeight={700} fill={WHITE}>
+      <text x={276} y={94} fontFamily="Outfit, system-ui, sans-serif" fontSize={TINY} fontWeight={700} fill={WHITE}>
         /reviews/budget-headphones
       </text>
-      <text x={276} y={108} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7} fill={WHITE} opacity={0.85}>
+      <text x={276} y={108} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill={WHITE} opacity={0.85}>
         one URL, all signals
       </text>
 
-      <text x={230} y={150} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7.5} fill="#5c5c5c">
+      <text x={230} y={150} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
         the canonical must be fetchable
       </text>
-      <text x={230} y={164} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7.5} fill={ORANGE_DEEP} fontWeight={700}>
+      <text x={230} y={164} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill={ORANGE_DEEP} fontWeight={700}>
         a robots.txt block hides it
       </text>
     </Figure>
@@ -614,7 +641,7 @@ export function StructuredDataToResult({ caption }: FigureProps) {
       caption={caption}
     >
       <rect x={12} y={18} width={186} height={148} rx={4} fill={PAPER} {...stroke(1.3)} />
-      <text x={24} y={36} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={8} fontWeight={700} fill={ORANGE_DEEP}>
+      <text x={24} y={36} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fontWeight={700} fill={ORANGE_DEEP}>
         JSON-LD
       </text>
       {[
@@ -629,7 +656,7 @@ export function StructuredDataToResult({ caption }: FigureProps) {
           x={24}
           y={54 + i * 15}
           fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-          fontSize={7.5}
+          fontSize={TINY}
           fill={INK}
         >
           {line}
@@ -640,10 +667,10 @@ export function StructuredDataToResult({ caption }: FigureProps) {
       <path d="M218 88 l 6 4 -6 4" {...stroke(1.3)} fill="none" />
 
       <rect x={232} y={18} width={216} height={148} rx={4} fill={WHITE} {...stroke(1.4)} />
-      <text x={244} y={40} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7} fill="#3b7d3b">
+      <text x={244} y={40} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#3b7d3b">
         your-site.example › reviews
       </text>
-      <text x={244} y={58} fontFamily="Outfit, system-ui, sans-serif" fontSize={11} fontWeight={700} fill="#1a3a8f">
+      <text x={244} y={58} fontFamily="Outfit, system-ui, sans-serif" fontSize={LABEL} fontWeight={700} fill="#1a3a8f">
         Best Budget Headphones
       </text>
       {[0, 1, 2, 3, 4].map((i) => (
@@ -656,17 +683,17 @@ export function StructuredDataToResult({ caption }: FigureProps) {
           strokeWidth={0.5}
         />
       ))}
-      <text x={312} y={76} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7} fill="#5c5c5c">
+      <text x={312} y={76} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
         Rating: 4.5
       </text>
       <rect x={244} y={88} width={186} height={3} rx={1.5} fill={INK} stroke="none" opacity={0.2} />
       <rect x={244} y={96} width={168} height={3} rx={1.5} fill={INK} stroke="none" opacity={0.2} />
       <rect x={244} y={104} width={120} height={3} rx={1.5} fill={INK} stroke="none" opacity={0.2} />
-      <text x={244} y={132} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7.5} fill={ORANGE_DEEP} fontWeight={700}>
+      <text x={244} y={132} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill={ORANGE_DEEP} fontWeight={700}>
         must match the visible page
       </text>
-      <text x={244} y={146} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7} fill="#5c5c5c">
-        invented ratings risk a manual action
+      <text x={244} y={146} fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
+        fake ratings get penalised
       </text>
     </Figure>
   )
@@ -696,7 +723,7 @@ export function CoreWebVitals({ caption }: FigureProps) {
               x={24}
               y={y + 14}
               fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-              fontSize={11}
+              fontSize={LABEL}
               fontWeight={700}
               fill={INK}
             >
@@ -706,7 +733,7 @@ export function CoreWebVitals({ caption }: FigureProps) {
               x={24}
               y={y + 28}
               fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-              fontSize={7.5}
+              fontSize={TINY}
               fill="#5c5c5c"
             >
               {m.label}
@@ -727,7 +754,7 @@ export function CoreWebVitals({ caption }: FigureProps) {
           </g>
         )
       })}
-      <text x={282} y={172} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7.5} fill="#5c5c5c">
+      <text x={282} y={172} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
         measure on a mid-range phone, not a laptop
       </text>
     </Figure>
@@ -771,7 +798,7 @@ export function RevenueFunnel({ caption }: FigureProps) {
               y={y + 18}
               textAnchor="middle"
               fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-              fontSize={9}
+              fontSize={BODY}
               fontWeight={700}
               fill={i >= 3 ? WHITE : INK}
             >
@@ -780,7 +807,7 @@ export function RevenueFunnel({ caption }: FigureProps) {
           </g>
         )
       })}
-      <text x={220} y={202} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={7.5} fill="#5c5c5c">
+      <text x={220} y={202} textAnchor="middle" fontFamily="'IBM Plex Mono', ui-monospace, monospace" fontSize={TINY} fill="#5c5c5c">
         fix the first stage that looks wrong
       </text>
     </Figure>

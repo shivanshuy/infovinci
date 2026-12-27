@@ -13,12 +13,28 @@
   background: var(--bg);
 }
 
+/*
+ * The drawings are wide (460–480 units) and carry small annotations. Scaled to a
+ * 300px phone column they shrink by about 0.63, which puts a 12-unit label at
+ * 7px — present, and unreadable. Rather than enlarging every label until the
+ * shapes collide, the figure scrolls horizontally on a phone and keeps the
+ * drawing at a legible scale. The caption stays put; only the diagram moves.
+ */
+.seo-fig__scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 3px;
+  /* The drawings carry their own white plate so they read in both themes; the
+     backing here only prevents a flash of page colour during load. */
+  background: #ffffff;
+}
+
 .seo-fig svg {
   display: block;
   width: 100%;
   height: auto;
-  /* The drawings are wide and short. Capping the width keeps them legible
-     without letting a 2:1 diagram fill the whole column. */
+  /* Keeps the drawing from filling a wide desktop column. */
   max-width: 44rem;
   margin-inline: auto;
 }
@@ -422,8 +438,11 @@
     padding: 0.55rem 0.55rem 0.5rem;
   }
 
+  /* Hold a floor on the drawing width so annotations stay readable, and let
+     the wrapper scroll instead of shrinking the text into illegibility. */
   .seo-fig svg {
-    max-height: none;
+    min-width: 26rem;
+    max-width: none;
   }
 
   .seo-table {
