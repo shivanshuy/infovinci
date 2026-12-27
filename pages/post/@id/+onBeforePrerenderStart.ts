@@ -6,6 +6,7 @@ export function onBeforePrerenderStart() {
     '/post/pii-in-agents',
     '/post/a2a',
     '/post/a2ui',
+    '/post/seo-for-react-vite-affiliate-sites',
   ])
   return baseRoutes()
     .filter((route) => route.path.startsWith('/post/') && !dedicated.has(route.path))

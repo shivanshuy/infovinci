@@ -70,6 +70,9 @@ export const GUIDE_CATEGORIES_BY_ID = Object.fromEntries(
  * the taxonomy can be changed in one file without touching 28 content imports.
  */
 export const GUIDE_CATEGORY_BY_SLUG: Record<string, GuideCategoryId> = {
+  // Infrastructure
+  'seo-for-react-vite-affiliate-sites': 'infrastructure',
+
   // Training & fine-tuning
   'llm-training': 'training',
   'instruct-tuning': 'training',

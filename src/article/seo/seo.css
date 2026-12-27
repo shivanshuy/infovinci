@@ -1,0 +1,436 @@
+.seo-guide {
+  --seo-rule: var(--border);
+}
+
+/* —— Figures —— */
+
+.seo-fig {
+  margin: 0.9rem 0 1.1rem;
+  padding: 0.75rem 0.8rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.seo-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The drawings are wide and short. Capping the width keeps them legible
+     without letting a 2:1 diagram fill the whole column. */
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.seo-fig figcaption {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+/* —— Lead paragraph and section rhythm —— */
+
+.seo-guide p {
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+
+.seo-guide h2 {
+  margin: 1.6rem 0 0.6rem;
+  font-family: 'Outfit', var(--sans);
+  font-size: 1.28rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.seo-guide h2:first-of-type {
+  margin-top: 0.4rem;
+}
+
+.seo-guide h3 {
+  margin: 1.1rem 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.seo-guide ul,
+.seo-guide ol {
+  margin: 0 0 0.85rem;
+  padding-left: 1.2rem;
+  line-height: 1.55;
+}
+
+.seo-guide li {
+  margin: 0.25rem 0;
+}
+
+.seo-guide code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  padding: 0.08em 0.32em;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  color: var(--fg);
+}
+
+/* —— Code blocks —— */
+
+.seo-code {
+  margin: 0.6rem 0 0.95rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.seo-code__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.seo-code__label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.seo-code__copy {
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.66rem;
+  padding: 0.18rem 0.5rem;
+  cursor: pointer;
+}
+
+.seo-code__copy:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.seo-code pre {
+  margin: 0;
+  padding: 0.7rem 0.75rem;
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.seo-code pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+/* —— Comparison table —— */
+
+.seo-table {
+  margin: 0.7rem 0 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.seo-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.seo-table th,
+.seo-table td {
+  padding: 0.55rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.45;
+}
+
+.seo-table th {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--paper);
+  color: var(--muted);
+}
+
+.seo-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.seo-table td:first-child {
+  font-weight: 650;
+}
+
+/* Priority pills in the checklist table. */
+.seo-pill {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+
+.seo-pill--critical {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+.seo-pill--high {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.seo-pill--medium {
+  border-color: var(--border-strong);
+  color: var(--muted);
+}
+
+/* —— Callouts —— */
+
+.seo-note {
+  margin: 0.8rem 0 1rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  background: var(--paper);
+}
+
+.seo-note strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.seo-note p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.seo-note--warn {
+  border-left-color: #d9534f;
+}
+
+.seo-note--warn strong {
+  color: #c0392b;
+}
+
+/* —— Checklist —— */
+
+.seo-checklist {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.7rem 0 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.seo-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.seo-checklist li::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-top: 0.15rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* —— Before / after cards —— */
+
+.seo-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.7rem 0 1rem;
+}
+
+.seo-split__card {
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.seo-split__card--bad {
+  border-color: #d9534f;
+}
+
+.seo-split__card--good {
+  border-color: var(--accent);
+}
+
+.seo-split__card h4 {
+  margin: 0 0 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.seo-split__card--bad h4 {
+  color: #c0392b;
+}
+
+.seo-split__card--good h4 {
+  color: var(--accent);
+}
+
+.seo-split__card p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+/* —— Section intro kicker —— */
+
+.seo-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.35rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.seo-step span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink-on-accent);
+  font-size: 0.6rem;
+}
+
+/* —— Outbound call to action —— */
+
+.seo-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0.7rem 0 0.9rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.seo-cta:hover {
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+
+.seo-cta__label {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.seo-cta__url {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+/* —— Sources —— */
+
+.seo-sources {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.seo-sources li {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.seo-sources a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.seo-sources a:hover {
+  border-bottom-color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .seo-split {
+    grid-template-columns: 1fr;
+  }
+
+  .seo-fig {
+    padding: 0.55rem 0.55rem 0.5rem;
+  }
+
+  .seo-fig svg {
+    max-height: none;
+  }
+
+  .seo-table {
+    overflow-x: auto;
+  }
+
+  .seo-table table {
+    min-width: 26rem;
+  }
+}
