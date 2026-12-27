@@ -123,13 +123,12 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
           */}
           <div className="post__head">
             {/*
-              The kicker and the action group share the first row: the category
-              label is short, so the share and back buttons fit beside it at the
-              top-right of the title block, and the headline and summary keep the
-              full column width beneath them.
+              No category kicker above the headline. The rail's info card already
+              names the category, and the breadcrumb trail shows where the page
+              sits, so a third copy above the title was repetition. The action
+              group keeps this row, pinned to the right.
             */}
             <div className="post__head-top">
-              <Kicker>{cat?.label ?? post.category}</Kicker>
               <div className="post__head-actions">
                 <ShareBar title={post.title} />
                 <BackButton />
