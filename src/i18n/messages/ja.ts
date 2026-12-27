@@ -284,6 +284,7 @@ export const ja: Messages = {
   'home.use.beginners': '初めての GPU クラウド',
 
   'engage.share': '共有',
+  'engage.back': '前のページに戻る',
   'engage.copy': 'リンクをコピー',
   'engage.copied': 'コピーしました',
   'engage.toc': 'このページ',

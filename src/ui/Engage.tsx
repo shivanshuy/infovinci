@@ -113,6 +113,53 @@ export function OfferBox({
  * a new one keeps the rail visually identical to the rest of the site: same
  * border, radius, padding, and the small orange square before the title.
  */
+/**
+ * Back to the previous page.
+ *
+ * Uses history when there is somewhere to go, and falls back to the guides index
+ * when the visitor arrived from a search result and history is empty — otherwise
+ * a cold landing would leave the button doing nothing. Same square-icon shape as
+ * the share buttons so the two read as one action group.
+ */
+export function BackButton({ fallback = '/posts' }: { fallback?: string }) {
+  const { t, localizedPath } = useI18n()
+
+  function goBack() {
+    if (typeof window === 'undefined') return
+    if (window.history.length > 1) window.history.back()
+    else window.location.assign(localizedPath(fallback))
+  }
+
+  return (
+    <button
+      type="button"
+      className="engage-back"
+      onClick={goBack}
+      title={t('engage.back')}
+      aria-label={t('engage.back')}
+    >
+      <BackIcon />
+    </button>
+  )
+}
+
+/** Arrow pointing left, drawn in the same hand as the share icons. */
+function BackIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+      <circle cx="12" cy="12" r="8.5" fill="#afdff9" stroke="#121212" strokeWidth="1.5" />
+      <path
+        d="M14.5 8 9.5 12l5 4"
+        fill="none"
+        stroke="#121212"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 export function Toc({ items }: { items: { id: string; label: string }[] }) {
   const { t } = useI18n()
   if (items.length === 0) return null

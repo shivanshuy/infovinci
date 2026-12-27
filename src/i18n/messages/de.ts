@@ -285,6 +285,7 @@ export const de: Messages = {
   'home.use.beginners': 'Erste GPU-Cloud',
 
   'engage.share': 'Teilen',
+  'engage.back': 'Zurück zur vorherigen Seite',
   'engage.copy': 'Link kopieren',
   'engage.copied': 'Kopiert',
   'engage.toc': 'Auf dieser Seite',

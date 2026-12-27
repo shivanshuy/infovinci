@@ -291,6 +291,7 @@ export const en = {
   'home.use.beginners': 'First GPU cloud',
 
   'engage.share': 'Share',
+  'engage.back': 'Back to previous page',
   'engage.copy': 'Copy link',
   'engage.copied': 'Copied',
   'engage.toc': 'On this page',

@@ -32,7 +32,7 @@ import { categoryForGuide } from '../data/guideCategories'
 import { guideScene } from '../ui/playful'
 import { seoFrom, readingMinutes, sectionId } from '../content/seo'
 import { CONTENT_GUIDES_BY_SLUG } from '../content/load'
-import { OfferBox, RelatedLinks, ShareBar, Toc } from '../ui/Engage'
+import { BackButton, OfferBox, RelatedLinks, ShareBar, Toc } from '../ui/Engage'
 import { REVIEWS_BY_SLUG } from '../data/reviews'
 
 /**
@@ -140,8 +140,6 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
                   <dd>{post.dateISO}</dd>
                 </div>
               </dl>
-
-              <ShareBar title={post.title} />
             </section>
 
             <Toc items={toc} />
@@ -149,9 +147,15 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
 
           <div className="post__body">
             <div className="post__head">
-              <Kicker>{cat?.label ?? post.category}</Kicker>
-              <PageTitle>{post.title}</PageTitle>
-              <Lead>{post.summary}</Lead>
+              <div className="post__head-copy">
+                <Kicker>{cat?.label ?? post.category}</Kicker>
+                <PageTitle>{post.title}</PageTitle>
+                <Lead>{post.summary}</Lead>
+              </div>
+              <div className="post__head-actions">
+                <ShareBar title={post.title} />
+                <BackButton />
+              </div>
             </div>
 
           {Guide ? (

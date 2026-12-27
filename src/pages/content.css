@@ -252,10 +252,78 @@
 }
 
 .post__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
   margin-bottom: 0.85rem;
   padding-left: 0.5625rem;
   margin-left: -0.5625rem;
   border-left: 3px solid var(--accent);
+}
+
+.post__head-copy {
+  flex: 1 1 22rem;
+  min-width: 0;
+}
+
+/* Share and back sit as one action group, right-aligned against the title block
+   and pinned to its top so they line up with the kicker. The auto margin keeps
+   the group on the right after it wraps onto its own line on a phone, where a
+   lone item would otherwise be placed at the start of the line. */
+.post__head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-top: 0.1rem;
+}
+
+/* The label is redundant beside a right-aligned group, and its absence keeps the
+   row to a single line at every width. The buttons carry their own labels. */
+.post__head-actions .engage-share__label {
+  display: none;
+}
+
+.post__head-actions .engage-share {
+  margin: 0;
+}
+
+.engage-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  line-height: 0;
+}
+
+.engage-back svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.engage-back:hover,
+.engage-back:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+}
+
+@media (max-width: 860px) {
+  .engage-back {
+    width: 30px;
+    height: 30px;
+  }
 }
 
 /* The title inherits the header's 3px rule plus its padding, so pull it back by

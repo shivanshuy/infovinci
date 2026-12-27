@@ -289,6 +289,7 @@ export const hi: Messages = {
   'home.use.beginners': 'पहला GPU क्लाउड',
 
   'engage.share': 'साझा करें',
+  'engage.back': 'पिछले पेज पर वापस जाएँ',
   'engage.copy': 'लिंक कॉपी करें',
   'engage.copied': 'कॉपी हो गया',
   'engage.toc': 'इस पेज पर',
