@@ -90,10 +90,26 @@
   .aff-calc__field select,
   .aff-calc__field input[type='number'],
   .ui-review__method summary,
-  .aff-crumbs a,
   .app__title-link,
   .ui-chip {
     min-height: 44px;
+  }
+
+  /*
+   * Breadcrumb links get their touch target from padding, not from min-height.
+   *
+   * `min-height: 44px` made each crumb label a 44px block while its separator
+   * stayed an 18px inline span. Inside the flex row that was invisible, but as
+   * soon as the trail wrapped, each 44px block centred its own text and the
+   * separators sat in a band of their own — the trail read as one line of
+   * labels with a second line of slashes under it. Vertical padding grows the
+   * hit area without inflating the box the separator has to centre against.
+   */
+  .aff-crumbs a {
+    display: inline-block;
+    /* 18px line + 2×13px = 44px, the recommended touch height, without the
+       44px block that used to inflate the box the separator centres against. */
+    padding-block: 0.8125rem;
   }
 
   /* Inline links inside prose keep natural height but gain vertical padding so
