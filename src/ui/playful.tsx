@@ -594,6 +594,56 @@ export function NavTabIcon({ id }: { id: 'home' | 'reviews' | 'guides' | 'about'
   )
 }
 
+/**
+ * Share icons.
+ *
+ * Same hand as the tab icons — ink outline, flat fill, a small sky halo — but
+ * drawn at 18px for a pill button. The shapes are the recognisable ones: a link
+ * for copy, an X for X, and a lower-case "in" for LinkedIn. Drawing them here
+ * keeps the share row in the site's illustration family instead of dropping
+ * third-party brand glyphs into the page.
+ */
+export function ShareIcon({ id }: { id: 'copy' | 'x' | 'linkedin' }) {
+  const common = { viewBox: '0 0 24 24', width: 18, height: 18, 'aria-hidden': true } as const
+
+  if (id === 'copy') {
+    return (
+      <svg {...common}>
+        <path
+          d="M10 7.5h7.5A1.5 1.5 0 0 1 19 9v8.5a1.5 1.5 0 0 1-1.5 1.5H9a1.5 1.5 0 0 1-1.5-1.5V9A1.5 1.5 0 0 1 9 7.5Z"
+          fill={PLAY.white}
+          {...stroke(1.7)}
+        />
+        <path
+          d="M15 7.5V6A1.5 1.5 0 0 0 13.5 4.5H6A1.5 1.5 0 0 0 4.5 6v7.5A1.5 1.5 0 0 0 6 15h2.5"
+          fill="none"
+          {...stroke(1.7)}
+        />
+      </svg>
+    )
+  }
+
+  if (id === 'x') {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="8.5" fill={PLAY.sky} {...stroke(1.5)} />
+        <path d="M8.6 8.2l6.8 7.6M15.4 8.2l-6.8 7.6" fill="none" {...stroke(1.9)} />
+      </svg>
+    )
+  }
+
+  return (
+    <svg {...common}>
+      <circle cx="12" cy="12" r="8.5" fill={PLAY.sky} {...stroke(1.5)} />
+      <path
+        d="M8.6 10.4v5.2M8.6 8.6v.1M11.6 15.6v-5.2M11.6 12.6c0-1.2.7-2 1.9-2 1.1 0 1.7.7 1.7 1.9v3.1"
+        fill="none"
+        {...stroke(1.6)}
+      />
+    </svg>
+  )
+}
+
 /** Provider slug → scene. Falls back to the generic pick scene. */
 export const PROVIDER_SCENES = {
   'vast-ai': VastScene,

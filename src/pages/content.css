@@ -197,16 +197,6 @@
   text-transform: uppercase;
 }
 
-.post__aside .engage-share__label {
-  display: block;
-  margin-bottom: 0.45rem;
-}
-
-.post__aside .engage-share__btn {
-  min-width: 2.2rem;
-  justify-content: center;
-}
-
 /*
  * The article fills its column rather than sitting in a narrow cap.
  *
@@ -260,11 +250,25 @@
   margin: 0.85rem 0 1rem;
 }
 
+/*
+ * Share row: one line, square icon buttons.
+ *
+ * The row used to be text pills — "Copy link", "X", "LinkedIn" — which wrapped
+ * onto two lines inside the narrow guide rail. Each button is now a fixed 26px
+ * square holding an 18px illustration, so the row never wraps and the three
+ * actions read as one group.
+ */
 .engage-share {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
+}
+
+.engage-share__row {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .engage-share__label,
@@ -283,23 +287,31 @@
 .engage-share__btn {
   display: inline-flex;
   align-items: center;
-  min-height: 2rem;
-  padding: 0 0.7rem;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  padding: 0;
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--bg);
   color: var(--fg);
   font: inherit;
-  font-size: 0.75rem;
-  font-weight: 600;
+  line-height: 0;
   text-decoration: none;
   cursor: pointer;
+}
+
+.engage-share__btn svg {
+  display: block;
+  width: 18px;
+  height: 18px;
 }
 
 .engage-share__btn:hover,
 .engage-share__btn:focus-visible {
   border-color: var(--accent);
-  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
 }
 
 .engage-offer {
@@ -334,8 +346,11 @@
   margin: 0.35rem 0 0.2rem;
 }
 
+/* Icon buttons stay 26px squares; the touch target is padded by the row gap
+   rather than by growing the button, which would break the single line. */
 @media (max-width: 860px) {
   .engage-share__btn {
-    min-height: 2.5rem;
+    width: 30px;
+    height: 30px;
   }
 }
