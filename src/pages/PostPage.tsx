@@ -29,6 +29,7 @@ import { LocaleBreadcrumbs, LocaleLink } from '../ui/LocaleLink'
 import { Callout, Kicker, Page, PageTitle, Lead } from '../ui'
 import { useI18n } from '../i18n/I18nProvider'
 import { categoryForGuide } from '../data/guideCategories'
+import { guideScene } from '../ui/playful'
 import { seoFrom, readingMinutes, sectionId } from '../content/seo'
 import { CONTENT_GUIDES_BY_SLUG } from '../content/load'
 import { OfferBox, RelatedLinks, ShareBar, Toc } from '../ui/Engage'
@@ -111,32 +112,35 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
         )}
       />
 
+      <LocaleBreadcrumbs items={crumbs} />
+
       <div className="post">
-        <div className="post__head">
-          <LocaleBreadcrumbs items={crumbs} />
-
-          <Kicker>{cat?.label ?? post.category}</Kicker>
-          <PageTitle>{post.title}</PageTitle>
-          <Lead>{post.summary}</Lead>
-        </div>
-
         <div className="post__layout">
           <aside className="post__aside">
-            <section className="landing-widget post__tag">
+            <section className="landing-widget post__info">
+              <figure className="post__info-art" aria-hidden>
+                {(() => {
+                  const Scene = guideScene(cat?.id ?? null)
+                  return <Scene className="play-art post__info-scene" />
+                })()}
+              </figure>
+
               <h2 className="landing-widget__title">
                 <span className="landing-widget__title-icon" aria-hidden />
                 {cat?.label ?? post.category}
               </h2>
-              <p className="landing-widget__text post__meta-date">
-                {t('common.updated', { date: post.dateISO })}
-              </p>
-            </section>
 
-            <section className="landing-widget post__readtime">
-              <h2 className="landing-widget__title">
-                <span className="landing-widget__title-icon" aria-hidden />
-                {t('engage.readTime', { minutes })}
-              </h2>
+              <dl className="post__facts">
+                <div className="post__fact">
+                  <dt>{t('engage.readTimeLabel')}</dt>
+                  <dd>{t('engage.readTime', { minutes })}</dd>
+                </div>
+                <div className="post__fact">
+                  <dt>{t('engage.publishedLabel')}</dt>
+                  <dd>{post.dateISO}</dd>
+                </div>
+              </dl>
+
               <ShareBar title={post.title} />
             </section>
 
@@ -144,6 +148,12 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
           </aside>
 
           <div className="post__body">
+            <div className="post__head">
+              <Kicker>{cat?.label ?? post.category}</Kicker>
+              <PageTitle>{post.title}</PageTitle>
+              <Lead>{post.summary}</Lead>
+            </div>
+
           {Guide ? (
         <div className="panel panel--article">
           <Guide />

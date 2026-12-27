@@ -290,6 +290,8 @@ export const ja: Messages = {
   'engage.related': '関連',
   'engage.offer': '入手先',
   'engage.readTime': '{minutes} 分で読めます',
+  'engage.readTimeLabel': '読了時間',
+  'engage.publishedLabel': '公開日',
   'engage.page': 'ページ',
   'engage.shareX': 'Xで共有',
   'engage.shareLinkedIn': 'LinkedInで共有',

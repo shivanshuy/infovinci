@@ -297,6 +297,8 @@ export const en = {
   'engage.related': 'Related',
   'engage.offer': 'Where to get it',
   'engage.readTime': '{minutes} min read',
+  'engage.readTimeLabel': 'Reading time',
+  'engage.publishedLabel': 'Published',
   'engage.page': 'Page',
   'engage.shareX': 'Share on X',
   'engage.shareLinkedIn': 'Share on LinkedIn',

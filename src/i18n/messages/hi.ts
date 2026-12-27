@@ -295,6 +295,8 @@ export const hi: Messages = {
   'engage.related': 'संबंधित',
   'engage.offer': 'कहाँ से लें',
   'engage.readTime': '{minutes} मिनट पढ़ें',
+  'engage.readTimeLabel': 'पढ़ने का समय',
+  'engage.publishedLabel': 'प्रकाशित',
   'engage.page': 'पेज',
   'engage.shareX': 'X पर साझा करें',
   'engage.shareLinkedIn': 'LinkedIn पर साझा करें',

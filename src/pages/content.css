@@ -19,6 +19,13 @@
   max-width: none;
 }
 
+/* The title block sits in the article column, level with the top of the rail —
+   the same arrangement as the home page, where the left panel and the opening
+   copy start on one line. */
+.post__head {
+  margin-bottom: 0.85rem;
+}
+
 /*
  * Desktop puts the contents in a sticky rail beside the article. A single
  * full-width column of body text runs past 120 characters on a wide monitor,
@@ -104,27 +111,81 @@
 }
 
 /*
- * The tag and reading-time cards are single-line widgets, matching the compact
- * boxes in the home page panel. Their title is the only heading, so the bottom
- * margin that normally separates a widget title from a list is removed.
+ * The info card: illustration, tag, facts, share — one box.
+ *
+ * The art sits flush inside the card's top edge, on the same pale sky plate the
+ * home page uses for its tiles, so a guide's rail reads as part of the same
+ * illustrated family. The negative margin matches the widget's own padding, so
+ * the art reaches the border on three sides without overflowing it.
  */
-.post__tag .landing-widget__title,
-.post__readtime .landing-widget__title {
-  margin-bottom: 0;
+.post__info {
+  overflow: hidden;
+  padding-bottom: 10px;
 }
 
-.post__tag .post__meta-date {
-  margin: 0.3rem 0 0;
+.post__info-art {
+  margin: -11px -12px 9px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
 }
 
-/* The share row is a plain section inside its card, not a second box. */
-.post__readtime .engage-share {
-  margin-top: 0.55rem;
-  padding: 0.55rem 0 0;
+/* Square, not the drawing's own aspect: at 233px wide an unconstrained scene
+   runs to 236px tall and pushes the tag and facts out of the first screen. */
+.post__info-scene {
+  display: block;
+  width: 100%;
+  height: 118px;
+  object-fit: cover;
+}
+
+.post__info .landing-widget__title {
+  margin-bottom: 6px;
+}
+
+/* Facts as a label/value list: two short rows read faster than a sentence. */
+.post__facts {
+  display: grid;
+  gap: 3px;
+  margin: 0 0 8px;
+}
+
+.post__fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.post__fact dt {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.post__fact dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--fg);
+  text-align: right;
+}
+
+/* The share row is a plain section inside the card, not a second box. */
+.post__info .engage-share {
+  margin-top: 0;
+  padding: 8px 0 0;
   border: 0;
   border-top: 1px solid var(--border);
   border-radius: 0;
   background: none;
+}
+
+.post__info .engage-share__label {
+  display: block;
+  margin-bottom: 5px;
 }
 
 .post__meta-date {

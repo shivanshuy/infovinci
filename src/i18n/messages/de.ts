@@ -291,6 +291,8 @@ export const de: Messages = {
   'engage.related': 'Verwandt',
   'engage.offer': 'Wo Sie es bekommen',
   'engage.readTime': '{minutes} Min. Lesezeit',
+  'engage.readTimeLabel': 'Lesezeit',
+  'engage.publishedLabel': 'Veröffentlicht',
   'engage.page': 'Seite',
   'engage.shareX': 'Auf X teilen',
   'engage.shareLinkedIn': 'Auf LinkedIn teilen',
