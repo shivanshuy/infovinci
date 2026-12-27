@@ -418,6 +418,18 @@
   margin-top: 1.5rem;
 }
 
+/*
+ * The closing call to action sits in the article column, so it takes that
+ * column's width. `.aff-callout` caps itself at 48rem for prose callouts, which
+ * left this one 768px wide inside a 1127px column and made it look like it
+ * belonged to a different layout.
+ */
+.post__body > .aff-callout {
+  max-width: none;
+  margin-top: 1.25rem;
+  margin-bottom: 0;
+}
+
 .engage-share,
 .engage-offer,
 .engage-toc,

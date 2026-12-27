@@ -213,6 +213,24 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
                 <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{post.body}</p>
               </div>
             )}
+
+            {/*
+              The closing call to action belongs in the article column, not in a
+              full-width band under the whole layout: it is the last thing the
+              reader of this guide sees, so it lines up with the text they just
+              finished rather than stretching under the rail.
+            */}
+            <Callout label={t('guides.nextStep')}>
+              <p>{t('guides.nextStepBody')}</p>
+              <div className="home-hero__actions">
+                <LocaleLink className="aff-cta" to="/reviews">
+                  {t('guides.compareCta')}
+                </LocaleLink>
+                <LocaleLink className="aff-cta aff-cta--ghost" to="/posts">
+                  {t('home.allGuides')}
+                </LocaleLink>
+              </div>
+            </Callout>
           </div>
         </div>
 
@@ -226,25 +244,6 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
                 : []
             }
           />
-
-          <Callout label={t('guides.nextStep')}>
-            <p>{t('guides.nextStepBody')}</p>
-            <div className="home-hero__actions">
-              <LocaleLink className="aff-cta" to="/reviews">
-                {t('guides.compareCta')}
-              </LocaleLink>
-              <LocaleLink className="aff-cta aff-cta--ghost" to="/posts">
-                {t('home.allGuides')}
-              </LocaleLink>
-            </div>
-          </Callout>
-
-          <div className="aff-links" style={{ marginTop: '1rem' }}>
-            <LocaleLink to="/posts">← {t('nav.learn')}</LocaleLink>
-            {cat && (
-              <LocaleLink to={`/posts?category=${cat.id}`}>{cat.label}</LocaleLink>
-            )}
-          </div>
         </div>
       </div>
     </Page>
