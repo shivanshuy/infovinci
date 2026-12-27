@@ -281,25 +281,50 @@
   margin-left: 0;
 }
 
+/*
+ * The guide header: headline and action group on one row, summary beneath.
+ *
+ * This is a grid, not a flex column, because the actions have to align to the
+ * top of the headline rather than to the top of the block. The title occupies
+ * column one of row one, the buttons column two, and the summary spans both in
+ * row two — so the buttons start on the same pixel as the headline's first line
+ * and the summary still gets the full width.
+ */
 .post__head {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 0.75rem;
+  row-gap: 0.35rem;
   margin-bottom: 0.85rem;
   padding-left: 0.5625rem;
   margin-left: -0.5625rem;
   border-left: 3px solid var(--accent);
 }
 
-/* The category label and the actions share one row. The label is short, so the
-   share and back buttons fit beside it at the top-right of the title block
-   instead of dropping onto a row of their own below the summary. */
-.post__head-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
-  min-height: 1.6rem;
+/* The headline is set a step above the site-wide `.aff-h1` size: it is the only
+   heading on the page and it carries the search result's promise. Scoped to this
+   header so review and listing titles keep their own scale.
+ *
+ * The negative margin pulls the title back over the header's 3px accent rule so
+ * its glyphs line up with the body text below. Below the two-column breakpoint
+ * the header no longer pulls itself into the gutter, so the title keeps its
+ * place beside the rule instead. */
+.post__head > .aff-h1 {
+  font-size: clamp(1.5rem, 2.4vw, 1.85rem);
+  line-height: 1.15;
+  margin-bottom: 0;
+  margin-left: -3px;
+}
+
+@media (max-width: 959px) {
+  .post__head > .aff-h1 {
+    margin-left: 0;
+  }
+}
+
+.post__head > .aff-verdict {
+  grid-column: 1 / -1;
 }
 
 /* Below the two-column breakpoint the negative margin has nothing to pull into:
@@ -316,14 +341,17 @@
   }
 }
 
-/* Share and back sit as one action group on the kicker's row, right-aligned
-   against the title block. */
+/* Share and back sit as one action group in the header's second column, level
+   with the top of the headline. */
 .post__head-actions {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   flex: 0 0 auto;
-  margin-left: auto;
+  justify-self: end;
+  /* Optically centred on the headline's first line rather than on its box: the
+     h1 has line-height 1.15, so its glyphs start a little below the box top. */
+  padding-top: 0.1rem;
 }
 
 /* The label is redundant beside a right-aligned group, and its absence keeps the
@@ -368,20 +396,6 @@
   .engage-back {
     width: 30px;
     height: 30px;
-  }
-}
-
-/* The title inherits the header's 3px rule plus its padding, so pull it back by
-   the rule width to land on the same axis as the body text below. */
-.post__head > .aff-h1 {
-  margin-left: -3px;
-}
-
-/* On a phone the header no longer pulls itself into the gutter (see the
-   breakpoint above), so the title keeps its place beside the rule. */
-@media (max-width: 959px) {
-  .post__head > .aff-h1 {
-    margin-left: 0;
   }
 }
 

@@ -123,18 +123,17 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
           */}
           <div className="post__head">
             {/*
-              No category kicker above the headline. The rail's info card already
-              names the category, and the breadcrumb trail shows where the page
-              sits, so a third copy above the title was repetition. The action
-              group keeps this row, pinned to the right.
+              No category kicker above the headline: the rail's info card and the
+              breadcrumb trail both name the category already. The title and the
+              action group are grid items on the same row, so the icons sit level
+              with the top of the headline instead of on a row of their own above
+              it.
             */}
-            <div className="post__head-top">
-              <div className="post__head-actions">
-                <ShareBar title={post.title} />
-                <BackButton />
-              </div>
-            </div>
             <PageTitle>{post.title}</PageTitle>
+            <div className="post__head-actions">
+              <ShareBar title={post.title} />
+              <BackButton />
+            </div>
             <Lead>{post.summary}</Lead>
           </div>
 
