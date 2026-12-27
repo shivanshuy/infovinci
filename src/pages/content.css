@@ -1,5 +1,36 @@
 /* Engagement and content-template pieces. Loaded with the rest of the page CSS. */
 
+/* —— One measure for the whole guide ——
+ * The heading block was capped at 28rem while the table of contents and the body
+ * panel stretched to the full column, so the top of every guide read as a narrow
+ * strip against a wide page. Header, contents, and body now share one column,
+ * and that column centres once the viewport is wider than it.
+ */
+
+.post {
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+/* The caps on these two exist for full-width pages such as a review hub; inside
+ * a guide the shared column already sets the measure, so the caps would only
+ * reintroduce the mismatch. */
+.post__head > .aff-h1,
+.post__head > .aff-verdict {
+  max-width: none;
+}
+
+.post__foot {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 1280px) {
+  .post {
+    max-width: 56rem;
+  }
+}
+
 .engage-share,
 .engage-offer,
 .engage-toc,

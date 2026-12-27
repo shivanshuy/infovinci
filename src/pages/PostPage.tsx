@@ -111,16 +111,20 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
         )}
       />
 
-      <LocaleBreadcrumbs items={crumbs} />
+      <div className="post">
+        <div className="post__head">
+          <LocaleBreadcrumbs items={crumbs} />
 
-      <Kicker>{cat?.label ?? post.category}</Kicker>
-      <PageTitle>{post.title}</PageTitle>
-      <Lead>{post.summary}</Lead>
-      <p className="engage-readtime">{t('engage.readTime', { minutes })}</p>
-      <ShareBar title={post.title} />
-      <Toc items={toc} />
+          <Kicker>{cat?.label ?? post.category}</Kicker>
+          <PageTitle>{post.title}</PageTitle>
+          <Lead>{post.summary}</Lead>
+          <p className="engage-readtime">{t('engage.readTime', { minutes })}</p>
+          <ShareBar title={post.title} />
+          <Toc items={toc} />
+        </div>
 
-      {Guide ? (
+        <div className="post__body">
+          {Guide ? (
         <div className="panel panel--article">
           <Guide />
         </div>
@@ -166,34 +170,38 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
           <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{post.body}</p>
         </div>
       )}
-
-      <OfferBox offerId={post.offerId} placement="guide-page" />
-      <RelatedLinks
-        title={t('engage.related')}
-        items={
-          relatedReview
-            ? [{ to: `/review/${relatedReview.slug}`, label: relatedReview.subject }]
-            : []
-        }
-      />
-
-      <Callout label={t('guides.nextStep')}>
-        <p>{t('guides.nextStepBody')}</p>
-        <div className="home-hero__actions">
-          <LocaleLink className="aff-cta" to="/reviews">
-            {t('guides.compareCta')}
-          </LocaleLink>
-          <LocaleLink className="aff-cta aff-cta--ghost" to="/posts">
-            {t('home.allGuides')}
-          </LocaleLink>
         </div>
-      </Callout>
 
-      <div className="aff-links" style={{ marginTop: '1rem' }}>
-        <LocaleLink to="/posts">← {t('nav.learn')}</LocaleLink>
-        {cat && (
-          <LocaleLink to={`/posts?category=${cat.id}`}>{cat.label}</LocaleLink>
-        )}
+        <div className="post__foot">
+          <OfferBox offerId={post.offerId} placement="guide-page" />
+          <RelatedLinks
+            title={t('engage.related')}
+            items={
+              relatedReview
+                ? [{ to: `/review/${relatedReview.slug}`, label: relatedReview.subject }]
+                : []
+            }
+          />
+
+          <Callout label={t('guides.nextStep')}>
+            <p>{t('guides.nextStepBody')}</p>
+            <div className="home-hero__actions">
+              <LocaleLink className="aff-cta" to="/reviews">
+                {t('guides.compareCta')}
+              </LocaleLink>
+              <LocaleLink className="aff-cta aff-cta--ghost" to="/posts">
+                {t('home.allGuides')}
+              </LocaleLink>
+            </div>
+          </Callout>
+
+          <div className="aff-links" style={{ marginTop: '1rem' }}>
+            <LocaleLink to="/posts">← {t('nav.learn')}</LocaleLink>
+            {cat && (
+              <LocaleLink to={`/posts?category=${cat.id}`}>{cat.label}</LocaleLink>
+            )}
+          </div>
+        </div>
       </div>
     </Page>
   )
