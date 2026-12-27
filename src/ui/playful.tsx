@@ -599,9 +599,13 @@ export function NavTabIcon({ id }: { id: 'home' | 'reviews' | 'guides' | 'about'
  *
  * Same hand as the tab icons — ink outline, flat fill, a small sky halo — but
  * drawn at 18px for a pill button. The shapes are the recognisable ones: a link
- * for copy, an X for X, and a lower-case "in" for LinkedIn. Drawing them here
- * keeps the share row in the site's illustration family instead of dropping
- * third-party brand glyphs into the page.
+ * for copy, the X wordmark for X, and a lower-case "in" for LinkedIn.
+ *
+ * The X is deliberately not a cross in a circle. Two thin crossed strokes read
+ * as "close" or "cancel", which is the opposite of what the button does. The
+ * brand mark is a single solid black shape with four wedge-cut arms, so it is
+ * drawn that way: solid ink, no halo, nothing that could be mistaken for a
+ * dismiss control.
  */
 export function ShareIcon({ id }: { id: 'copy' | 'x' | 'linkedin' }) {
   const common = { viewBox: '0 0 24 24', width: 18, height: 18, 'aria-hidden': true } as const
@@ -624,10 +628,21 @@ export function ShareIcon({ id }: { id: 'copy' | 'x' | 'linkedin' }) {
   }
 
   if (id === 'x') {
+    /*
+     * The X wordmark, drawn as two solid crossing bars.
+     *
+     * The first attempt used the official logo path, which has a thin counter
+     * cut out of each arm. At 18px that counter is about one pixel, so the mark
+     * renders as an outlined cross — indistinguishable from a close button. Two
+     * heavy bars read as the brand at this size, and the slight taper keeps it
+     * from looking like a plain multiplication sign.
+     */
     return (
       <svg {...common}>
-        <circle cx="12" cy="12" r="8.5" fill={PLAY.sky} {...stroke(1.5)} />
-        <path d="M8.6 8.2l6.8 7.6M15.4 8.2l-6.8 7.6" fill="none" {...stroke(1.9)} />
+        <path
+          d="M4.4 3.2h3.5l4.1 5.5 4.6-5.5h3.1l-6.3 7.5 6.8 9h-3.5l-4.4-5.9-5 5.9H4.2l6.7-8-6.5-8.5Z"
+          fill={PLAY.ink}
+        />
       </svg>
     )
   }
