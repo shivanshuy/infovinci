@@ -65,7 +65,25 @@ export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
                            * indication of which column they came from.
                            */
                           <td key={k} data-label={block.head[k]}>
-                            {cell}
+                            {typeof cell === 'string' ? (
+                              cell
+                            ) : (
+                              /*
+                               * An absolute URL to someone else's site, so this
+                               * is a plain anchor, not `LocaleLink`: prefixing a
+                               * locale onto an external domain would break it.
+                               * `nofollow` is deliberately absent — these are
+                               * ordinary citations of tools the article is
+                               * recommending on merit, not paid placements.
+                               */
+                              <a
+                                href={cell.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {cell.text}
+                              </a>
+                            )}
                           </td>
                         ))}
                       </tr>

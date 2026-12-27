@@ -634,6 +634,44 @@ ol.guide-list {
   }
 }
 
+/*
+ * Links inside a guide table.
+ *
+ * A table of tools whose names are plain text forces the reader to copy a URL
+ * out of the page. These are the site's normal body-link colours, kept inside
+ * the cell so the row still reads as a row; the underline appears on hover and
+ * focus only, which is what the rest of the prose links do.
+ */
+.guide-table a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.guide-table a:hover,
+.guide-table a:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/*
+ * Touch sizing for the links.
+ *
+ * A bare inline anchor is about 17px tall, which is a hard tap on a phone. The
+ * padding grows the hit area without moving the text, and the negative inline
+ * margin keeps the first glyph on the cell's left edge so the column does not
+ * look indented relative to the rows around it.
+ */
+@media (pointer: coarse), (max-width: 1024px) {
+  .guide-table a {
+    display: inline-block;
+    padding-block: 0.5rem;
+    margin-block: -0.5rem;
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+  }
+}
+
 .engage-readtime {
   margin: 0.35rem 0 0.2rem;
 }

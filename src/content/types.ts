@@ -94,11 +94,25 @@ export type GuideBlock =
   /** A bullet or numbered list. */
   | { kind: 'list'; ordered?: boolean; items: string[] }
   /** A table with a header row. `rows` cells align with `head`. */
-  | { kind: 'table'; head: string[]; rows: string[][] }
+  | { kind: 'table'; head: string[]; rows: GuideCell[][] }
   /** A sub-heading inside the section. */
   | { kind: 'h3'; text: string }
   /** A boxed aside. `warn` tints it for a caution rather than a tip. */
   | { kind: 'note'; title: string; text: string; warn?: boolean }
+
+/**
+ * A table cell: either plain text, or text that links somewhere.
+ *
+ * The linked form exists because a table of tools whose names are not clickable
+ * makes the reader copy a URL out of the page. `href` is absolute — these point
+ * at other people's sites, so `LocaleLink` and its locale prefix do not apply.
+ */
+export type GuideCell = string | { text: string; href: string }
+
+/** The visible text of a cell, whether or not it links. */
+export function cellText(cell: GuideCell): string {
+  return typeof cell === 'string' ? cell : cell.text
+}
 
 export type ContentGuide = SeoFields & {
   slug: string

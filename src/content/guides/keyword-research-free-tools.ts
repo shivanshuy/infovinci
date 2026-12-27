@@ -70,11 +70,31 @@ const guide: ContentGuide = {
           kind: 'table',
           head: ['Tool', 'Best for', 'Free access'],
           rows: [
-            ['Ahrefs Keyword Generator', 'Related keywords, volume and difficulty estimates', 'Limited results'],
-            ['Semrush', 'Keyword variations, difficulty and intent', 'Limited free access'],
-            ['Google Trends', 'Relative search interest and related queries', 'Free'],
-            ['Google Search', 'Autocomplete suggestions and the competing pages', 'Free'],
-            ['Google Search Console', 'Your actual queries, clicks and impressions', 'Free, for your own site'],
+            [
+              { text: 'Ahrefs Keyword Generator', href: 'https://ahrefs.com/keyword-generator' },
+              'Related keywords, volume and difficulty estimates',
+              'Limited results',
+            ],
+            [
+              { text: 'Semrush', href: 'https://www.semrush.com/analytics/keywordoverview/' },
+              'Keyword variations, difficulty and intent',
+              'Limited free access',
+            ],
+            [
+              { text: 'Google Trends', href: 'https://trends.google.com/' },
+              'Relative search interest and related queries',
+              'Free',
+            ],
+            [
+              { text: 'Google Search', href: 'https://www.google.com/' },
+              'Autocomplete suggestions and the competing pages',
+              'Free',
+            ],
+            [
+              { text: 'Google Search Console', href: 'https://search.google.com/search-console' },
+              'Your actual queries, clicks and impressions',
+              'Free, for your own site',
+            ],
           ],
         },
         {
