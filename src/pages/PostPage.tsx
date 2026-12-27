@@ -124,7 +124,19 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
         <div className="post__layout">
           <aside className="post__aside">
             <Toc items={toc} />
-            <ShareBar title={post.title} />
+            <section className="landing-widget post__meta">
+              <h2 className="landing-widget__title">
+                <span className="landing-widget__title-icon" aria-hidden />
+                {cat?.label ?? post.category}
+              </h2>
+              <p className="landing-widget__text">
+                {t('engage.readTime', { minutes })}
+              </p>
+              <p className="landing-widget__text post__meta-date">
+                {t('common.updated', { date: post.dateISO })}
+              </p>
+              <ShareBar title={post.title} />
+            </section>
           </aside>
 
           <div className="post__body">

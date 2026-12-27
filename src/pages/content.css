@@ -51,12 +51,85 @@
   margin-top: 0;
 }
 
-/* The share row sits under the contents in the rail, so it needs a little
-   separation and a vertical flow rather than the inline row it uses in a header. */
+/*
+ * The contents list sits inside the widget box, so it is styled as rows rather
+ * than a numbered list: a numbered outline inside a card reads as two competing
+ * systems. Each row keeps its number as a small monospace prefix, which is
+ * enough to show order without a hanging indent.
+ */
+.engage-toc__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+
+.engage-toc__list li {
+  counter-increment: toc;
+  margin: 0;
+}
+
+.engage-toc__list a {
+  display: grid;
+  grid-template-columns: 1.35rem minmax(0, 1fr);
+  gap: 0.15rem;
+  padding: 0.28rem 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--text);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.engage-toc__list a::before {
+  content: counter(toc);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.5;
+}
+
+.engage-toc__list a:hover {
+  border-color: var(--border);
+  background: var(--panel-bg);
+  color: var(--fg);
+}
+
+/* The share row is its own box, matching the contents card above it. The radius
+   and padding follow `.landing-widget` as `polish.css` sets it, so the two cards
+   read as one family. */
 .post__aside .engage-share {
-  margin-top: 1rem;
-  padding-top: 0.85rem;
+  margin-top: 0.85rem;
+  padding: 11px 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+/* Inside the meta card the share row is a plain section, not a second box. */
+.post__meta .engage-share {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0 0;
+  border: 0;
   border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+}
+
+.post__meta-date {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.post__aside .engage-share__label {
+  display: block;
+  margin-bottom: 0.45rem;
 }
 
 .post__aside .engage-share__btn {

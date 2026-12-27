@@ -84,13 +84,24 @@ export function OfferBox({
   )
 }
 
+/**
+ * Contents for a guide.
+ *
+ * Rendered as a `.landing-widget` — the same bordered box the home page and the
+ * review index use for their left panel. Reusing that class rather than styling
+ * a new one keeps the rail visually identical to the rest of the site: same
+ * border, radius, padding, and the small orange square before the title.
+ */
 export function Toc({ items }: { items: { id: string; label: string }[] }) {
   const { t } = useI18n()
   if (items.length === 0) return null
   return (
-    <nav className="engage-toc" aria-label={t('engage.toc')}>
-      <p className="engage-toc__title">{t('engage.toc')}</p>
-      <ol>
+    <nav className="landing-widget engage-toc" aria-label={t('engage.toc')}>
+      <h2 className="landing-widget__title">
+        <span className="landing-widget__title-icon" aria-hidden />
+        {t('engage.toc')}
+      </h2>
+      <ol className="engage-toc__list">
         {items.map((item) => (
           <li key={item.id}>
             <a href={`#${item.id}`}>{item.label}</a>
