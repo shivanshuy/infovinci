@@ -21,10 +21,7 @@
 
 /* The title block sits in the article column, level with the top of the rail —
    the same arrangement as the home page, where the left panel and the opening
-   copy start on one line. */
-.post__head {
-  margin-bottom: 0.85rem;
-}
+   copy start on one line. Its accent rule is set further down. */
 
 /*
  * Desktop puts the contents in a sticky rail beside the article. A single
@@ -229,17 +226,42 @@
 }
 
 /*
- * The article panel carries a 3px accent border plus its own padding, which
- * pushed the prose to the right of the page title above it. The negative margin
- * has to cancel the border and the padding together, or the border alone leaves
- * the text 3px off:
+ * The accent rule belongs on the title block, not the article body.
  *
- *   panel left 270.6 + 3px border + 11.4px padding = 285 = title left
+ * `.panel` carries `border-left: 3px solid var(--accent)`, which put the orange
+ * bar alongside 15,000px of scrolling prose — a rule that long stops reading as
+ * an accent and starts reading as a column divider. It now marks the header:
+ * the kicker, the title, and the summary, which is the part that needs to catch
+ * the eye. The body sits on a plain panel.
+ *
+ * The header is pulled left by its own rule width so the bar occupies the gutter
+ * and the title's text starts on the same axis as the body text below it.
  */
 .post__body > .panel--article {
-  padding-left: 0.7125rem;
+  padding-left: 0;
   padding-right: 0;
-  margin-left: -0.9rem;
+  margin-left: 0;
+  border-left: 0;
+}
+
+/* Interactive guides nest their own padded containers inside the panel; zero the
+   panel's padding above and let the inner content define its own inset, so every
+   guide's first paragraph lands on the title's axis. */
+.post__body > .panel--article > * {
+  margin-left: 0;
+}
+
+.post__head {
+  margin-bottom: 0.85rem;
+  padding-left: 0.5625rem;
+  margin-left: -0.5625rem;
+  border-left: 3px solid var(--accent);
+}
+
+/* The title inherits the header's 3px rule plus its padding, so pull it back by
+   the rule width to land on the same axis as the body text below. */
+.post__head > .aff-h1 {
+  margin-left: -3px;
 }
 
 @media (max-width: 860px) {
