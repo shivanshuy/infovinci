@@ -529,6 +529,74 @@
   font-size: 1.05rem;
 }
 
+/* —— Figures ——
+ *
+ * These live here rather than in `article/seo/seo.css`, where they started,
+ * because that file is imported by `SeoGuide` alone. A figure rendered by any
+ * other guide — the keyword research article, or anything after it — arrived
+ * with no styling at all: no plate, no caption rule, and an inline SVG scaled to
+ * the column instead of held at a readable size.
+ *
+ * `GuideBlocks` renders `figure.seo-fig`, so this is the always-loaded
+ * stylesheet that has to carry the rules.
+ */
+
+.seo-fig {
+  margin: 0.9rem 0 1.1rem;
+  padding: 0.75rem 0.8rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+/*
+ * The drawings are wide (420–480 units) and carry small annotations. Fitted to a
+ * 300px phone column they shrink by about 0.63, which puts a 13-unit label at
+ * 8px — present, and unreadable. Rather than enlarging every label until the
+ * shapes collide, the figure holds a floor width and scrolls horizontally on a
+ * phone. The caption stays put; only the diagram moves.
+ */
+.seo-fig__scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 3px;
+  /* The drawings carry their own white plate so they read in both themes; the
+     backing here only prevents a flash of page colour during load. */
+  background: #ffffff;
+}
+
+.seo-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Keeps the drawing from filling a wide desktop column. */
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+/* Below the point where the column is narrower than the drawing, stop
+   shrinking and let `.seo-fig__scroll` do its job. 30rem is 1:1 against the
+   420–480-unit canvases, so annotations paint at their designed size. */
+@media (max-width: 760px) {
+  .seo-fig svg {
+    min-width: 30rem;
+    max-width: none;
+  }
+}
+
+.seo-fig figcaption {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
 /* —— Structured guide blocks ——
  *
  * A section can carry a list, a table, a sub-heading, or a note instead of one

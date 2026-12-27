@@ -56,6 +56,12 @@ const guide: ContentGuide = {
           text: 'Those five phrases are not five articles. They are one article with a shape: the broad term supplies the title, the specific term supplies the scope, and the long-tail phrases become sections.',
         },
         {
+          kind: 'figure',
+          name: 'seed-fan',
+          caption:
+            'One topic, five searches. Each phrasing is a slightly different reader, which is why they become sections rather than five separate posts.',
+        },
+        {
           kind: 'note',
           title: 'The point of the exercise',
           text: 'Research exists to stop you writing a good article nobody searches for. It cannot make a thin article rank, and no keyword guarantees traffic.',
@@ -100,6 +106,12 @@ const guide: ContentGuide = {
         {
           kind: 'p',
           text: 'Ahrefs, Google Search, Google Trends and Search Console are enough to start. Semrush is a useful second opinion because it estimates independently — which matters most when a number looks surprising.',
+        },
+        {
+          kind: 'figure',
+          name: 'research-loop',
+          caption:
+            'The whole process is a loop, not a line. The fourth step tells you which questions the first step should have asked.',
         },
         {
           kind: 'note',
@@ -173,6 +185,12 @@ const guide: ContentGuide = {
             ['Search intent', 'What the person searching is trying to accomplish'],
           ],
         },
+        {
+          kind: 'figure',
+          name: 'metrics-panel',
+          caption:
+            'Three readouts, and one of them is often N/A. Missing data is missing data — it is not a zero.',
+        },
         { kind: 'h3', text: 'Volume is a proxy for demand, not for fit' },
         {
           kind: 'p',
@@ -238,6 +256,12 @@ const guide: ContentGuide = {
           text: 'Search your strongest candidates — react seo, react vite seo, how to make react seo friendly — and read the first page of organic results as a reader would.',
         },
         {
+          kind: 'figure',
+          name: 'serp-read',
+          caption:
+            'The results page tells you what the competition is. No keyword tool does this for free, and it takes one search.',
+        },
+        {
           kind: 'list',
           items: [
             'Are the results tutorials, official documentation, or agency service pages?',
@@ -289,6 +313,12 @@ const guide: ContentGuide = {
         {
           kind: 'p',
           text: 'The broad term points the title at a topic people search for. The narrow term scopes the article to a setup that generic guides skip. The long-tail phrases become headings.',
+        },
+        {
+          kind: 'figure',
+          name: 'keyword-to-outline',
+          caption:
+            'Every keyword gets a job. When two phrases want the same job, one of them is a section, not a second article.',
         },
         { kind: 'h3', text: 'Write the title and description' },
         {
@@ -360,6 +390,12 @@ const guide: ContentGuide = {
         {
           kind: 'p',
           text: 'Read the Queries tab as new research. A query that earns impressions while your article covers it only briefly is the clearest signal you will get: the demand is proven, and the page is not yet answering it. Add the section.',
+        },
+        {
+          kind: 'figure',
+          name: 'measure-loop',
+          caption:
+            'Search Console closes the loop. Impressions for a query you only half answered are the next article’s outline.',
         },
         {
           kind: 'note',

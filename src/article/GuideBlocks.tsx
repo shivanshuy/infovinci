@@ -1,4 +1,12 @@
 import type { GuideBlock } from '../content/types'
+import {
+  KeywordToOutline,
+  MeasureLoop,
+  MetricsPanel,
+  ResearchLoop,
+  SeedFan,
+  SerpRead,
+} from './seo/KeywordFigures'
 
 /**
  * Renders the structured blocks a content guide can carry.
@@ -7,13 +15,30 @@ import type { GuideBlock } from '../content/types'
  * definition but not for a procedure: a numbered walkthrough flattened into a
  * paragraph loses the steps, and a tool comparison loses its columns. These
  * blocks give content files a small, closed vocabulary — paragraph, list,
- * table, sub-heading, note — that maps onto elements the stylesheet already
- * lays out.
+ * table, sub-heading, note, figure — that maps onto elements the stylesheet
+ * already lays out.
  *
  * Text is rendered as plain text, never as HTML. Content files are trusted, but
  * keeping the boundary here means a stray `<` in a keyword or a code sample
  * cannot break the page.
  */
+
+/**
+ * Illustrations a content file can reference by name.
+ *
+ * A registry rather than a component passed through the data file, because a
+ * content module is plain data and has to stay loadable without React. Adding a
+ * drawing means adding it here and to `KeywordFigures`.
+ */
+const FIGURES: Record<string, (props: { caption?: string }) => React.ReactElement> = {
+  'seed-fan': SeedFan,
+  'research-loop': ResearchLoop,
+  'metrics-panel': MetricsPanel,
+  'serp-read': SerpRead,
+  'keyword-to-outline': KeywordToOutline,
+  'measure-loop': MeasureLoop,
+}
+
 export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
   return (
     <>
@@ -28,6 +53,12 @@ export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
 
           case 'p':
             return <p key={i}>{block.text}</p>
+
+          case 'figure': {
+            const Drawing = FIGURES[block.name]
+            if (!Drawing) return null
+            return <Drawing key={i} caption={block.caption} />
+          }
 
           case 'list': {
             const List = block.ordered ? 'ol' : 'ul'

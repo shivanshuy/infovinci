@@ -99,6 +99,15 @@ export type GuideBlock =
   | { kind: 'h3'; text: string }
   /** A boxed aside. `warn` tints it for a caution rather than a tip. */
   | { kind: 'note'; title: string; text: string; warn?: boolean }
+  /**
+   * An illustration.
+   *
+   * `name` selects a drawing from the guide's figure registry rather than
+   * passing a component through the data file: a content file is plain data and
+   * must stay loadable without React, and a registry keeps every drawing in one
+   * place where the shared palette and stroke weight live.
+   */
+  | { kind: 'figure'; name: string; caption?: string }
 
 /**
  * A table cell: either plain text, or text that links somewhere.
