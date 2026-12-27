@@ -31,7 +31,7 @@ const guide: ContentGuide = {
   dateISO: '2026-12-27',
   category: 'infrastructure',
 
-  seoTitle: 'SEO for a React + Vite affiliate site: complete guide',
+  seoTitle: 'SEO for React + Vite: complete affiliate guide',
   seoDescription:
     'Prerender React + Vite pages, fix canonicals, add structured data, and verify indexing in Search Console. A practical SEO guide for affiliate marketers.',
 
