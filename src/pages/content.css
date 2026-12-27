@@ -1,34 +1,113 @@
 /* Engagement and content-template pieces. Loaded with the rest of the page CSS. */
 
 /* —— One measure for the whole guide ——
- * The heading block was capped at 28rem while the table of contents and the body
- * panel stretched to the full column, so the top of every guide read as a narrow
- * strip against a wide page. Header, contents, and body now share one column,
- * and that column centres once the viewport is wider than it.
+ * The heading block was capped at 28rem and the lead at 44rem while the table of
+ * contents and the body panel stretched to the full column, so the top of every
+ * guide read as a narrow strip against a wide page. Header, contents, and body
+ * now share the full column, which is what the review pages already do.
  */
 
 .post {
   width: 100%;
-  max-width: 52rem;
-  margin-inline: auto;
 }
 
-/* The caps on these two exist for full-width pages such as a review hub; inside
- * a guide the shared column already sets the measure, so the caps would only
- * reintroduce the mismatch. */
+/* The caps on these two exist for pages that pair prose with a sidebar; inside a
+ * guide the column already sets the measure, so the caps would only reintroduce
+ * the mismatch between the heading and the body. */
 .post__head > .aff-h1,
 .post__head > .aff-verdict {
   max-width: none;
 }
 
-.post__foot {
-  margin-top: 1.5rem;
+/*
+ * Desktop puts the contents in a sticky rail beside the article. A single
+ * full-width column of body text runs past 120 characters on a wide monitor,
+ * which is uncomfortable to read and is exactly what the review pages avoid by
+ * pairing a rail with a wide feed. Below 960px the rail stacks above the body.
+ */
+.post__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
 }
 
-@media (min-width: 1280px) {
-  .post {
-    max-width: 56rem;
+@media (min-width: 960px) {
+  .post__layout {
+    grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr);
+    gap: 1.5rem;
   }
+
+  .post__aside {
+    position: sticky;
+    /* Clears the sticky site header. */
+    top: 4.5rem;
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+  }
+}
+
+.post__aside .engage-toc {
+  margin-top: 0;
+}
+
+/* The share row sits under the contents in the rail, so it needs a little
+   separation and a vertical flow rather than the inline row it uses in a header. */
+.post__aside .engage-share {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.post__aside .engage-share__btn {
+  min-width: 2.2rem;
+  justify-content: center;
+}
+
+/*
+ * The article fills its column rather than sitting in a narrow cap.
+ *
+ * Capping the measure left a band of empty space at the right edge — the same
+ * complaint as before, one level in. The column now fills, and the type is set
+ * larger so the line length stays readable: at 1.1875rem a 926px line runs to
+ * about 97 characters, which suits a technical guide made of short paragraphs.
+ */
+.post__body > .panel--article {
+  max-width: none;
+}
+
+.post__body {
+  font-size: 1.1875rem;
+  line-height: 1.72;
+}
+
+/* A phone column is ~366px, where 19px body text runs to about 38 characters —
+   short enough to feel choppy. Step back to a normal reading size there. */
+@media (max-width: 860px) {
+  .post__body {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .post__body .seo-guide h2 {
+    font-size: 1.28rem;
+  }
+
+  .post__body .seo-guide h3 {
+    font-size: 1rem;
+  }
+}
+
+.post__body .seo-guide h2 {
+  font-size: 1.5rem;
+}
+
+.post__body .seo-guide h3 {
+  font-size: 1.15rem;
+}
+
+.post__foot {
+  margin-top: 1.5rem;
 }
 
 .engage-share,

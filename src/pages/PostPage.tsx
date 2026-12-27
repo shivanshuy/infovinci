@@ -119,11 +119,15 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
           <PageTitle>{post.title}</PageTitle>
           <Lead>{post.summary}</Lead>
           <p className="engage-readtime">{t('engage.readTime', { minutes })}</p>
-          <ShareBar title={post.title} />
-          <Toc items={toc} />
         </div>
 
-        <div className="post__body">
+        <div className="post__layout">
+          <aside className="post__aside">
+            <Toc items={toc} />
+            <ShareBar title={post.title} />
+          </aside>
+
+          <div className="post__body">
           {Guide ? (
         <div className="panel panel--article">
           <Guide />
@@ -170,6 +174,7 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
           <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{post.body}</p>
         </div>
       )}
+          </div>
         </div>
 
         <div className="post__foot">
