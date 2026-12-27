@@ -1,0 +1,95 @@
+import type { GuideBlock } from '../content/types'
+
+/**
+ * Renders the structured blocks a content guide can carry.
+ *
+ * The guide format started as one paragraph per section, which is enough for a
+ * definition but not for a procedure: a numbered walkthrough flattened into a
+ * paragraph loses the steps, and a tool comparison loses its columns. These
+ * blocks give content files a small, closed vocabulary — paragraph, list,
+ * table, sub-heading, note — that maps onto elements the stylesheet already
+ * lays out.
+ *
+ * Text is rendered as plain text, never as HTML. Content files are trusted, but
+ * keeping the boundary here means a stray `<` in a keyword or a code sample
+ * cannot break the page.
+ */
+export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
+  return (
+    <>
+      {blocks.map((block, i) => {
+        switch (block.kind) {
+          case 'h3':
+            return (
+              <h3 key={i} className="engage-section-title">
+                {block.text}
+              </h3>
+            )
+
+          case 'p':
+            return <p key={i}>{block.text}</p>
+
+          case 'list': {
+            const List = block.ordered ? 'ol' : 'ul'
+            return (
+              <List key={i} className="guide-list">
+                {block.items.map((item, j) => (
+                  <li key={j}>{item}</li>
+                ))}
+              </List>
+            )
+          }
+
+          case 'table':
+            return (
+              <div key={i} className="aff-table-wrap">
+                <table className="aff-table guide-table">
+                  <thead>
+                    <tr>
+                      {block.head.map((cell, j) => (
+                        <th key={j} scope="col">
+                          {cell}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {block.rows.map((row, j) => (
+                      <tr key={j}>
+                        {row.map((cell, k) => (
+                          /*
+                           * `data-label` carries the column heading onto every
+                           * cell. Below 720px the comparison-table styles hide
+                           * the `<thead>` and stack the cells as cards; without
+                           * this attribute the values would appear with no
+                           * indication of which column they came from.
+                           */
+                          <td key={k} data-label={block.head[k]}>
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )
+
+          case 'note':
+            return (
+              <div
+                key={i}
+                className={`guide-note${block.warn ? ' guide-note--warn' : ''}`}
+              >
+                <strong>{block.title}</strong>
+                <p>{block.text}</p>
+              </div>
+            )
+
+          default:
+            return null
+        }
+      })}
+    </>
+  )
+}

@@ -108,6 +108,7 @@ export const GUIDE_CATEGORY_BY_SLUG: Record<string, GuideCategoryId> = {
   cuda: 'foundations',
   'dev-python': 'foundations',
   'dev-langchain': 'foundations',
+  'keyword-research-free-tools': 'foundations',
 }
 
 export function categoryForGuide(slug: string): GuideCategory | null {

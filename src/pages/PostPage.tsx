@@ -2,6 +2,7 @@ import { lazy, Suspense, useMemo, type ComponentType } from 'react'
 import { useParams } from '../routing/router'
 import { getPostByRouteParam } from '../blog/posts'
 import { ArticleBody } from '../article/ArticleBody'
+import { GuideBlocks } from '../article/GuideBlocks'
 import { A2A_SLUG, A2UI_SLUG, EDGE_STACK_SLUG, PII_AGENTS_SLUG } from '../article/registry'
 
 /**
@@ -201,7 +202,15 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
                 {contentGuide.sections.map((section, index) => (
                   <section key={section.heading} id={sectionId(section.heading, index)}>
                     <h2 className="engage-section-title">{section.heading}</h2>
-                    <p>{section.body}</p>
+                    {/* A section carries either a paragraph or structured
+                        blocks, never both: when `blocks` is present it is the
+                        content, and `body` is only the plain-text summary used
+                        for reading time. */}
+                    {section.blocks?.length ? (
+                      <GuideBlocks blocks={section.blocks} />
+                    ) : (
+                      <p>{section.body}</p>
+                    )}
                   </section>
                 ))}
               </div>

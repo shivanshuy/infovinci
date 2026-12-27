@@ -68,7 +68,37 @@ export type ContentReview = SeoFields & {
 export type GuideSection = {
   heading: string
   body: string
+  /**
+   * Structured content rendered under the heading, when a paragraph is not
+   * enough — a table of tools, a numbered procedure, a checklist.
+   *
+   * Optional and additive: a section that omits `blocks` renders exactly the
+   * paragraph it always did, so the 28 guides already published keep their
+   * markup. When `blocks` is present it replaces `body` as the visible content,
+   * and `body` is then used only as the plain-text summary that feeds the
+   * reading-time estimate and the prerendered fallback.
+   */
+  blocks?: GuideBlock[]
 }
+
+/**
+ * One unit of structured guide content.
+ *
+ * Deliberately a small closed set rather than free-form HTML: every kind here
+ * maps to a semantic element the stylesheet already knows how to lay out, and a
+ * content file cannot smuggle in markup that bypasses the site's typography.
+ */
+export type GuideBlock =
+  /** A paragraph. `text` may contain inline `<strong>`/`<code>` via `html`. */
+  | { kind: 'p'; text: string }
+  /** A bullet or numbered list. */
+  | { kind: 'list'; ordered?: boolean; items: string[] }
+  /** A table with a header row. `rows` cells align with `head`. */
+  | { kind: 'table'; head: string[]; rows: string[][] }
+  /** A sub-heading inside the section. */
+  | { kind: 'h3'; text: string }
+  /** A boxed aside. `warn` tints it for a caution rather than a tip. */
+  | { kind: 'note'; title: string; text: string; warn?: boolean }
 
 export type ContentGuide = SeoFields & {
   slug: string

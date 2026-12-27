@@ -529,6 +529,111 @@
   font-size: 1.05rem;
 }
 
+/* —— Structured guide blocks ——
+ *
+ * A section can carry a list, a table, a sub-heading, or a note instead of one
+ * flat paragraph. These are the pieces the table and list styles do not already
+ * cover; the table itself reuses `.aff-table`, which the comparison pages
+ * already define.
+ */
+
+/* Lists sit closer to the paragraph above than a browser default, because the
+   section heading already supplies the vertical rhythm. */
+.guide-list {
+  margin: 0.35rem 0 0.9rem;
+  padding-left: 1.15rem;
+}
+
+.guide-list li {
+  margin-bottom: 0.3rem;
+  line-height: 1.6;
+}
+
+.guide-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* A numbered procedure reads better with the marker aligned to the cap height
+   of the first line rather than centred on the block. */
+.guide-list ol,
+ol.guide-list {
+  list-style: decimal;
+}
+
+.guide-note {
+  margin: 0.9rem 0 1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--panel-bg);
+}
+
+.guide-note strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.guide-note p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* A caution, not a tip: the left rule and label go red so it does not read as
+   another suggestion. */
+.guide-note--warn {
+  border-left-color: #d9534f;
+}
+
+.guide-note--warn strong {
+  color: #c0392b;
+}
+
+/*
+ * Generic guide tables on a phone.
+ *
+ * Below 720px the shared `.aff-table` styles hide the header row and stack each
+ * row as a card, because a three-column comparison cannot fit. The comparison
+ * tables on the review pages label their cells with `data-label`, but a guide
+ * table is written in a content file and would otherwise lose its column names
+ * entirely. `GuideBlocks` copies each heading onto its cells; this surfaces it.
+ *
+ * Scoped to `.guide-table` so the review comparison tables, which carry their
+ * own labels and layout, are untouched.
+ */
+@media (max-width: 720px) {
+  .guide-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.1rem;
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* The first cell is the row's own name, not a value under a column heading,
+     so it keeps the emphasis and skips the label. */
+  .guide-table td:first-child::before {
+    display: none;
+  }
+
+  .guide-table td:first-child {
+    font-weight: 600;
+    color: var(--fg);
+    margin-bottom: 0.15rem;
+  }
+}
+
 .engage-readtime {
   margin: 0.35rem 0 0.2rem;
 }
