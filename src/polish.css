@@ -740,6 +740,13 @@
  * the playful brand band so the sign-off stays readable.
  */
 
+/*
+ * The footer's type and layout live in `pages/home.css`. This file used to
+ * restate them at smaller sizes, and because it loads later it silently won —
+ * a column heading ended up at 12px and every link at 14.4px no matter what
+ * home.css asked for. Only the pieces unique to this file remain here.
+ */
+
 .landing-footer {
   margin-top: 2rem;
   overflow: hidden;
@@ -748,33 +755,8 @@
   color: #121212;
 }
 
-.landing-footer__cols {
-  gap: 1.6rem;
-  padding: 0;
-}
-
-.landing-footer__col-title {
-  margin-bottom: 0.65rem;
-  font-size: 0.75rem;
-}
-
-.landing-footer__links {
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-
-.landing-footer__links li + li {
-  margin-top: 0.35rem;
-}
-
-.landing-footer__blurb {
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
 .landing-footer__copy {
-  padding: 0.7rem 0 0.85rem;
-  font-size: 0.75rem;
+  padding: 0.9rem 0 1rem;
 }
 
 @media (max-width: 959px) {

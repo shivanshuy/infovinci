@@ -509,38 +509,141 @@ export function FooterMark({ className = '' }: { className?: string }) {
 }
 
 /** Footer sign-off: GPU cards and a rack peeking over the bottom edge. */
-export function FooterPeek({ className = '' }: { className?: string }) {
+/**
+ * Footer sign-off: a desk at the end of the page.
+ *
+ * The old `FooterPeek` was three GPU cards cropped by the bottom edge, which
+ * read as clutter rather than a sign-off: the crop cut the drawings in half and
+ * left the footer looking unfinished. This is a wider, complete scene — a
+ * monitor showing a review, an open guide, a keyboard, and a mug — drawn on a
+ * sky plate so it sits on the orange band like a pinned note.
+ *
+ * Every shape is inside the viewBox; nothing is meant to be clipped.
+ */
+export function FooterScene({ className = '' }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 280 92" aria-hidden>
-      <g transform="rotate(-12 58 70)">
-        <rect x="18" y="28" width="78" height="52" rx="6" fill={PLAY.white} {...stroke(3.2)} />
-        <rect x="28" y="40" width="22" height="22" rx="3" fill={PLAY.sky} {...stroke(2.2)} />
-        <circle cx="70" cy="51" r="11" fill={PLAY.orange} {...stroke(2.2)} />
-        <path d="M70 42v18M61 51h18" {...stroke(1.7)} />
-        <path d="M28 72v6M38 72v6M48 72v6M58 72v6M68 72v6M78 72v6" {...stroke(2)} />
+    <svg
+      className={className}
+      viewBox="0 0 360 170"
+      role="img"
+      aria-label="A desk with a monitor showing a review, an open guide, a keyboard, and a mug"
+    >
+      {/* Sky plate behind the desk, so ink stays legible on the orange band. */}
+      <rect x="6" y="6" width="348" height="158" rx="10" fill={PLAY.sky} {...stroke(2.4)} />
+
+      {/* Monitor, slightly tilted. */}
+      <g transform="rotate(-2 120 72)">
+        <rect x="52" y="30" width="136" height="86" rx="6" fill={PLAY.white} {...stroke(3)} />
+        <rect x="62" y="40" width="116" height="66" rx="3" fill={PLAY.paper} stroke={PLAY.ink} strokeWidth={1.1} />
+        {/* A review on screen: score chip, title bars, a verdict line. */}
+        <rect x="70" y="48" width="26" height="12" rx="2" fill={PLAY.orange} {...stroke(1.4)} />
+        <text
+          x="83"
+          y="57"
+          textAnchor="middle"
+          fontFamily="'IBM Plex Mono', ui-monospace, monospace"
+          fontSize="8"
+          fontWeight="700"
+          fill={PLAY.white}
+        >
+          4.5
+        </text>
+        <path d="M102 50h68M102 57h48" {...stroke(2)} />
+        <path d="M70 68h100M70 76h100M70 84h72" {...stroke(1.5)} />
+        <path d="M70 94h30" {...stroke(2.4)} stroke={PLAY.orangeDeep} />
+        {/* Stand */}
+        <path d="M112 116v8M96 124h32" {...stroke(2.6)} />
       </g>
-      <rect x="108" y="10" width="64" height="82" rx="6" fill={PLAY.white} {...stroke(3.2)} />
-      <path d="M120 26h40M120 40h40M120 54h40M120 68h40" {...stroke(2.1)} />
-      <circle cx="128" cy="26" r="3" fill={PLAY.mint} {...stroke(1.4)} />
-      <circle cx="128" cy="40" r="3" fill={PLAY.butter} {...stroke(1.4)} />
-      <circle cx="128" cy="54" r="3" fill={PLAY.orange} {...stroke(1.4)} />
-      <circle cx="128" cy="68" r="3" fill={PLAY.skyDeep} {...stroke(1.4)} />
-      <g transform="rotate(11 222 68)">
-        <rect x="184" y="30" width="78" height="52" rx="6" fill={PLAY.butter} {...stroke(3.2)} />
-        <rect x="194" y="42" width="22" height="22" rx="3" fill={PLAY.white} {...stroke(2.2)} />
-        <circle cx="236" cy="53" r="11" fill={PLAY.blush} {...stroke(2.2)} />
-        <path d="M194 74v6M204 74v6M214 74v6M224 74v6M234 74v6M244 74v6" {...stroke(2)} />
+
+      {/* Open guide, foreground right. */}
+      <g transform="rotate(6 268 118)">
+        <path
+          d="M206 96h58c8 0 14 4 14 10v52c0-6-6-10-14-10h-58c-8 0-14 4-14 10V106c0-6 6-10 14-10Z"
+          fill={PLAY.white}
+          {...stroke(2.8)}
+        />
+        <path d="M264 96v62" {...stroke(2)} />
+        <path d="M200 112h56M200 122h56M200 132h44" {...stroke(1.5)} />
+        <path d="M272 112h44M272 122h44M272 132h34" {...stroke(1.5)} />
+        {/* Bookmark ribbon */}
+        <path d="M296 96v26l-7-5-7 5V96Z" fill={PLAY.orange} {...stroke(1.8)} />
       </g>
+
+      {/* Keyboard, foreground left. */}
+      <g transform="rotate(-4 96 142)">
+        <rect x="40" y="128" width="112" height="30" rx="5" fill={PLAY.white} {...stroke(2.6)} />
+        <path
+          d="M50 136h10M64 136h10M78 136h10M92 136h10M106 136h10M120 136h10M134 136h10M50 146h74M128 146h18"
+          {...stroke(1.8)}
+        />
+      </g>
+
+      {/* Mug with steam, foreground centre-right. */}
+      <g transform="rotate(3 190 138)">
+        <rect x="172" y="126" width="30" height="26" rx="4" fill={PLAY.butter} {...stroke(2.4)} />
+        <path d="M202 132c8 0 8 12 0 12" fill="none" {...stroke(2.2)} />
+        <path d="M180 118c-2-4 2-6 0-10M190 118c-2-4 2-6 0-10" fill="none" {...stroke(1.8)} />
+      </g>
+
+      {/* Sparkles, same hand as the rest of the set. */}
       <path
-        d="M96 18l1.8 3.8 3.8 1.8-3.8 1.8L96 29.2l-1.8-3.8-3.8-1.8 3.8-1.8Z"
-        fill={PLAY.mint}
+        d="M330 40l1.8 3.8 3.8 1.8-3.8 1.8L330 51l-1.8-3.8-3.8-1.8 3.8-1.8Z"
+        fill={PLAY.white}
         {...stroke(1.6)}
       />
       <path
-        d="M188 14l1.6 3.4 3.4 1.6-3.4 1.6L188 24l-1.6-3.4-3.4-1.6 3.4-1.6Z"
-        fill={PLAY.sky}
+        d="M36 62l1.5 3.2 3.2 1.5-3.2 1.5L36 71.4l-1.5-3.2-3.2-1.5 3.2-1.5Z"
+        fill={PLAY.white}
         {...stroke(1.6)}
       />
+      <path
+        d="M322 128l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4Z"
+        fill={PLAY.orange}
+        {...stroke(1.4)}
+      />
+    </svg>
+  )
+}
+
+/**
+ * Small mark for a footer column heading.
+ *
+ * Each column gets the object it is about — a review card, a guide, a letter —
+ * so the footer's four headings are distinguishable at a glance rather than by
+ * reading four similar labels. Drawn at 20px, so the shapes stay simple: an
+ * outline and two or three interior lines.
+ */
+export function FooterColumnIcon({ id }: { id: 'reviews' | 'guides' | 'about' }) {
+  const common = { viewBox: '0 0 24 24', width: 20, height: 20, 'aria-hidden': true } as const
+  if (id === 'reviews') {
+    return (
+      <svg {...common}>
+        <rect x="3.5" y="3" width="17" height="18" rx="2.5" fill={PLAY.white} {...stroke(2)} />
+        <path d="M7 8h10M7 12h10M7 16h6" {...stroke(1.5)} />
+        <circle cx="16.5" cy="16" r="3.4" fill={PLAY.orange} {...stroke(1.4)} />
+      </svg>
+    )
+  }
+  if (id === 'guides') {
+    return (
+      <svg {...common}>
+        <path
+          d="M4 5h7c1.6 0 2.6 1 2.6 2.4V20c0-1.5-1-2.4-2.6-2.4H4Z"
+          fill={PLAY.white}
+          {...stroke(2)}
+        />
+        <path
+          d="M20 5h-7c-1.6 0-2.6 1-2.6 2.4V20c0-1.5 1-2.4 2.6-2.4H20Z"
+          fill={PLAY.sky}
+          {...stroke(2)}
+        />
+      </svg>
+    )
+  }
+  return (
+    <svg {...common}>
+      <rect x="3" y="5.5" width="18" height="13" rx="2.5" fill={PLAY.white} {...stroke(2)} />
+      <path d="M3.6 6.6 12 13l8.4-6.4" fill="none" {...stroke(1.6)} />
     </svg>
   )
 }

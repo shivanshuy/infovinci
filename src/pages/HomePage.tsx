@@ -4,8 +4,9 @@ import { websiteJsonLd } from '../seo/jsonLd'
 import { LocaleLink } from '../ui/LocaleLink'
 import { Card, Grid, Page } from '../ui'
 import {
+  FooterColumnIcon,
   FooterMark,
-  FooterPeek,
+  FooterScene,
   HeroScene,
   PlayBenefitIcon,
   guideScene,
@@ -194,28 +195,36 @@ export function SiteFooter() {
     <footer className="landing-footer">
       <div className="landing-footer__inner">
         {/*
-          The masthead row pairs the wordmark with the one-line pitch, so the
-          footer opens with what the site is rather than with a bare logo.
+          Two halves: the desk scene on the left and the link columns on the
+          right, with the masthead above them. The scene is the footer's one
+          large illustration, so it gets real width on a desktop and moves above
+          the columns on a phone rather than being cropped away.
         */}
-        <div className="landing-footer__brand">
-          <LocaleLink className="landing-footer__logo" to="/" aria-label="Infovinci home">
-            <FooterMark className="landing-footer__mark" />
-            <span>Infovinci</span>
-          </LocaleLink>
-          <p className="landing-footer__tagline">{t('footer.blurb')}</p>
-        </div>
-
-        <div className="landing-footer__cols">
-          <div className="landing-footer__col">
+        <div className="landing-footer__top">
+          <div className="landing-footer__brand">
+            <LocaleLink className="landing-footer__logo" to="/" aria-label="Infovinci home">
+              <FooterMark className="landing-footer__mark" />
+              <span>Infovinci</span>
+            </LocaleLink>
+            <p className="landing-footer__tagline">{t('footer.blurb')}</p>
             <a className="landing-footer__email" href="mailto:shiv.orian@gmail.com">
               shiv.orian@gmail.com
             </a>
             <p className="landing-footer__hello">{t('footer.hello')}</p>
           </div>
 
+          <div className="landing-footer__scene" aria-hidden>
+            <FooterScene className="play-art play-art--footer" />
+          </div>
+        </div>
+
+        <div className="landing-footer__cols">
           <div className="landing-footer__col">
             <nav aria-label={t('footer.reviews')}>
-              <p className="landing-footer__col-title">{t('footer.reviews')}</p>
+              <p className="landing-footer__col-title">
+                <FooterColumnIcon id="reviews" />
+                {t('footer.reviews')}
+              </p>
               <ul className="landing-footer__links">
                 <li>
                   <LocaleLink to="/reviews">{t('review.allReviews')}</LocaleLink>
@@ -231,7 +240,10 @@ export function SiteFooter() {
 
           <div className="landing-footer__col">
             <nav aria-label={t('footer.learn')}>
-              <p className="landing-footer__col-title">{t('footer.learn')}</p>
+              <p className="landing-footer__col-title">
+                <FooterColumnIcon id="guides" />
+                {t('footer.learn')}
+              </p>
               <ul className="landing-footer__links">
                 <li>
                   <LocaleLink to="/posts">{t('nav.learn')}</LocaleLink>
@@ -248,7 +260,10 @@ export function SiteFooter() {
 
           <div className="landing-footer__col">
             <nav aria-label={t('footer.about')}>
-              <p className="landing-footer__col-title">{t('footer.about')}</p>
+              <p className="landing-footer__col-title">
+                <FooterColumnIcon id="about" />
+                {t('footer.about')}
+              </p>
               <ul className="landing-footer__links">
                 <li>
                   <LocaleLink to="/about">{t('nav.about')}</LocaleLink>
@@ -277,10 +292,6 @@ export function SiteFooter() {
           <span className="landing-footer__copy-note">
             {t('footer.updated', { date: lastReviewed() })}
           </span>
-        </div>
-
-        <div className="landing-footer__peek" aria-hidden>
-          <FooterPeek className="play-art play-art--footer" />
         </div>
       </div>
     </footer>

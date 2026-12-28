@@ -608,16 +608,36 @@
   }
 }
 
-/* —— Footer: one column on phones —— */
+/* —— Footer: the desk scene stacks above the link columns on phones —— */
 
 @media (max-width: 640px) {
   .landing-footer__inner {
     padding-inline: clamp(0.9rem, 4vw, 1.25rem);
+    padding-top: 2rem;
+  }
+
+  .landing-footer__top {
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* The scene leads on a phone: it is the reason to look at the footer, and
+     above the links it reads as a sign-off rather than a footnote. */
+  .landing-footer__scene {
+    order: -1;
+  }
+
+  .play-art--footer {
+    width: min(22rem, 100%);
+  }
+
+  .landing-footer__logo {
+    font-size: 1.75rem;
   }
 
   .landing-footer__cols {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.15rem;
+    gap: 1.5rem 1rem;
   }
 
   .landing-footer__copy {

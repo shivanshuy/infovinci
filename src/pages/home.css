@@ -964,20 +964,24 @@
   background: #ffffff;
 }
 
-/* —— Footer: brand band + sketchy GPU sign-off ——
+/* —— Footer: brand band + desk sign-off ——
  *
  * The footer is the one place on the site that commits to a single saturated
  * colour, so it carries the ink-on-orange palette through every element rather
  * than borrowing the page's text colours. `--footer-ink` and its softer
  * siblings exist because a link cannot signal hover with the accent: orange on
  * orange is 1:1 contrast. Hover is a rule under the text instead.
+ *
+ * Type runs larger here than elsewhere on the site. The footer used to be set
+ * at 12–14px, which on a 1400px-wide band read as fine print; these sizes are
+ * the ones a reader can actually scan while looking for a link.
  */
 
 .landing-footer {
   --footer-ink: #121212;
-  --footer-ink-soft: rgba(18, 18, 18, 0.74);
-  --footer-ink-faint: rgba(18, 18, 18, 0.52);
-  --footer-rule: rgba(18, 18, 18, 0.2);
+  --footer-ink-soft: rgba(18, 18, 18, 0.78);
+  --footer-ink-faint: rgba(18, 18, 18, 0.58);
+  --footer-rule: rgba(18, 18, 18, 0.22);
 
   position: relative;
   margin-top: 2rem;
@@ -997,8 +1001,8 @@
   position: absolute;
   inset: 0;
   background-image: radial-gradient(var(--footer-rule) 1px, transparent 1px);
-  background-size: 18px 18px;
-  opacity: 0.5;
+  background-size: 20px 20px;
+  opacity: 0.45;
   pointer-events: none;
 }
 
@@ -1006,19 +1010,35 @@
   position: relative;
   max-width: 72rem;
   margin: 0 auto;
-  padding: 2.6rem 1.25rem 0;
+  padding: 3rem 1.25rem 0;
 }
 
-/* The wordmark and the one-line pitch share a row, like a masthead. */
+/* —— Top half: the pitch on the left, the desk on the right —— */
+
+.landing-footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: center;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--footer-rule);
+}
+
+@media (min-width: 860px) {
+  .landing-footer__top {
+    /* The scene gets the larger share: it is the footer's illustration, and a
+       narrow column would shrink its detail into noise. */
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 2.5rem;
+  }
+}
+
 .landing-footer__brand {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem 1.5rem;
-  padding-bottom: 1.5rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 1px solid var(--footer-rule);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
 }
 
 .landing-footer__logo {
@@ -1027,9 +1047,9 @@
   gap: 0.6rem;
   color: var(--footer-ink);
   font-family: 'Outfit', var(--sans);
-  font-size: 1.65rem;
+  font-size: 2rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   text-decoration: none;
 }
 
@@ -1040,158 +1060,70 @@
 
 .landing-footer__mark {
   display: block;
-  width: 2.6rem;
-  height: 2rem;
-  transition: transform 160ms ease;
+  width: 2.9rem;
+  height: 2.2rem;
+  transition: transform 180ms ease;
 }
 
 .landing-footer__logo:hover .landing-footer__mark {
-  transform: rotate(-6deg) scale(1.06);
+  transform: rotate(-7deg) scale(1.08);
 }
 
 .landing-footer__tagline {
   margin: 0;
   max-width: 26rem;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 1rem;
+  line-height: 1.55;
   color: var(--footer-ink-soft);
 }
 
-.landing-footer__cols {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.6rem;
-  padding: 0;
-  background: transparent;
-  color: var(--footer-ink);
-}
-
-@media (min-width: 720px) {
-  .landing-footer__cols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 960px) {
-  .landing-footer__cols {
-    grid-template-columns: 1.35fr 1.15fr 0.85fr 0.75fr;
-    gap: 2.2rem;
-  }
-}
-
+/* The email is the footer's one call to action, so it is set like a button. */
 .landing-footer__email {
   display: inline-block;
-  margin-bottom: 0.35rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border: 2px solid var(--footer-ink);
+  border-radius: 4px;
+  background: transparent;
   color: var(--footer-ink);
-  font-size: 1.05rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  border-bottom: 1px solid var(--footer-rule);
-  transition: border-color 140ms ease;
+  transition: background 150ms ease, color 150ms ease;
 }
 
 .landing-footer__email:hover,
 .landing-footer__email:focus-visible {
-  border-bottom-color: var(--footer-ink);
+  background: var(--footer-ink);
+  color: var(--accent);
 }
 
 .landing-footer__hello {
-  margin: 0 0 0.55rem;
+  margin: 0;
   font-size: 0.875rem;
   color: var(--footer-ink-soft);
 }
 
-/* A small ink square before each column title, echoing the site's widgets. */
-.landing-footer__col-title {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0 0 0.7rem;
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--footer-ink);
-}
-
-.landing-footer__col-title::before {
-  content: '';
-  width: 0.4rem;
-  height: 0.4rem;
-  background: var(--footer-ink);
-  flex: 0 0 auto;
-}
-
-.landing-footer__links {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-
-.landing-footer__links li + li {
-  margin-top: 0.35rem;
-}
-
-/*
- * Links keep ink colour on hover. The underline grows from the left rather than
- * simply appearing, which is the only motion in the footer and gives the pointer
- * something to follow without moving the text.
- */
-.landing-footer__links a {
-  display: inline-block;
-  color: var(--footer-ink);
-  text-decoration: none;
-  background-image: linear-gradient(var(--footer-ink), var(--footer-ink));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1px;
-  transition: background-size 160ms ease;
-}
-
-.landing-footer__links a:hover,
-.landing-footer__links a:focus-visible {
-  color: var(--footer-ink);
-  background-size: 100% 1px;
-}
-
-.landing-footer__links a:focus-visible {
-  outline: 2px solid var(--footer-ink);
-  outline-offset: 3px;
-}
-
-.landing-footer__blurb {
-  margin: 0;
-  max-width: 22rem;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--footer-ink-soft);
-}
-
-/* The sign-off drawing sits on the colour like a stamp. */
-.landing-footer__peek {
+/* The desk drawing. It sits on its own sky plate, so it needs no crop. */
+.landing-footer__scene {
   display: flex;
   justify-content: center;
-  margin-top: 1rem;
-  height: 6.6rem;
-  overflow: hidden;
 }
 
 .play-art--footer {
-  width: min(26rem, 100%);
-  height: 8.4rem;
-  transform: translateY(0.2rem);
-  animation: iv-footer-bob 2.8s infinite alternate ease-in-out;
+  width: min(30rem, 100%);
+  height: auto;
+  animation: iv-footer-bob 4s infinite alternate ease-in-out;
 }
 
 @keyframes iv-footer-bob {
   from {
-    transform: translateY(0.55rem);
+    transform: translateY(0.2rem);
   }
   to {
-    transform: translateY(0.15rem);
+    transform: translateY(-0.2rem);
   }
 }
 
@@ -1201,9 +1133,87 @@
   }
 
   .landing-footer__links a,
-  .landing-footer__mark {
+  .landing-footer__mark,
+  .landing-footer__email {
     transition: none;
   }
+}
+
+/* —— Link columns —— */
+
+.landing-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.25rem;
+  padding: 0;
+  background: transparent;
+  color: var(--footer-ink);
+}
+
+@media (min-width: 720px) {
+  .landing-footer__cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+/* A column heading: icon, label, and a rule that ties it to its links. */
+.landing-footer__col-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.9rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--footer-rule);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--footer-ink);
+}
+
+.landing-footer__col-title svg {
+  flex: 0 0 auto;
+}
+
+.landing-footer__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.landing-footer__links li + li {
+  margin-top: 0.45rem;
+}
+
+/*
+ * Links keep ink colour on hover. The underline grows from the left rather than
+ * simply appearing, which is the only motion in this half of the footer and
+ * gives the pointer something to follow without moving the text.
+ */
+.landing-footer__links a {
+  display: inline-block;
+  color: var(--footer-ink);
+  text-decoration: none;
+  background-image: linear-gradient(var(--footer-ink), var(--footer-ink));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition: background-size 170ms ease;
+}
+
+.landing-footer__links a:hover,
+.landing-footer__links a:focus-visible {
+  color: var(--footer-ink);
+  background-size: 100% 2px;
+}
+
+.landing-footer__links a:focus-visible {
+  outline: 2px solid var(--footer-ink);
+  outline-offset: 3px;
 }
 
 .landing-footer__copy {
@@ -1212,9 +1222,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
-  padding: 0.75rem 0 0.9rem;
+  margin-top: 2.25rem;
+  padding: 0.9rem 0 1rem;
   font-family: var(--mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.03em;
   color: var(--footer-ink-faint);
   border-top: 1px solid var(--footer-rule);

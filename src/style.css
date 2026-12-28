@@ -1534,28 +1534,28 @@ button.app__header-nav-link {
   }
 }
 
+/*
+ * The footer's type, colour, and layout are defined in `pages/home.css`, which
+ * loads after this file. Only the base box styles remain here; the sizes that
+ * used to live here were dead once home.css was introduced and are gone.
+ */
 .landing-footer__col-title {
-  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--fg);
-  margin-bottom: 0.45rem;
 }
 
 .landing-footer__links {
   margin: 0;
-  padding-left: 1rem;
-  font-size: 0.8125rem;
-  color: var(--muted);
+  /* The list is a column of links, not prose — an indent pushes every row off
+     the heading's left edge and makes the column look broken. */
+  padding-left: 0;
   line-height: 1.55;
 }
 
 .landing-footer__blurb {
   margin: 0;
-  font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--muted);
 }
 
 .landing-footer__copy {
