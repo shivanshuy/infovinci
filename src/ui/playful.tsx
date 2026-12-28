@@ -510,95 +510,157 @@ export function FooterMark({ className = '' }: { className?: string }) {
 
 /** Footer sign-off: GPU cards and a rack peeking over the bottom edge. */
 /**
- * Footer sign-off: a desk at the end of the page.
+ * Footer sign-off: a shelf of objects rising from the bottom edge.
  *
- * The old `FooterPeek` was three GPU cards cropped by the bottom edge, which
- * read as clutter rather than a sign-off: the crop cut the drawings in half and
- * left the footer looking unfinished. This is a wider, complete scene — a
- * monitor showing a review, an open guide, a keyboard, and a mug — drawn on a
- * sky plate so it sits on the orange band like a pinned note.
+ * This is the effect the footer is supposed to have: things half-visible over
+ * the bottom edge, like objects on a desk seen from slightly above. The earlier
+ * version of this drawing was three cards, which read as clutter because there
+ * were only three and the gaps between them were empty.
  *
- * Every shape is inside the viewBox; nothing is meant to be clipped.
+ * This one is a row of nine, spaced so the silhouette stays continuous: a
+ * monitor, a GPU card, a server rack, an open book, a mug, a keyboard, a review
+ * card, a phone, and a hard drive. Each is drawn to a baseline slightly below
+ * the viewBox, so the cut is intentional and every object is cut at the same
+ * height — the eye reads a shelf, not a crop.
+ *
+ * The caller clips the bottom with `overflow: hidden`, which is what makes the
+ * half-visible effect work; nothing here relies on being cut at an arbitrary
+ * point.
  */
-export function FooterScene({ className = '' }: { className?: string }) {
+export function FooterPeekRow({ className = '' }: { className?: string }) {
   return (
     <svg
       className={className}
-      viewBox="0 0 360 170"
+      viewBox="0 0 720 130"
+      /*
+       * `slice`, not `meet`. The shelf is a wide, short band — a 720×130
+       * viewBox in a 1423×132 box is height-constrained under `meet`, so the
+       * drawing shrank to fit the height and sat centred with ~360px of empty
+       * footer on each side. `slice` scales to cover the box instead, which
+       * fills the width and lets the footer's `overflow: hidden` crop the
+       * overflow at both edges — the same treatment the objects get at the
+       * bottom, and the reason the row reads as continuous.
+       */
+      preserveAspectRatio="xMidYMax slice"
       role="img"
-      aria-label="A desk with a monitor showing a review, an open guide, a keyboard, and a mug"
+      aria-label="A row of desk objects rising over the bottom edge: a monitor, a GPU card, a server rack, an open guide, a mug, a keyboard, a review card, a phone, and a hard drive"
     >
-      {/* Sky plate behind the desk, so ink stays legible on the orange band. */}
-      <rect x="6" y="6" width="348" height="158" rx="10" fill={PLAY.sky} {...stroke(2.4)} />
-
-      {/* Monitor, slightly tilted. */}
-      <g transform="rotate(-2 120 72)">
-        <rect x="52" y="30" width="136" height="86" rx="6" fill={PLAY.white} {...stroke(3)} />
-        <rect x="62" y="40" width="116" height="66" rx="3" fill={PLAY.paper} stroke={PLAY.ink} strokeWidth={1.1} />
-        {/* A review on screen: score chip, title bars, a verdict line. */}
-        <rect x="70" y="48" width="26" height="12" rx="2" fill={PLAY.orange} {...stroke(1.4)} />
+      {/* 1 · Monitor, showing a review score. */}
+      <g transform="rotate(-3 62 96)">
+        <rect x="20" y="34" width="84" height="62" rx="5" fill={PLAY.white} {...stroke(2.6)} />
+        <rect x="27" y="41" width="70" height="48" rx="2" fill={PLAY.paper} stroke={PLAY.ink} strokeWidth={1} />
+        <rect x="33" y="47" width="20" height="10" rx="2" fill={PLAY.orange} {...stroke(1.2)} />
         <text
-          x="83"
-          y="57"
+          x="43"
+          y="55"
           textAnchor="middle"
           fontFamily="'IBM Plex Mono', ui-monospace, monospace"
-          fontSize="8"
+          fontSize="7"
           fontWeight="700"
           fill={PLAY.white}
         >
           4.5
         </text>
-        <path d="M102 50h68M102 57h48" {...stroke(2)} />
-        <path d="M70 68h100M70 76h100M70 84h72" {...stroke(1.5)} />
-        <path d="M70 94h30" {...stroke(2.4)} stroke={PLAY.orangeDeep} />
-        {/* Stand */}
-        <path d="M112 116v8M96 124h32" {...stroke(2.6)} />
+        <path d="M58 50h33M58 56h22" {...stroke(1.7)} />
+        <path d="M33 66h64M33 73h64M33 80h44" {...stroke(1.3)} />
+        <path d="M50 96v14M34 110h32" {...stroke(2.2)} />
       </g>
 
-      {/* Open guide, foreground right. */}
-      <g transform="rotate(6 268 118)">
+      {/* 2 · GPU card, tilted. */}
+      <g transform="rotate(-10 152 100)">
+        <rect x="122" y="60" width="66" height="60" rx="5" fill={PLAY.white} {...stroke(2.6)} />
+        <rect x="130" y="70" width="20" height="20" rx="2" fill={PLAY.sky} {...stroke(1.8)} />
+        <circle cx="168" cy="80" r="9" fill={PLAY.orange} {...stroke(1.8)} />
+        <path d="M168 73v14M161 80h14" {...stroke(1.4)} />
+        <path d="M130 100h50" {...stroke(1.6)} />
+        <path d="M132 120v8M142 120v8M152 120v8M162 120v8M172 120v8" {...stroke(1.8)} />
+      </g>
+
+      {/* 3 · Server rack. */}
+      <rect x="190" y="44" width="52" height="86" rx="5" fill={PLAY.white} {...stroke(2.6)} />
+      <path d="M200 60h32M200 76h32M200 92h32M200 108h32" {...stroke(1.9)} />
+      <circle cx="206" cy="60" r="2.6" fill={PLAY.skyDeep} {...stroke(1.1)} />
+      <circle cx="206" cy="76" r="2.6" fill={PLAY.orange} {...stroke(1.1)} />
+      <circle cx="206" cy="92" r="2.6" fill={PLAY.sky} {...stroke(1.1)} />
+      <circle cx="206" cy="108" r="2.6" fill={PLAY.orange} {...stroke(1.1)} />
+
+      {/* 4 · Open guide, tilted right. */}
+      <g transform="rotate(7 272 104)">
         <path
-          d="M206 96h58c8 0 14 4 14 10v52c0-6-6-10-14-10h-58c-8 0-14 4-14 10V106c0-6 6-10 14-10Z"
+          d="M248 74h32c5 0 8 2 8 5v45c0-3-3-5-8-5h-32c-5 0-8 2-8 5V79c0-3 3-5 8-5Z"
           fill={PLAY.white}
-          {...stroke(2.8)}
+          {...stroke(2.5)}
         />
-        <path d="M264 96v62" {...stroke(2)} />
-        <path d="M200 112h56M200 122h56M200 132h44" {...stroke(1.5)} />
-        <path d="M272 112h44M272 122h44M272 132h34" {...stroke(1.5)} />
-        {/* Bookmark ribbon */}
-        <path d="M296 96v26l-7-5-7 5V96Z" fill={PLAY.orange} {...stroke(1.8)} />
+        <path d="M280 74v45" {...stroke(1.6)} />
+        <path d="M246 86h28M246 94h28M246 102h22" {...stroke(1.3)} />
+        <path d="M286 86h22M286 94h22M286 102h16" {...stroke(1.3)} />
+        <path d="M300 74v18l-4-3-4 3V74Z" fill={PLAY.orange} {...stroke(1.4)} />
       </g>
 
-      {/* Keyboard, foreground left. */}
-      <g transform="rotate(-4 96 142)">
-        <rect x="40" y="128" width="112" height="30" rx="5" fill={PLAY.white} {...stroke(2.6)} />
+      {/* 5 · Mug with steam. */}
+      <g transform="rotate(2 342 108)">
+        <rect x="326" y="86" width="34" height="44" rx="4" fill={PLAY.white} {...stroke(2.4)} />
+        <path d="M360 96c8 0 8 14 0 14" fill="none" {...stroke(2)} />
+        <path d="M334 78c-2-4 2-6 0-10M344 78c-2-4 2-6 0-10M354 78c-2-4 2-6 0-10" fill="none" {...stroke(1.6)} />
+      </g>
+
+      {/* 6 · Keyboard. */}
+      <g transform="rotate(-2 412 110)">
+        <rect x="378" y="92" width="72" height="38" rx="4" fill={PLAY.white} {...stroke(2.4)} />
+        <path d="M386 100h8M398 100h8M410 100h8M422 100h8M434 100h8M386 110h56M386 118h40M434 118h12" {...stroke(1.6)} />
+      </g>
+
+      {/* 7 · Review card with a star. */}
+      <g transform="rotate(6 494 104)">
+        <rect x="468" y="70" width="56" height="60" rx="4" fill={PLAY.white} {...stroke(2.5)} />
+        <path d="M477 82h38M477 90h38M477 98h26" {...stroke(1.5)} />
         <path
-          d="M50 136h10M64 136h10M78 136h10M92 136h10M106 136h10M120 136h10M134 136h10M50 146h74M128 146h18"
-          {...stroke(1.8)}
+          d="m496 106 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8Z"
+          fill={PLAY.orange}
+          {...stroke(1.5)}
         />
       </g>
 
-      {/* Mug with steam, foreground centre-right. */}
-      <g transform="rotate(3 190 138)">
-        <rect x="172" y="126" width="30" height="26" rx="4" fill={PLAY.butter} {...stroke(2.4)} />
-        <path d="M202 132c8 0 8 12 0 12" fill="none" {...stroke(2.2)} />
-        <path d="M180 118c-2-4 2-6 0-10M190 118c-2-4 2-6 0-10" fill="none" {...stroke(1.8)} />
+      {/* 8 · Phone. */}
+      <g transform="rotate(-7 566 104)">
+        <rect x="546" y="58" width="42" height="72" rx="6" fill={PLAY.white} {...stroke(2.5)} />
+        <rect x="551" y="66" width="32" height="52" rx="2" fill={PLAY.paper} stroke={PLAY.ink} strokeWidth={1} />
+        <path d="M556 74h22M556 82h22M556 90h14" {...stroke(1.4)} />
+        <circle cx="567" cy="124" r="3" fill={PLAY.ink} />
       </g>
 
-      {/* Sparkles, same hand as the rest of the set. */}
+      {/* 9 · Hard drive. */}
+      <g transform="rotate(9 632 112)">
+        <rect x="606" y="82" width="62" height="48" rx="5" fill={PLAY.white} {...stroke(2.5)} />
+        <circle cx="628" cy="100" r="11" fill={PLAY.sky} {...stroke(1.8)} />
+        <circle cx="628" cy="100" r="3" fill={PLAY.ink} />
+        <path d="M648 92h12M648 100h12M648 108h12" {...stroke(1.6)} />
+      </g>
+
+      {/* Sparkles, sitting in the gaps so the silhouette never runs flat. */}
       <path
-        d="M330 40l1.8 3.8 3.8 1.8-3.8 1.8L330 51l-1.8-3.8-3.8-1.8 3.8-1.8Z"
-        fill={PLAY.white}
-        {...stroke(1.6)}
+        d="M172 52l2 4.2 4.2 2-4.2 2-2 4.2-2-4.2-4.2-2 4.2-2Z"
+        fill={PLAY.sky}
+        {...stroke(1.5)}
       />
       <path
-        d="M36 62l1.5 3.2 3.2 1.5-3.2 1.5L36 71.4l-1.5-3.2-3.2-1.5 3.2-1.5Z"
+        d="M318 56l1.8 3.8 3.8 1.8-3.8 1.8-1.8 3.8-1.8-3.8-3.8-1.8 3.8-1.8Z"
         fill={PLAY.white}
-        {...stroke(1.6)}
+        {...stroke(1.5)}
       />
       <path
-        d="M322 128l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4Z"
+        d="M452 66l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6Z"
         fill={PLAY.orange}
+        {...stroke(1.4)}
+      />
+      <path
+        d="M694 60l2 4.2 4.2 2-4.2 2-2 4.2-2-4.2-4.2-2 4.2-2Z"
+        fill={PLAY.sky}
+        {...stroke(1.5)}
+      />
+      <path
+        d="M536 46l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4Z"
+        fill={PLAY.white}
         {...stroke(1.4)}
       />
     </svg>

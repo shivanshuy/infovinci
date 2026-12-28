@@ -608,40 +608,38 @@
   }
 }
 
-/* —— Footer: the desk scene stacks above the link columns on phones —— */
+/* —— Footer: stack the columns, keep the shelf on the edge —— */
 
 @media (max-width: 640px) {
   .landing-footer__inner {
     padding-inline: clamp(0.9rem, 4vw, 1.25rem);
-    padding-top: 2rem;
+    padding-top: 2.25rem;
   }
 
-  .landing-footer__top {
-    gap: 1.5rem;
+  .landing-footer__brand {
     padding-bottom: 1.5rem;
     margin-bottom: 1.5rem;
   }
 
-  /* The scene leads on a phone: it is the reason to look at the footer, and
-     above the links it reads as a sign-off rather than a footnote. */
-  .landing-footer__scene {
-    order: -1;
-  }
-
-  .play-art--footer {
-    width: min(22rem, 100%);
-  }
-
-  .landing-footer__logo {
-    font-size: 1.75rem;
-  }
-
   .landing-footer__cols {
-    gap: 1.5rem 1rem;
+    gap: 1.75rem 1rem;
   }
 
   .landing-footer__copy {
     padding-inline: 0;
+  }
+
+  /*
+   * The shelf keeps its height rather than shrinking with the viewport: the
+   * objects are drawn at a fixed scale, and scaling them down to a phone's width
+   * would put their outlines under a pixel. It scrolls off the edges instead,
+   * which is the same crop the desktop gets.
+   */
+  .play-art--shelf {
+    width: max(100%, 560px);
+    margin-left: 50%;
+    transform: translateX(-50%);
+    height: 92px;
   }
 }
 
@@ -984,9 +982,12 @@
   padding-bottom: 1.8rem;
 }
 
-.landing-footer__inner {
-  padding-block: 1.1rem 0.9rem;
-}
+/*
+ * The footer's vertical padding is set in `pages/home.css` and the 640px
+ * breakpoint above. This used to set `padding-block: 1.1rem 0.9rem` here, which
+ * loads later and silently overrode both — the masthead sat 17px from the top
+ * edge no matter what the footer asked for.
+ */
 
 @media (min-width: 960px) {
   .landing__shell {

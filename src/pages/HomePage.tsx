@@ -6,7 +6,7 @@ import { Card, Grid, Page } from '../ui'
 import {
   FooterColumnIcon,
   FooterMark,
-  FooterScene,
+  FooterPeekRow,
   HeroScene,
   PlayBenefitIcon,
   guideScene,
@@ -195,27 +195,21 @@ export function SiteFooter() {
     <footer className="landing-footer">
       <div className="landing-footer__inner">
         {/*
-          Two halves: the desk scene on the left and the link columns on the
-          right, with the masthead above them. The scene is the footer's one
-          large illustration, so it gets real width on a desktop and moves above
-          the columns on a phone rather than being cropped away.
+          The masthead pairs the wordmark with the pitch. The shelf of objects
+          is a separate row at the very bottom, clipped by the footer's own
+          edge, so the drawing reads as things rising over the boundary rather
+          than as one illustration placed inside the band.
         */}
-        <div className="landing-footer__top">
-          <div className="landing-footer__brand">
-            <LocaleLink className="landing-footer__logo" to="/" aria-label="Infovinci home">
-              <FooterMark className="landing-footer__mark" />
-              <span>Infovinci</span>
-            </LocaleLink>
-            <p className="landing-footer__tagline">{t('footer.blurb')}</p>
-            <a className="landing-footer__email" href="mailto:shiv.orian@gmail.com">
-              shiv.orian@gmail.com
-            </a>
-            <p className="landing-footer__hello">{t('footer.hello')}</p>
-          </div>
-
-          <div className="landing-footer__scene" aria-hidden>
-            <FooterScene className="play-art play-art--footer" />
-          </div>
+        <div className="landing-footer__brand">
+          <LocaleLink className="landing-footer__logo" to="/" aria-label="Infovinci home">
+            <FooterMark className="landing-footer__mark" />
+            <span>Infovinci</span>
+          </LocaleLink>
+          <p className="landing-footer__tagline">{t('footer.blurb')}</p>
+          <p className="landing-footer__hello">{t('footer.hello')}</p>
+          <a className="landing-footer__email" href="mailto:shiv.orian@gmail.com">
+            shiv.orian@gmail.com
+          </a>
         </div>
 
         <div className="landing-footer__cols">
@@ -293,6 +287,15 @@ export function SiteFooter() {
             {t('footer.updated', { date: lastReviewed() })}
           </span>
         </div>
+      </div>
+
+      {/*
+        The shelf sits outside `__inner` so it spans the full footer width
+        instead of being boxed in by the 72rem content column. The footer's
+        `overflow: hidden` is what cuts the objects at the bottom edge.
+      */}
+      <div className="landing-footer__shelf" aria-hidden>
+        <FooterPeekRow className="play-art play-art--shelf" />
       </div>
     </footer>
   )

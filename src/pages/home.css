@@ -964,7 +964,7 @@
   background: #ffffff;
 }
 
-/* —— Footer: brand band + desk sign-off ——
+/* —— Footer: brand band + shelf of objects ——
  *
  * The footer is the one place on the site that commits to a single saturated
  * colour, so it carries the ink-on-orange palette through every element rather
@@ -972,19 +972,25 @@
  * siblings exist because a link cannot signal hover with the accent: orange on
  * orange is 1:1 contrast. Hover is a rule under the text instead.
  *
- * Type runs larger here than elsewhere on the site. The footer used to be set
- * at 12–14px, which on a 1400px-wide band read as fine print; these sizes are
- * the ones a reader can actually scan while looking for a link.
+ * Type runs larger here than anywhere else on the site. The footer used to be
+ * set at 12–14px, which on a 1400px-wide band read as fine print; the sizes
+ * below are what a reader can scan, and the wordmark uses the display face at
+ * a size that makes the band feel like a sign-off rather than a footnote.
  */
 
 .landing-footer {
   --footer-ink: #121212;
-  --footer-ink-soft: rgba(18, 18, 18, 0.78);
-  --footer-ink-faint: rgba(18, 18, 18, 0.58);
+  --footer-ink-soft: rgba(18, 18, 18, 0.8);
+  --footer-ink-faint: rgba(18, 18, 18, 0.6);
   --footer-rule: rgba(18, 18, 18, 0.22);
 
   position: relative;
   margin-top: 2rem;
+  /*
+   * This clip is what makes the shelf work: the objects are drawn to a baseline
+   * below the viewBox, so the footer's own bottom edge cuts them and they read
+   * as rising over the boundary. Removing it would show the drawings whole.
+   */
   overflow: hidden;
   border-top: 0;
   background: var(--accent);
@@ -1010,46 +1016,31 @@
   position: relative;
   max-width: 72rem;
   margin: 0 auto;
-  padding: 3rem 1.25rem 0;
+  padding: 3.25rem 1.25rem 0;
 }
 
-/* —— Top half: the pitch on the left, the desk on the right —— */
-
-.landing-footer__top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
-  align-items: center;
-  padding-bottom: 2rem;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid var(--footer-rule);
-}
-
-@media (min-width: 860px) {
-  .landing-footer__top {
-    /* The scene gets the larger share: it is the footer's illustration, and a
-       narrow column would shrink its detail into noise. */
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 2.5rem;
-  }
-}
+/* —— Masthead —— */
 
 .landing-footer__brand {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.55rem;
+  gap: 0.7rem;
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--footer-rule);
 }
 
 .landing-footer__logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.7rem;
   color: var(--footer-ink);
   font-family: 'Outfit', var(--sans);
-  font-size: 2rem;
+  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
+  line-height: 1;
   text-decoration: none;
 }
 
@@ -1060,8 +1051,8 @@
 
 .landing-footer__mark {
   display: block;
-  width: 2.9rem;
-  height: 2.2rem;
+  width: clamp(2.6rem, 4vw, 3.6rem);
+  height: auto;
   transition: transform 180ms ease;
 }
 
@@ -1071,25 +1062,34 @@
 
 .landing-footer__tagline {
   margin: 0;
-  max-width: 26rem;
-  font-size: 1rem;
-  line-height: 1.55;
+  max-width: 30rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
   color: var(--footer-ink-soft);
+}
+
+.landing-footer__hello {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--footer-ink-faint);
 }
 
 /* The email is the footer's one call to action, so it is set like a button. */
 .landing-footer__email {
   display: inline-block;
-  margin-top: 0.5rem;
-  padding: 0.5rem 0.85rem;
+  margin-top: 0.35rem;
+  padding: 0.6rem 1.05rem;
   border: 2px solid var(--footer-ink);
   border-radius: 4px;
   background: transparent;
   color: var(--footer-ink);
   font-family: var(--mono);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   text-decoration: none;
   transition: background 150ms ease, color 150ms ease;
 }
@@ -1100,51 +1100,12 @@
   color: var(--accent);
 }
 
-.landing-footer__hello {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--footer-ink-soft);
-}
-
-/* The desk drawing. It sits on its own sky plate, so it needs no crop. */
-.landing-footer__scene {
-  display: flex;
-  justify-content: center;
-}
-
-.play-art--footer {
-  width: min(30rem, 100%);
-  height: auto;
-  animation: iv-footer-bob 4s infinite alternate ease-in-out;
-}
-
-@keyframes iv-footer-bob {
-  from {
-    transform: translateY(0.2rem);
-  }
-  to {
-    transform: translateY(-0.2rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .play-art--footer {
-    animation: none;
-  }
-
-  .landing-footer__links a,
-  .landing-footer__mark,
-  .landing-footer__email {
-    transition: none;
-  }
-}
-
 /* —— Link columns —— */
 
 .landing-footer__cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 1.25rem;
+  gap: 2rem 1.5rem;
   padding: 0;
   background: transparent;
   color: var(--footer-ink);
@@ -1153,7 +1114,7 @@
 @media (min-width: 720px) {
   .landing-footer__cols {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem;
+    gap: 2.5rem;
   }
 }
 
@@ -1161,12 +1122,12 @@
 .landing-footer__col-title {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 0.9rem;
-  padding-bottom: 0.55rem;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.6rem;
   border-bottom: 1px solid var(--footer-rule);
   font-family: var(--mono);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1175,18 +1136,20 @@
 
 .landing-footer__col-title svg {
   flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
 }
 
 .landing-footer__links {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.9375rem;
-  line-height: 1.5;
+  font-size: 1.0625rem;
+  line-height: 1.45;
 }
 
 .landing-footer__links li + li {
-  margin-top: 0.45rem;
+  margin-top: 0.6rem;
 }
 
 /*
@@ -1222,7 +1185,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
-  margin-top: 2.25rem;
+  margin-top: 2.5rem;
   padding: 0.9rem 0 1rem;
   font-family: var(--mono);
   font-size: 0.75rem;
@@ -1234,6 +1197,52 @@
 
 .landing-footer__copy-note {
   color: var(--footer-ink-soft);
+}
+
+/* —— The shelf ——
+ *
+ * Full-bleed, sitting on the footer's bottom edge. The drawing is deliberately
+ * taller than the space it occupies so the footer's `overflow: hidden` cuts it;
+ * `margin-bottom: -2px` removes the hairline that sub-pixel rounding leaves
+ * under a clipped SVG.
+ */
+.landing-footer__shelf {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  margin-bottom: -2px;
+  pointer-events: none;
+}
+
+.play-art--shelf {
+  display: block;
+  width: 100%;
+  height: clamp(84px, 11vw, 132px);
+}
+
+/* The objects bob very slightly, so the shelf feels alive without distracting. */
+@media (prefers-reduced-motion: no-preference) {
+  .play-art--shelf {
+    animation: iv-shelf-sway 5s infinite alternate ease-in-out;
+  }
+}
+
+@keyframes iv-shelf-sway {
+  from {
+    transform: translateY(2px);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-footer__links a,
+  .landing-footer__mark,
+  .landing-footer__email {
+    transition: none;
+  }
 }
 
 @media (max-width: 860px) {
