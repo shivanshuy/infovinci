@@ -5,6 +5,7 @@ import { LocaleLink } from '../ui/LocaleLink'
 import { Card, Grid, Page } from '../ui'
 import {
   FooterColumnIcon,
+  FooterCornerArt,
   FooterMark,
   FooterPeek,
   HeroScene,
@@ -214,6 +215,15 @@ export function SiteFooter() {
             <a className="landing-footer__email" href="mailto:shiv.orian@gmail.com">
               shiv.orian@gmail.com
             </a>
+          </div>
+
+          {/*
+            The corner drawing fills the gap above the link columns on a wide
+            screen. Hidden below 860px, where the columns take the full width
+            and there is no gap left to fill.
+          */}
+          <div className="landing-footer__corner" aria-hidden>
+            <FooterCornerArt className="play-art play-art--footer-corner" />
           </div>
 
           <div className="landing-footer__cols">

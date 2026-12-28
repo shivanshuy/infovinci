@@ -1027,9 +1027,18 @@
  */
 
 .landing-footer__main {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
+  /*
+   * The only divider in the footer.
+   *
+   * `__copy` used to carry its own border-top as well, which put two hairlines
+   * 21px apart with nothing between them — they read as a mistake rather than a
+   * rule. The separator belongs here, between the content and the copyright
+   * line, and `__copy` no longer draws one.
+   */
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--footer-rule);
 }
@@ -1041,6 +1050,44 @@
     grid-template-columns: minmax(15rem, 0.85fr) minmax(0, 2fr);
     gap: 2.5rem;
     align-items: start;
+    /*
+     * The corner drawing is absolutely positioned in the top-right, so the
+     * columns have to be told to stay clear of it — without this the third
+     * column's heading runs underneath the drawing, which is what happened on
+     * the first attempt.
+     */
+    padding-right: 9.5rem;
+  }
+}
+
+/*
+ * The corner drawing.
+ *
+ * It sits in the row's top-right, in the gap the three link columns leave above
+ * themselves on a wide screen. `align-self: start` keeps it level with the
+ * wordmark rather than centred against the taller columns.
+ *
+ * Hidden below 860px: the grid is a single column there, so there is no gap for
+ * it to fill and it would only add height.
+ */
+.landing-footer__corner {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .landing-footer__corner {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8.5rem;
+    pointer-events: none;
+  }
+
+  .play-art--footer-corner {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 }
 
@@ -1197,12 +1244,16 @@
   justify-content: space-between;
   gap: 0.4rem 1rem;
   margin-top: 1.25rem;
-  padding: 0.6rem 0 0.75rem;
+  padding: 0 0 0.75rem;
   font-family: var(--mono);
   font-size: 0.75rem;
   letter-spacing: 0.03em;
   color: var(--footer-ink-faint);
-  border-top: 1px solid var(--footer-rule);
+  /*
+   * No border here. `__main` above already draws the separator; a second one
+   * 21px below it read as a pair of stray rules. The spacing does the
+   * separating now.
+   */
   background: transparent;
 }
 

@@ -546,8 +546,66 @@ export function FooterPeek({ className = '' }: { className?: string }) {
 }
 
 /**
- * Small mark for a footer column heading.
+ * Footer corner mark: a small stack of review cards with a star and sparkle.
  *
+ * Sits in the footer's top-right corner, where the brand column and the three
+ * link columns leave a gap on a wide screen. It is a compact 130×100 drawing so
+ * it fits beside the wordmark without pushing the columns down, and it reuses
+ * the same ink, sky, and orange as the rest of the set.
+ */
+export function FooterCornerArt({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 130 100"
+      role="img"
+      aria-label="A stack of review cards with a score badge and a star"
+    >
+      {/* Back card, tilted left. */}
+      <g transform="rotate(-9 44 60)">
+        <rect x="16" y="30" width="58" height="56" rx="5" fill={PLAY.sky} {...stroke(2.4)} />
+        <path d="M24 44h42M24 53h42M24 62h26" {...stroke(1.7)} />
+      </g>
+
+      {/* Front card, upright, with the score badge. */}
+      <rect x="46" y="20" width="58" height="62" rx="5" fill={PLAY.white} {...stroke(2.6)} />
+      <rect x="54" y="29" width="22" height="13" rx="2.5" fill={PLAY.orange} {...stroke(1.4)} />
+      <text
+        x="65"
+        y="39"
+        textAnchor="middle"
+        fontFamily="'IBM Plex Mono', ui-monospace, monospace"
+        fontSize="9"
+        fontWeight="700"
+        fill={PLAY.white}
+      >
+        4.5
+      </text>
+      <path d="M82 32h14M82 38h10" {...stroke(1.7)} />
+      <path d="M54 52h42M54 60h42M54 68h28" {...stroke(1.6)} />
+      <path
+        d="m100 62 1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6Z"
+        fill={PLAY.orange}
+        {...stroke(1.4)}
+      />
+
+      {/* Sparkles in the empty corners. */}
+      <path
+        d="M112 16l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6Z"
+        fill={PLAY.white}
+        {...stroke(1.5)}
+      />
+      <path
+        d="M22 14l1.3 2.8 2.8 1.3-2.8 1.3-1.3 2.8-1.3-2.8-2.8-1.3 2.8-1.3Z"
+        fill={PLAY.sky}
+        {...stroke(1.4)}
+      />
+    </svg>
+  )
+}
+
+/**
+ * Small mark for a footer column heading.
  * Each column gets the object it is about — a review card, a guide, a letter —
  * so the footer's headings are distinguishable at a glance rather than by
  * reading three similar labels. Drawn at 20px, so the shapes stay simple: an

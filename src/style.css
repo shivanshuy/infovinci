@@ -1558,11 +1558,13 @@ button.app__header-nav-link {
   line-height: 1.5;
 }
 
+/*
+ * The copy bar's border is drawn by `.landing-footer__main` in `pages/home.css`.
+ * This rule used to add its own `border-top`, which put two hairlines 21px apart
+ * with nothing between them — they read as a mistake rather than a rule.
+ */
 .landing-footer__copy {
   padding: 0.65rem 0 0.25rem;
-  font-size: 0.6875rem;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
   background: transparent;
 }
 
