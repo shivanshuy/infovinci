@@ -193,10 +193,17 @@ export function SiteFooter() {
   return (
     <footer className="landing-footer">
       <div className="landing-footer__inner">
-        <LocaleLink className="landing-footer__logo" to="/" aria-label="Infovinci home">
-          <FooterMark className="landing-footer__mark" />
-          <span>Infovinci</span>
-        </LocaleLink>
+        {/*
+          The masthead row pairs the wordmark with the one-line pitch, so the
+          footer opens with what the site is rather than with a bare logo.
+        */}
+        <div className="landing-footer__brand">
+          <LocaleLink className="landing-footer__logo" to="/" aria-label="Infovinci home">
+            <FooterMark className="landing-footer__mark" />
+            <span>Infovinci</span>
+          </LocaleLink>
+          <p className="landing-footer__tagline">{t('footer.blurb')}</p>
+        </div>
 
         <div className="landing-footer__cols">
           <div className="landing-footer__col">
@@ -204,7 +211,6 @@ export function SiteFooter() {
               shiv.orian@gmail.com
             </a>
             <p className="landing-footer__hello">{t('footer.hello')}</p>
-            <p className="landing-footer__blurb">{t('footer.blurb')}</p>
           </div>
 
           <div className="landing-footer__col">
@@ -267,7 +273,10 @@ export function SiteFooter() {
         </div>
 
         <div className="landing-footer__copy">
-          © {new Date().getFullYear()} Infovinci · {t('footer.updated', { date: lastReviewed() })}
+          <span>© {new Date().getFullYear()} Infovinci</span>
+          <span className="landing-footer__copy-note">
+            {t('footer.updated', { date: lastReviewed() })}
+          </span>
         </div>
 
         <div className="landing-footer__peek" aria-hidden>
