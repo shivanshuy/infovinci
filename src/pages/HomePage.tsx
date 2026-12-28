@@ -6,7 +6,7 @@ import { Card, Grid, Page } from '../ui'
 import {
   FooterColumnIcon,
   FooterMark,
-  FooterPeekRow,
+  FooterPeek,
   HeroScene,
   PlayBenefitIcon,
   guideScene,
@@ -290,12 +290,12 @@ export function SiteFooter() {
       </div>
 
       {/*
-        The shelf sits outside `__inner` so it spans the full footer width
-        instead of being boxed in by the 72rem content column. The footer's
-        `overflow: hidden` is what cuts the objects at the bottom edge.
+        The sign-off drawing sits centred on the footer's bottom edge. It is
+        wider than it is tall and the footer's `overflow: hidden` cuts its base,
+        which is what produces the "rising over the edge" effect.
       */}
-      <div className="landing-footer__shelf" aria-hidden>
-        <FooterPeekRow className="play-art play-art--shelf" />
+      <div className="landing-footer__peek" aria-hidden>
+        <FooterPeek className="play-art play-art--footer" />
       </div>
     </footer>
   )

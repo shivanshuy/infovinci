@@ -630,16 +630,13 @@
   }
 
   /*
-   * The shelf keeps its height rather than shrinking with the viewport: the
-   * objects are drawn at a fixed scale, and scaling them down to a phone's width
-   * would put their outlines under a pixel. It scrolls off the edges instead,
-   * which is the same crop the desktop gets.
+   * The sign-off keeps its drawn proportions rather than being stretched to the
+   * phone's width: it is a centred cluster, not a full-bleed band, so scaling it
+   * down keeps the cards readable instead of cropping them.
    */
-  .play-art--shelf {
-    width: max(100%, 560px);
-    margin-left: 50%;
-    transform: translateX(-50%);
-    height: 92px;
+  .play-art--footer {
+    width: min(20rem, 100%);
+    height: 7.2rem;
   }
 }
 

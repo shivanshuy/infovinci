@@ -1199,41 +1199,39 @@
   color: var(--footer-ink-soft);
 }
 
-/* —— The shelf ——
+/* —— The sign-off drawing ——
  *
- * Full-bleed, sitting on the footer's bottom edge. The drawing is deliberately
- * taller than the space it occupies so the footer's `overflow: hidden` cuts it;
- * `margin-bottom: -2px` removes the hairline that sub-pixel rounding leaves
- * under a clipped SVG.
+ * Centred on the footer's bottom edge. The SVG is 280×92 and sits in a box
+ * shorter than that, so the footer's `overflow: hidden` cuts its base — the
+ * "rising over the edge" effect. `margin-bottom: -2px` removes the hairline
+ * sub-pixel rounding leaves under a clipped SVG.
  */
-.landing-footer__shelf {
-  position: relative;
-  display: block;
-  width: 100%;
-  margin-top: 0.5rem;
+.landing-footer__peek {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
   margin-bottom: -2px;
-  pointer-events: none;
+  overflow: hidden;
 }
 
-.play-art--shelf {
+.play-art--footer {
   display: block;
-  width: 100%;
-  height: clamp(84px, 11vw, 132px);
+  width: min(26rem, 100%);
+  height: 8.4rem;
 }
 
-/* The objects bob very slightly, so the shelf feels alive without distracting. */
 @media (prefers-reduced-motion: no-preference) {
-  .play-art--shelf {
-    animation: iv-shelf-sway 5s infinite alternate ease-in-out;
+  .play-art--footer {
+    animation: iv-footer-bob 3.4s infinite alternate ease-in-out;
   }
 }
 
-@keyframes iv-shelf-sway {
+@keyframes iv-footer-bob {
   from {
-    transform: translateY(2px);
+    transform: translateY(0.35rem);
   }
   to {
-    transform: translateY(-2px);
+    transform: translateY(0.1rem);
   }
 }
 
