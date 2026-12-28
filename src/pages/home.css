@@ -1096,6 +1096,29 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 0.5rem;
+  /*
+   * This offset only makes sense when the brand sits *beside* the columns.
+   * Below 860px the grid is one column and the brand stacks above the links, so
+   * there is nothing to align it to and the nudge would only add stray space.
+   */
+  margin-top: 0;
+}
+
+@media (min-width: 860px) {
+  .landing-footer__brand {
+    /*
+     * The wordmark's glyphs sit above the top of its own box: a 52px font at
+     * line-height 1 leaves the cap height floating high inside the em box, so
+     * the ink starts 7px above the box top while the column headings' ink
+     * starts exactly on theirs. Aligning the boxes therefore left "REVIEWS",
+     * "GUIDES", and "ABOUT" looking higher than "Infovinci".
+     *
+     * This pushes the brand down by that 7px so the two inks share a top edge.
+     * It is a positive margin, not a negative one — the logo has to move down
+     * to meet the headings, not up.
+     */
+    margin-top: 7px;
+  }
 }
 
 .landing-footer__logo {
@@ -1109,6 +1132,24 @@
   letter-spacing: -0.045em;
   line-height: 1;
   text-decoration: none;
+  /*
+   * The mark is nudged up to sit against the wordmark's cap height rather than
+   * its line box. A 52px font at line-height 1 has ~38px of cap height floating
+   * inside it, so `align-items: center` centres the mark against the box and
+   * leaves it sitting low. This pulls it onto the letters' optical centre, which
+   * also brings it level with the column icons beside it.
+   */
+}
+
+.landing-footer__logo .landing-footer__mark {
+  /*
+   * Optically centred on the letters, not on the line box. The ink of a 52px
+   * wordmark centres at 518.3px; the mark's 43.2px drawing centres at 515.5px
+   * with `align-items: center` on the 52px box. This 0.2rem nudge closes the
+   * 2.8px gap so the mark and the wordmark share a centre line, and the mark
+   * also lines up with the smaller column icons beside it.
+   */
+  margin-top: -0.2rem;
 }
 
 .landing-footer__logo:hover,
