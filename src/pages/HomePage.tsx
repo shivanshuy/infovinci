@@ -195,89 +195,96 @@ export function SiteFooter() {
     <footer className="landing-footer">
       <div className="landing-footer__inner">
         {/*
-          The masthead pairs the wordmark with the pitch. The shelf of objects
-          is a separate row at the very bottom, clipped by the footer's own
-          edge, so the drawing reads as things rising over the boundary rather
-          than as one illustration placed inside the band.
+          One row: the brand block on the left, the three link columns beside it.
+          The brand used to sit above the columns, which cost a full extra block
+          of height — 243px on a desktop — for a logo, one sentence, and an
+          address. Sharing the row halves the footer without shrinking the type
+          or dropping anything.
+
+          The sign-off drawing stays a separate row at the bottom, cut by the
+          footer's own edge.
         */}
-        <div className="landing-footer__brand">
-          <LocaleLink className="landing-footer__logo" to="/" aria-label="Infovinci home">
-            <FooterMark className="landing-footer__mark" />
-            <span>Infovinci</span>
-          </LocaleLink>
-          <p className="landing-footer__tagline">{t('footer.blurb')}</p>
-          <p className="landing-footer__hello">{t('footer.hello')}</p>
-          <a className="landing-footer__email" href="mailto:shiv.orian@gmail.com">
-            shiv.orian@gmail.com
-          </a>
-        </div>
+        <div className="landing-footer__main">
+          <div className="landing-footer__brand">
+            <LocaleLink className="landing-footer__logo" to="/" aria-label="Infovinci home">
+              <FooterMark className="landing-footer__mark" />
+              <span>Infovinci</span>
+            </LocaleLink>
+            <p className="landing-footer__tagline">{t('footer.blurb')}</p>
+            <a className="landing-footer__email" href="mailto:shiv.orian@gmail.com">
+              shiv.orian@gmail.com
+            </a>
+          </div>
 
-        <div className="landing-footer__cols">
-          <div className="landing-footer__col">
-            <nav aria-label={t('footer.reviews')}>
-              <p className="landing-footer__col-title">
-                <FooterColumnIcon id="reviews" />
-                {t('footer.reviews')}
-              </p>
-              <ul className="landing-footer__links">
-                <li>
-                  <LocaleLink to="/reviews">{t('review.allReviews')}</LocaleLink>
-                </li>
-                {populatedCategories().map((category) => (
-                  <li key={category.id}>
-                    <LocaleLink to={`/reviews/${category.id}`}>{category.label}</LocaleLink>
+          <div className="landing-footer__cols">
+            <div className="landing-footer__col">
+              <nav aria-label={t('footer.reviews')}>
+                <p className="landing-footer__col-title">
+                  <FooterColumnIcon id="reviews" />
+                  {t('footer.reviews')}
+                </p>
+                <ul className="landing-footer__links">
+                  <li>
+                    <LocaleLink to="/reviews">{t('review.allReviews')}</LocaleLink>
                   </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
+                  {populatedCategories().map((category) => (
+                    <li key={category.id}>
+                      <LocaleLink to={`/reviews/${category.id}`}>{category.label}</LocaleLink>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
 
-          <div className="landing-footer__col">
-            <nav aria-label={t('footer.learn')}>
-              <p className="landing-footer__col-title">
-                <FooterColumnIcon id="guides" />
-                {t('footer.learn')}
-              </p>
-              <ul className="landing-footer__links">
-                <li>
-                  <LocaleLink to="/posts">{t('nav.learn')}</LocaleLink>
-                </li>
-                <li>
-                  <LocaleLink to="/post/how-to-read-a-spec-sheet">{t('footer.specGuide')}</LocaleLink>
-                </li>
-                <li>
-                  <LocaleLink to="/p/how-we-review">{t('about.method')}</LocaleLink>
-                </li>
-              </ul>
-            </nav>
-          </div>
+            <div className="landing-footer__col">
+              <nav aria-label={t('footer.learn')}>
+                <p className="landing-footer__col-title">
+                  <FooterColumnIcon id="guides" />
+                  {t('footer.learn')}
+                </p>
+                <ul className="landing-footer__links">
+                  <li>
+                    <LocaleLink to="/posts">{t('nav.learn')}</LocaleLink>
+                  </li>
+                  <li>
+                    <LocaleLink to="/post/how-to-read-a-spec-sheet">
+                      {t('footer.specGuide')}
+                    </LocaleLink>
+                  </li>
+                  <li>
+                    <LocaleLink to="/p/how-we-review">{t('about.method')}</LocaleLink>
+                  </li>
+                </ul>
+              </nav>
+            </div>
 
-          <div className="landing-footer__col">
-            <nav aria-label={t('footer.about')}>
-              <p className="landing-footer__col-title">
-                <FooterColumnIcon id="about" />
-                {t('footer.about')}
-              </p>
-              <ul className="landing-footer__links">
-                <li>
-                  <LocaleLink to="/about">{t('nav.about')}</LocaleLink>
-                </li>
-                {/*
-                  The three compliance pages are always listed. Affiliate
-                  networks check the footer for them, and a link that appears
-                  only after a program is joined is a link they never see.
-                */}
-                <li>
-                  <LocaleLink to="/contact">{t('footer.contact')}</LocaleLink>
-                </li>
-                <li>
-                  <LocaleLink to="/disclosure">{t('disclosure.title')}</LocaleLink>
-                </li>
-                <li>
-                  <LocaleLink to="/privacy-policy">{t('footer.privacy')}</LocaleLink>
-                </li>
-              </ul>
-            </nav>
+            <div className="landing-footer__col">
+              <nav aria-label={t('footer.about')}>
+                <p className="landing-footer__col-title">
+                  <FooterColumnIcon id="about" />
+                  {t('footer.about')}
+                </p>
+                <ul className="landing-footer__links">
+                  <li>
+                    <LocaleLink to="/about">{t('nav.about')}</LocaleLink>
+                  </li>
+                  {/*
+                    The three compliance pages are always listed. Affiliate
+                    networks check the footer for them, and a link that appears
+                    only after a program is joined is a link they never see.
+                  */}
+                  <li>
+                    <LocaleLink to="/contact">{t('footer.contact')}</LocaleLink>
+                  </li>
+                  <li>
+                    <LocaleLink to="/disclosure">{t('disclosure.title')}</LocaleLink>
+                  </li>
+                  <li>
+                    <LocaleLink to="/privacy-policy">{t('footer.privacy')}</LocaleLink>
+                  </li>
+                </ul>
+              </nav>
+            </div>
           </div>
         </div>
 
