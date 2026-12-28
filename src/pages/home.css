@@ -1308,10 +1308,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(0.9rem, 3.5vw, 2.6rem);
-  /* The badges are 26–34px tall; this padding is the whole of the divider's
-     height, so it is kept tight to stay near the hairline's old footprint. */
-  padding: 0.5rem 0;
+  gap: clamp(0.75rem, 3vw, 2.2rem);
+  /* Sized to the badges plus a little breathing room; the discs are 34–46px
+     now, so this padding is what sets the row's height. */
+  padding: 0.55rem 0;
 }
 
 .footer-divider::before {
@@ -1330,12 +1330,38 @@
   position: relative;
   z-index: 1;
   display: block;
-  width: clamp(26px, 4vw, 34px);
+  /*
+   * Sized up from 26–34px to 34–46px. At the smaller size the drawings were
+   * legible but timid: the subject sat in a wide margin of disc colour, and the
+   * row read as punctuation rather than as six small objects. The viewBox is 48
+   * units and the drawings now fill it, so the extra pixels go to the drawing.
+   */
+  width: clamp(34px, 4.4vw, 46px);
   height: auto;
   flex: 0 0 auto;
-  /* The sky disc covers the line where it passes behind the badge. */
+  /* The disc covers the line where it passes behind the badge. */
   background: var(--accent);
   border-radius: 50%;
+  /*
+   * A few degrees of tilt per badge, set by the component. Alternating signs
+   * give the row rhythm; identical angles would read as a UI pattern rather
+   * than a hand-drawn one.
+   */
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 220ms ease;
+}
+
+/* Straightening and growing slightly on hover, so the row rewards a pointer. */
+@media (hover: hover) {
+  .footer-divider:hover .footer-badge {
+    transform: rotate(0deg) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-badge {
+    transition: none;
+  }
 }
 
 .landing-footer__copy {
