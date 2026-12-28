@@ -138,6 +138,8 @@ export const de: Messages = {
   'footer.learn': 'Ratgeber',
   'footer.specGuide': 'Ein Datenblatt lesen',
   'footer.about': 'Über uns',
+  'footer.contact': 'Kontakt',
+  'footer.privacy': 'Datenschutz',
   'footer.disclosure': 'Affiliate-Hinweis',
   'footer.hello': 'Schreib uns jederzeit. Wir lesen jede Nachricht.',
   'footer.blurb':

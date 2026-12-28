@@ -138,6 +138,8 @@ export const ja: Messages = {
   'footer.learn': 'ガイド',
   'footer.specGuide': 'スペック表の読み方',
   'footer.about': '概要',
+  'footer.contact': 'お問い合わせ',
+  'footer.privacy': 'プライバシーポリシー',
   'footer.disclosure': 'アフィリエイト開示',
   'footer.hello': 'いつでもどうぞ。すべてのメッセージを読みます。',
   'footer.blurb':

@@ -12,7 +12,6 @@ import {
   providerScene,
 } from '../ui/playful'
 import { useI18n } from '../i18n/I18nProvider'
-import { hasAffiliatePrograms } from '../data/providers'
 import { lastReviewed, populatedCategories, reviewsByScore } from '../data/reviews'
 import { staticPostsWithIds } from '../blog/posts'
 import { GUIDE_CATEGORY_BY_SLUG, categoryForGuide } from '../data/guideCategories'
@@ -248,11 +247,20 @@ export function SiteFooter() {
                 <li>
                   <LocaleLink to="/about">{t('nav.about')}</LocaleLink>
                 </li>
-                {hasAffiliatePrograms() && (
-                  <li>
-                    <LocaleLink to="/disclosure">{t('disclosure.title')}</LocaleLink>
-                  </li>
-                )}
+                {/*
+                  The three compliance pages are always listed. Affiliate
+                  networks check the footer for them, and a link that appears
+                  only after a program is joined is a link they never see.
+                */}
+                <li>
+                  <LocaleLink to="/contact">{t('footer.contact')}</LocaleLink>
+                </li>
+                <li>
+                  <LocaleLink to="/disclosure">{t('disclosure.title')}</LocaleLink>
+                </li>
+                <li>
+                  <LocaleLink to="/privacy-policy">{t('footer.privacy')}</LocaleLink>
+                </li>
               </ul>
             </nav>
           </div>

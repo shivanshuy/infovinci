@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { useT } from '../i18n/I18nProvider'
-import { hasAffiliatePrograms, type Provider } from '../data/providers'
-import { hasOfferPrograms } from '../content/offers'
+import type { Provider } from '../data/providers'
 import type { Offer } from '../content/types'
 
 /**
@@ -76,14 +75,20 @@ export function OfferLink({
 }
 
 /**
- * Disclosure that must appear above any affiliate link.
+ * Disclosure shown above commercial links.
  *
- * Hidden until a program is actually joined. Telling readers we earn a
- * commission when every outbound link is a plain pricing URL is false, and
- * false commercial copy is worse than no copy.
+ * Always rendered. It used to be hidden until a program was joined, on the
+ * grounds that claiming a commission you do not earn is false copy. That is
+ * still true, so the wording is what changed: it says we *may* earn a
+ * commission and points at the disclosure page, which states the current
+ * position exactly.
+ *
+ * The reason it cannot stay conditional is practical. Affiliate networks review
+ * a site before approving it, and they look for a disclosure on the pages that
+ * will carry their links. A disclosure that appears only after approval is one
+ * they never see, which is how applications get rejected.
  */
 export function AffiliateDisclosure() {
   const t = useT()
-  if (!hasAffiliatePrograms() && !hasOfferPrograms()) return null
   return <p className="aff-note">{t('disclosure.short')}</p>
 }

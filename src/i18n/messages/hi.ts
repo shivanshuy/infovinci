@@ -143,6 +143,8 @@ export const hi: Messages = {
   'footer.learn': 'गाइड',
   'footer.specGuide': 'स्पेक शीट कैसे पढ़ें',
   'footer.about': 'परिचय',
+  'footer.contact': 'संपर्क',
+  'footer.privacy': 'गोपनीयता नीति',
   'footer.disclosure': 'सहयोगी प्रकटीकरण',
   'footer.hello': 'कभी भी लिखें। हम हर संदेश पढ़ते हैं।',
   'footer.blurb':

@@ -13,11 +13,19 @@ import { OfferBox, ShareBar, Toc } from '../ui/Engage'
  *
  * Add a file in `src/content/pages/` and this route renders it at `/p/:slug`
  * with SEO, a table of contents, share buttons, and an optional offer.
+ *
+ * `slug` and `path` override the route-derived values for pages that need to
+ * live at the root rather than under `/p/` — a privacy policy at
+ * `/privacy-policy` is the conventional address, and affiliate networks look
+ * for it there. The route file passes the override; the content file stays a
+ * plain data module.
  */
-export function ContentPage() {
-  const { slug } = useParams()
+export function ContentPage({ slug: slugOverride, path }: { slug?: string; path?: string } = {}) {
+  const params = useParams()
   const { t } = useI18n()
+  const slug = slugOverride ?? params.slug
   const page = slug ? CONTENT_PAGES_BY_SLUG[slug] : undefined
+  const canonical = path ?? `/p/${slug ?? ''}`
 
   if (!page) {
     return (
@@ -25,7 +33,7 @@ export function ContentPage() {
         <Seo
           title={t('common.notFound.title')}
           description={t('common.notFound.body')}
-          path={`/p/${slug ?? ''}`}
+          path={canonical}
           noIndex
         />
         <Kicker>404</Kicker>
@@ -54,7 +62,7 @@ export function ContentPage() {
         title={seo.title}
         description={seo.description}
         image={seo.image}
-        path={`/p/${page.slug}`}
+        path={canonical}
         type="article"
         publishedTime={page.updated}
         jsonLd={graph(breadcrumbJsonLd(crumbs))}

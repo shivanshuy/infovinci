@@ -4,7 +4,6 @@ import { PanelGroup, PanelList } from '../ui/SplitLayout'
 import { Callout, Page, Prose, SectionTitle } from '../ui'
 import { AboutScene } from '../ui/playful'
 import { useI18n } from '../i18n/I18nProvider'
-import { hasAffiliatePrograms } from '../data/providers'
 import { lastReviewed, populatedCategories } from '../data/reviews'
 import { breadcrumbJsonLd, graph, organizationJsonLd } from '../seo/jsonLd'
 
@@ -111,11 +110,9 @@ export function AboutPage() {
 
             <SectionTitle>{t('common.related')}</SectionTitle>
             <ul className="aff-links">
-              {hasAffiliatePrograms() && (
-                <li>
-                  <LocaleLink to="/disclosure">{t('disclosure.title')}</LocaleLink>
-                </li>
-              )}
+              <li>
+                <LocaleLink to="/disclosure">{t('disclosure.title')}</LocaleLink>
+              </li>
               <li>
                 <LocaleLink to="/reviews">{t('review.reviews')}</LocaleLink>
               </li>
@@ -143,7 +140,6 @@ export function DisclosurePage() {
         title={t('disclosure.title')}
         description={t('disclosure.lead')}
         path="/disclosure"
-        noIndex={!hasAffiliatePrograms()}
       />
       <p className="play-hero__eyebrow">{t('footer.disclosure')}</p>
       <h1 className="play-about__title">{t('disclosure.title')}</h1>

@@ -34,7 +34,7 @@ export const en = {
   'common.verifiedOn': 'Rates verified {date}.',
 
   'disclosure.short':
-    'Infovinci earns a commission when you sign up through links on this page. It does not change the price you pay, and it does not affect how we rank providers.',
+    'Affiliate disclosure: this page contains affiliate links. Infovinci may earn a commission if you buy through them, at no extra cost to you. It does not change the verdict.',
 
   'home.title': 'Tech reviews and guides',
   'home.lead':
@@ -145,6 +145,8 @@ export const en = {
   'footer.learn': 'Guides',
   'footer.specGuide': 'How to read a spec sheet',
   'footer.about': 'About',
+  'footer.contact': 'Contact',
+  'footer.privacy': 'Privacy Policy',
   'footer.disclosure': 'Affiliate disclosure',
   'footer.hello': 'Write anytime. We read every note.',
   'footer.blurb':
@@ -178,31 +180,31 @@ export const en = {
     'Reviews and guides carry a date. The latest review is from {date}. If something is stale, it is marked, not quietly kept.',
   'about.howWeEarn': 'How we make money',
   'about.howWeEarnBody':
-    'Infovinci does not currently earn affiliate commissions. Links go to the product or provider page. If that changes, this page and a disclosure will say so before any paid link goes live.',
+    'Infovinci may earn a commission when you buy through a marked affiliate link. Commissions never change the price you pay and never change a verdict — a provider does not move up a table because it pays more. The full policy is on the affiliate disclosure page.',
   'about.independence': 'Editorial independence',
   'about.independenceBody':
     'Scores follow the written review, not a sales pitch. A product ranks because of what the review found, not because of a commercial relationship.',
   'about.covered': 'What we cover',
   'about.moreSoon': 'More categories go live after hands-on testing.',
 
-  'disclosure.title': 'How links work',
+  'disclosure.title': 'Affiliate disclosure',
   'disclosure.lead':
-    'Infovinci does not currently take affiliate commissions. This page will change if that becomes true.',
-  'disclosure.how': 'Where the links go',
+    'Some links on Infovinci go to merchants who pay us a commission. This page explains which links those are, what it costs you, and how it affects what we recommend.',
+  'disclosure.how': 'Which links earn a commission',
   'disclosure.howBody':
-    'Check price and Visit open the product or merchant page. They are ordinary outbound links.',
+    'When a link is an affiliate link it is marked rel="sponsored" in the page source, and the article that carries it shows a disclosure before the link. A link that is not marked earns us nothing.',
   'disclosure.what': 'What that means for you',
   'disclosure.whatBody':
-    'You pay the provider directly. Infovinci does not add a fee, and it does not currently receive a commission from those clicks.',
+    'You pay the merchant’s price, not a marked-up one. The commission comes out of their margin, and it is the same rate whether you buy through our link or find the product yourself.',
   'disclosure.ranking': 'How ranking works',
   'disclosure.rankingBody':
-    'Reviews are scored from the written pros, cons, and test method. Price tables, where they exist, are sorted from verified rates.',
-  'disclosure.links': 'If this changes',
+    'Reviews are scored from the written pros, cons, and test method. A provider does not move up a table because it pays more. Where two products are close, the cheaper or better-documented one wins, whatever the commission.',
+  'disclosure.links': 'Programs we take part in',
   'disclosure.linksBody':
-    'If Infovinci joins an affiliate program, paid links will be marked, and a disclosure will appear on pages that carry them.',
+    'Infovinci joins affiliate programs case by case. A provider appears in a table because we tested it, not because it has a program — several providers we cover pay nothing at all.',
   'disclosure.summary': 'In one sentence',
   'disclosure.summaryBody':
-    'Today the links are plain provider pages, and Infovinci does not earn a commission from them.',
+    'Affiliate links are marked, they never change your price, and they never change the verdict.',
 
   'state.loading': 'Loading…',
   'state.loadingPrices': 'Loading verified prices',

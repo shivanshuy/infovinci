@@ -18,8 +18,6 @@ import { REVIEW_CATEGORIES } from './data/reviewCategories'
 import { MONEY_PAGES } from './data/moneyPages'
 import { staticPostsWithIds } from './blog/posts'
 import { CONTENT_PAGES } from './content/load'
-import { hasAffiliatePrograms } from './data/providers'
-import { hasOfferPrograms } from './content/offers'
 import { DEFAULT_LOCALE, LOCALE_CODES, type LocaleCode } from './i18n/locales'
 
 export type RouteEntry = {
@@ -43,12 +41,17 @@ export function baseRoutes(): RouteEntry[] {
     { path: '/reviews', changefreq: 'daily', priority: '0.9', lastmod: today },
     { path: '/posts', changefreq: 'weekly', priority: '0.8', lastmod: today },
     { path: '/about', changefreq: 'monthly', priority: '0.4' },
+    /*
+     * Compliance pages are always in the sitemap, whether or not an affiliate
+     * program is joined yet. An affiliate network checks these before it
+     * approves an application, and a page that is hidden from search reads as a
+     * page that does not exist. The wording inside adjusts to the truth; the
+     * URL does not appear and disappear.
+     */
+    { path: '/disclosure', changefreq: 'yearly', priority: '0.3' },
+    { path: '/contact', changefreq: 'yearly', priority: '0.3' },
+    { path: '/privacy-policy', changefreq: 'yearly', priority: '0.3' },
   ]
-
-  // The disclosure page only exists once there is something to disclose.
-  if (hasAffiliatePrograms() || hasOfferPrograms()) {
-    entries.push({ path: '/disclosure', changefreq: 'yearly', priority: '0.3' })
-  }
 
   // Review category hubs. A category goes live as soon as it has a review.
   for (const cat of REVIEW_CATEGORIES) {
