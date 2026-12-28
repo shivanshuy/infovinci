@@ -1032,15 +1032,11 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   /*
-   * The only divider in the footer.
-   *
-   * `__copy` used to carry its own border-top as well, which put two hairlines
-   * 21px apart with nothing between them — they read as a mistake rather than a
-   * rule. The separator belongs here, between the content and the copyright
-   * line, and `__copy` no longer draws one.
+   * No border here any more. The separator is `FooterDivider` — a hairline with
+   * small drawings threaded on it — which is a sibling of this block rather than
+   * a border on it, so it can draw the badges above and below the line.
    */
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--footer-rule);
+  padding-bottom: 0;
 }
 
 @media (min-width: 860px) {
@@ -1296,22 +1292,67 @@
   outline-offset: 3px;
 }
 
+/*
+ * The divider: a hairline with badges threaded on it.
+ *
+ * The line is a single pseudo-element spanning the row, sitting behind the
+ * discs, so it reads as one continuous rule that the drawings sit on — the way
+ * a cable runs behind the objects on a shelf. Drawing the line inside each SVG
+ * would have produced visible joins at every gap.
+ *
+ * `align-items: center` keeps the discs on the line's axis whatever their
+ * individual heights.
+ */
+.footer-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.9rem, 3.5vw, 2.6rem);
+  /* The badges are 26–34px tall; this padding is the whole of the divider's
+     height, so it is kept tight to stay near the hairline's old footprint. */
+  padding: 0.5rem 0;
+}
+
+.footer-divider::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--footer-rule);
+  /* Behind the discs, so the line appears to pass under them. */
+  z-index: 0;
+}
+
+.footer-badge {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: clamp(26px, 4vw, 34px);
+  height: auto;
+  flex: 0 0 auto;
+  /* The sky disc covers the line where it passes behind the badge. */
+  background: var(--accent);
+  border-radius: 50%;
+}
+
 .landing-footer__copy {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.4rem 1rem;
-  margin-top: 1.25rem;
-  padding: 0 0 0.75rem;
+  margin-top: 0;
+  padding: 0.35rem 0 0.75rem;
   font-family: var(--mono);
   font-size: 0.75rem;
   letter-spacing: 0.03em;
   color: var(--footer-ink-faint);
   /*
-   * No border here. `__main` above already draws the separator; a second one
-   * 21px below it read as a pair of stray rules. The spacing does the
-   * separating now.
+   * No border here. The separator is `FooterDivider` above; a second hairline
+   * would put two rules 21px apart with nothing between them.
    */
   background: transparent;
 }

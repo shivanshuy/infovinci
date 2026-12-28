@@ -14,6 +14,7 @@ import {
   providerScene,
 } from '../ui/playful'
 import { useI18n } from '../i18n/I18nProvider'
+import { FooterDivider } from '../ui/FooterDivider'
 import { lastReviewed, populatedCategories, reviewsByScore } from '../data/reviews'
 import { staticPostsWithIds } from '../blog/posts'
 import { GUIDE_CATEGORY_BY_SLUG, categoryForGuide } from '../data/guideCategories'
@@ -297,6 +298,13 @@ export function SiteFooter() {
             </div>
           </div>
         </div>
+
+        {/*
+          The divider is a row of small drawings threaded on a hairline, not a
+          plain rule. It sits exactly where the border-bottom used to, so the
+          footer's height and rhythm are unchanged.
+        */}
+        <FooterDivider />
 
         <div className="landing-footer__copy">
           <span>© {new Date().getFullYear()} Infovinci</span>
