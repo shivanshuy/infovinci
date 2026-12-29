@@ -380,7 +380,29 @@ export function AboutScene({ className = '' }: { className?: string }) {
   )
 }
 
+/** Publishing: an article page with a link chain and a coin. */
+export function PublishingScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="An article page with a link and a coin">
+      <Halo r={42} />
+      <rect x="18" y="16" width="50" height="66" rx="4" fill={PLAY.white} {...stroke(2.6)} />
+      <rect x="25" y="24" width="36" height="14" rx="2" fill={PLAY.sky} {...stroke(2)} />
+      <path d="M25 46h34M25 53h26M25 60h18" fill="none" {...stroke(2)} />
+      <rect x="25" y="67" width="22" height="8" rx="3" fill={PLAY.orange} {...stroke(1.8)} />
+      <circle cx="70" cy="66" r="15" fill={PLAY.orange} {...stroke(2.6)} />
+      <circle cx="70" cy="66" r="9.5" fill="none" stroke={PLAY.white} strokeWidth="1.4" />
+      <path d="M70 61v10M67 63.5h5M67 68.5h5" fill="none" stroke={PLAY.white} strokeWidth="1.4" strokeLinecap="round" />
+      <path
+        d="M80 20l1.4 3.1 3.1 1.4-3.1 1.4L80 29l-1.4-3.1-3.1-1.4 3.1-1.4Z"
+        fill={PLAY.butter}
+        {...stroke(1.6)}
+      />
+    </svg>
+  )
+}
+
 export function guideScene(category: string | null | undefined) {
+  if (category === 'publishing') return PublishingScene
   if (category === 'training') return TrainingScene
   if (category === 'inference') return InferenceScene
   if (category === 'agents') return AgentsScene

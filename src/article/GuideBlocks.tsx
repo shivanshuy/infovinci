@@ -1,4 +1,4 @@
-import type { GuideBlock } from '../content/types'
+import type { GuideBlock, GuideText } from '../content/types'
 import {
   KeywordToOutline,
   MeasureLoop,
@@ -13,6 +13,11 @@ import {
   PriceBars,
   ReasoningDial,
 } from './ai-models/DeepSeekFigures'
+import {
+  AffiliateFlow,
+  CommissionFunnel,
+  TenMinutePlan,
+} from './affiliate/AffiliateFigures'
 
 /**
  * Renders the structured blocks a content guide can carry.
@@ -47,6 +52,22 @@ const FIGURES: Record<string, (props: { caption?: string }) => React.ReactElemen
   'reasoning-dial': ReasoningDial,
   'price-bars': PriceBars,
   'cost-per-task': CostPerTask,
+  'ten-minute-plan': TenMinutePlan,
+  'affiliate-flow': AffiliateFlow,
+  'commission-funnel': CommissionFunnel,
+}
+
+function InlineText({ text }: { text: GuideText }) {
+  if (typeof text === 'string') return text
+  return text.map((part, i) =>
+    typeof part === 'string' ? (
+      part
+    ) : (
+      <a key={i} className="guide-link" href={part.href} target="_blank" rel="noopener noreferrer">
+        {part.text}
+      </a>
+    ),
+  )
 }
 
 export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
@@ -62,7 +83,11 @@ export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
             )
 
           case 'p':
-            return <p key={i}>{block.text}</p>
+            return (
+              <p key={i}>
+                <InlineText text={block.text} />
+              </p>
+            )
 
           case 'figure': {
             const Drawing = FIGURES[block.name]
@@ -110,7 +135,9 @@ export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
             return (
               <List key={i} className="guide-list">
                 {block.items.map((item, j) => (
-                  <li key={j}>{item}</li>
+                  <li key={j}>
+                    <InlineText text={item} />
+                  </li>
                 ))}
               </List>
             )

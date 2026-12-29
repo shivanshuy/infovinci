@@ -109,9 +109,9 @@ export type GuideSection = {
  * content file cannot smuggle in markup that bypasses the site's typography.
  */
 export type GuideBlock =  /** A paragraph. `text` may contain inline `<strong>`/`<code>` via `html`. */
-  | { kind: 'p'; text: string }
+  | { kind: 'p'; text: GuideText }
   /** A bullet or numbered list. */
-  | { kind: 'list'; ordered?: boolean; items: string[] }
+  | { kind: 'list'; ordered?: boolean; items: GuideText[] }
   /** A table with a header row. `rows` cells align with `head`. */
   | { kind: 'table'; head: string[]; rows: GuideCell[][] }
   /** A sub-heading inside the section. */
@@ -168,6 +168,13 @@ export type GuideBlock =  /** A paragraph. `text` may contain inline `<strong>`/
  * at other people's sites, so `LocaleLink` and its locale prefix do not apply.
  */
 export type GuideCell = string | { text: string; href: string }
+
+/** Paragraph or list text: a plain string, or a run of text and links. */
+export type GuideText = string | GuideCell[]
+
+export function guideTextPlain(text: GuideText): string {
+  return typeof text === 'string' ? text : text.map(cellText).join('')
+}
 
 /** The visible text of a cell, whether or not it links. */
 export function cellText(cell: GuideCell): string {

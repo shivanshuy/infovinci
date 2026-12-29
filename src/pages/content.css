@@ -628,6 +628,13 @@ ol.guide-list {
   list-style: decimal;
 }
 
+.guide-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+}
+
 .guide-note {
   margin: 0.9rem 0 1rem;
   padding: 0.7rem 0.85rem;

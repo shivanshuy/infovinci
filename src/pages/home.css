@@ -1042,6 +1042,10 @@
   background: color-mix(in srgb, #ee701e 12%, var(--bg));
 }
 
+.play-guide__art--publishing {
+  background: color-mix(in srgb, #afdff9 28%, var(--bg));
+}
+
 .play-art--guide {
   width: 7.2rem;
   height: 7.2rem;

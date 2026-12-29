@@ -15,6 +15,7 @@ export type GuideCategoryId =
   | 'agents'
   | 'infrastructure'
   | 'foundations'
+  | 'publishing'
 
 export type GuideCategory = {
   id: GuideCategoryId
@@ -56,6 +57,12 @@ export const GUIDE_CATEGORIES: GuideCategory[] = [
     label: 'Foundations',
     blurb: 'Transformers, CUDA, and the theory that the rest builds on.',
     order: 5,
+  },
+  {
+    id: 'publishing',
+    label: 'Publishing',
+    blurb: 'Growing and monetising a content website.',
+    order: 6,
   },
 ]
 
