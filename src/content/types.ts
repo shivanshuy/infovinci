@@ -106,8 +106,7 @@ export type GuideSection = {
  * maps to a semantic element the stylesheet already knows how to lay out, and a
  * content file cannot smuggle in markup that bypasses the site's typography.
  */
-export type GuideBlock =
-  /** A paragraph. `text` may contain inline `<strong>`/`<code>` via `html`. */
+export type GuideBlock =  /** A paragraph. `text` may contain inline `<strong>`/`<code>` via `html`. */
   | { kind: 'p'; text: string }
   /** A bullet or numbered list. */
   | { kind: 'list'; ordered?: boolean; items: string[] }
@@ -138,8 +137,21 @@ export type GuideBlock =
    * would cut the top and bottom off a close-up — which is where the detail
    * being shown actually lives — so a portrait photo is capped in width and
    * centred instead, keeping its own proportions.
+   *
+   * `screenshot` is for a capture of a user interface. It keeps its own
+   * proportions and is never scaled above its native width: a 3:2 crop would
+   * slice the edges off a UI, and upscaling a 794px-wide capture to fill a
+   * 1134px column turns crisp text into mush. The two rules that make a
+   * photograph look composed are exactly the two that ruin a screenshot.
    */
-  | { kind: 'photo'; src: string; alt: string; caption?: string; narrow?: boolean }
+  | {
+      kind: 'photo'
+      src: string
+      alt: string
+      caption?: string
+      narrow?: boolean
+      screenshot?: boolean
+    }
 
 /**
  * A table cell: either plain text, or text that links somewhere.

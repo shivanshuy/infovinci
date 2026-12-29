@@ -117,6 +117,7 @@ const review: ContentReview = {
           alt: 'Cursor settings showing the Models list, with Grok 4.7, Claude Opus 5.6, Claude Sonnet 5.6, Gemini Neon and DeepSeek V4.1 Flash 1017 all switched on',
           caption:
             'My Cursor model list. DeepSeek is switched on alongside the others rather than replacing them — which is the honest version of “I switched”: I changed my default, not my options.',
+          screenshot: true,
         },
       ],
     },

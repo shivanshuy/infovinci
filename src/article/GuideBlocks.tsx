@@ -84,7 +84,12 @@ export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
              * detail.
              */
             return (
-              <figure key={i} className={`guide-photo${block.narrow ? ' guide-photo--narrow' : ''}`}>
+              <figure
+                key={i}
+                className={`guide-photo${block.narrow ? ' guide-photo--narrow' : ''}${
+                  block.screenshot ? ' guide-photo--screenshot' : ''
+                }`}
+              >
                 <img src={block.src} alt={block.alt} loading="lazy" decoding="async" />
                 {block.caption ? <figcaption>{block.caption}</figcaption> : null}
               </figure>

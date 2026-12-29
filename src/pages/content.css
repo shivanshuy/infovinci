@@ -714,6 +714,36 @@ ol.guide-list {
   object-fit: contain;
 }
 
+/*
+ * A screenshot keeps its own proportions and its native size.
+ *
+ * The default photo treatment is a 3:2 `cover` crop that fills the column.
+ * Both halves of that are wrong for a capture of a UI: `cover` slices the edges
+ * off a window, and filling a 1134px column from a 794px capture upscales it by
+ * 1.43x, which is where the soft, stretched look comes from. Here the image is
+ * allowed its own ratio, `contain` so nothing is cropped, and capped at its
+ * native width so it is never enlarged past 1:1.
+ */
+.guide-photo--screenshot {
+  max-width: 794px;
+}
+
+.guide-photo--screenshot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: var(--bg);
+}
+
+@media (max-width: 860px) {
+  /* On a narrow screen the capture would be illegible at full column width, so
+     it keeps its proportions and the reader can open it full size. */
+  .guide-photo--screenshot {
+    max-width: 100%;
+  }
+}
+
 .guide-photo figcaption {
   margin-top: 0.55rem;
   padding-top: 0.5rem;
