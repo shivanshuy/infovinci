@@ -278,7 +278,9 @@ export const de: Messages = {
   'review.pricing': 'Aktuelle Preise',
   'review.verdict': 'Fazit',
   'review.verdictBody':
-    'Wir bewerten {name} mit {score} von 5. Die Vor- und Nachteile oben bestimmen die Note — nichts anderes.',
+    'Wir bewerten {name} insgesamt mit {score} von 5. Das ist nicht der einfache Durchschnitt der vier Teilnoten ({average}), den man aus der Tabelle oben selbst ausrechnen kann; die Gesamtnote gewichtet Verarbeitung und Alltagstauglichkeit höher als der Durchschnitt, weil das die Dinge sind, mit denen man täglich lebt. Beide Zahlen beruhen auf denselben Vor- und Nachteilen.',
+  'review.verdictBodyEven':
+    'Wir bewerten {name} insgesamt mit {score} von 5, und das ist genau der einfache Durchschnitt der vier Teilnoten oben. Zwischen beiden Zahlen wird nichts gewichtet oder angepasst — die Kategorien und die Gesamtnote sind dasselbe Urteil, zweimal ausgedrückt.',
   'review.moreIn': 'Weitere {label}',
   'review.otherReviews': 'Weitere Tests',
   'home.use.cheapest': 'Niedrigster Stundenpreis',

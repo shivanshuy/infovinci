@@ -35,6 +35,7 @@ import {
   REVIEWS_BY_SLUG,
   REVIEW_USE_CASES_BY_ID,
   activeUseCases,
+  averageSubScore,
   lastReviewed,
   populatedCategories,
   reviewsByScore,
@@ -628,7 +629,7 @@ export function ReviewPage() {
           <div className="landing__feed">
             <HeroBlock
               eyebrow={`${meta.kicker} · ${t('review.reviewedOn', { date: review.reviewedOn })}`}
-              title={review.subject}
+              title={review.headline ?? review.subject}
               verdict={review.summary}
             />
 
@@ -637,25 +638,11 @@ export function ReviewPage() {
             <OfferBox offerId={review.offerId ?? review.providerSlug} placement="review-page" />
 
             {/*
-              The long-form body, when a review has one. The GPU-cloud reviews
-              predate this and skip it; a product review with photographs needs
-              somewhere to put them between the verdict and the spec table.
+              The specification table sits here, once, near the top — a reader
+              deciding whether a product is worth reading about wants the numbers
+              before the prose. It used to be duplicated at the bottom as well,
+              which put "At a glance" on the page twice.
             */}
-            {review.sections?.length ? (
-              <div className="panel panel--article">
-                {review.sections.map((section, index) => (
-                  <section key={section.heading} id={sectionId(section.heading, index)}>
-                    <h2 className="engage-section-title">{section.heading}</h2>
-                    {section.blocks?.length ? (
-                      <GuideBlocks blocks={section.blocks} />
-                    ) : (
-                      <p>{section.body}</p>
-                    )}
-                  </section>
-                ))}
-              </div>
-            ) : null}
-
             {(review.specs?.length || provider) && (
               <>
                 <SectionTitle>{t('review.specs')}</SectionTitle>
@@ -678,6 +665,26 @@ export function ReviewPage() {
               </>
             )}
 
+            {/*
+              The long-form body, when a review has one. The GPU-cloud reviews
+              predate this and skip it; a product review with photographs needs
+              somewhere to put them between the spec table and the verdict.
+            */}
+            {review.sections?.length ? (
+              <div className="panel panel--article">
+                {review.sections.map((section, index) => (
+                  <section key={section.heading} id={sectionId(section.heading, index)}>
+                    <h2 className="engage-section-title">{section.heading}</h2>
+                    {section.blocks?.length ? (
+                      <GuideBlocks blocks={section.blocks} />
+                    ) : (
+                      <p>{section.body}</p>
+                    )}
+                  </section>
+                ))}
+              </div>
+            ) : null}
+
             {provider && (
               <>
                 <SectionTitle>{t('review.pricing')}</SectionTitle>
@@ -685,12 +692,24 @@ export function ReviewPage() {
               </>
             )}
 
+            {/*
+              The verdict has two wordings. The long one explains why the
+              headline differs from the sub-score average; it is wrong when the
+              two coincide, which happens on Vast.ai (3.5 and 3.5) and would
+              read as "3.5, which is not the average of the sub-scores (3.5)".
+            */}
             <Callout label={t('review.verdict')}>
               <p>
-                {t('review.verdictBody', {
-                  name: review.subject,
-                  score: review.score.toFixed(1),
-                })}
+                {t(
+                  Math.abs(review.score - averageSubScore(review)) < 0.05
+                    ? 'review.verdictBodyEven'
+                    : 'review.verdictBody',
+                  {
+                    name: review.subject,
+                    score: review.score.toFixed(1),
+                    average: averageSubScore(review).toFixed(1),
+                  },
+                )}
               </p>
             </Callout>
 

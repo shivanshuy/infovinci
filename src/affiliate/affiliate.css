@@ -306,22 +306,110 @@
   margin-top: 0;
 }
 
+/*
+ * Specification table.
+ *
+ * This was a two-column `dl` with 0.2rem gaps and 12px type, which rendered as
+ * a loose list of label/value pairs — legible, but it did not read as a table,
+ * and a spec table is the one place a reader scans rather than reads.
+ *
+ * Now: real rows with a rule between them, alternating tint on the label
+ * column, and the label in the mono face so it reads as a key. The pair wrapper
+ * keeps `display: contents` from the grid so the `dt`/`dd` remain a valid
+ * description list while laying out as table cells.
+ */
 .aff-specs {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.2rem 0.6rem;
-  margin: 0 0 0.6rem;
-  font-size: 0.75rem;
+  grid-template-columns: minmax(9rem, 0.8fr) minmax(0, 1.2fr);
+  /* Capped to the prose measure. Left to fill the feed it stretched to 1175px
+     for two columns of short values, which read as a stretched layout rather
+     than a table, and put the table edge 470px past the paragraphs below it. */
+  max-width: 44rem;
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg);
+  font-size: 0.875rem;
+}
+
+.aff-specs__pair {
+  display: contents;
 }
 
 .aff-specs dt {
+  padding: 0.6rem 0.85rem;
+  border-top: 1px solid var(--border);
+  background: var(--panel-bg);
   color: var(--muted);
-  font-weight: 500;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  /* Vertically centred against the value beside it, which may wrap to two
+     lines on a phone. */
+  display: flex;
+  align-items: center;
 }
 
 .aff-specs dd {
   margin: 0;
+  padding: 0.6rem 0.85rem;
+  border-top: 1px solid var(--border);
   color: var(--fg);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/*
+ * Every row carries a top rule except the first. `:first-of-type` cannot do this
+ * job: each `dt` is the first `dt` inside its own `__pair` wrapper, so the
+ * selector matches all eleven of them and the rules vanish. `nth-child` on the
+ * wrapper is the reliable form.
+ */
+.aff-specs__pair:first-child dt,
+.aff-specs__pair:first-child dd {
+  border-top: 0;
+}
+
+/* The last row's bottom edge is the container's own border. */
+.aff-specs__pair:last-child dt,
+.aff-specs__pair:last-child dd {
+  border-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .aff-specs {
+    /* On a narrow phone the two columns squeeze the value to a few characters
+       per line, so the label sits above its value instead. The pair keeps its
+       top rule from `.aff-specs dt`, which now separates rows rather than
+       columns. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aff-specs dt {
+    border-bottom: 0;
+    padding-bottom: 0.1rem;
+  }
+
+  .aff-specs dd {
+    border-top: 0;
+    padding-top: 0.1rem;
+  }
+}
+
+/* —— Review body measure ——
+ * `.panel.panel--article` in style.css removes `.panel`'s 48rem cap so a guide
+ * can use its full column. A guide's column is a narrow grid track; a review's
+ * `.landing__feed` is not, so the same override let body copy run to 1134px —
+ * about 130 characters per line, and four times the width of the spec table
+ * sitting directly above it. Capping the panel to the same 44rem the table and
+ * the verdict use puts the whole article on one measure.
+ */
+.landing__feed > .panel--article {
+  max-width: 44rem;
 }
 
 /* —— Breadcrumbs —— */

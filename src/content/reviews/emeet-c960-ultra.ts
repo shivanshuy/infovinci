@@ -17,6 +17,7 @@ const review: ContentReview = {
   slug: 'emeet-c960-ultra',
   category: 'webcams',
   subject: 'EMEET C960 Ultra',
+  headline: 'EMEET C960 Ultra Review: A Beautiful 4K Webcam with a Privacy Shutter',
   score: 4.5,
   reviewedOn: '2026-12-29',
   testedHours: null,
@@ -80,8 +81,8 @@ const review: ContentReview = {
 
   sections: [
     {
-      heading: 'EMEET C960 Ultra at a glance',
-      body: 'The headline numbers: 4K at 30 FPS, 1080p at 60 FPS, a 1/1.5-inch Sony sensor, and a physical shutter. Everything below is what those numbers mean at a desk.',
+      heading: 'What this review covers',
+      body: 'The headline numbers are in the table above. Everything below is what those numbers mean at a desk.',
       blocks: [
         {
           kind: 'p',
@@ -92,26 +93,9 @@ const review: ContentReview = {
           text: 'It is a webcam that looks as good on your desk as its specifications suggest it should perform. Here is what that means in practice.',
         },
         {
-          kind: 'table',
-          head: ['Feature', 'Specification'],
-          rows: [
-            ['Video resolution', '4K UHD at 30 FPS'],
-            ['Full HD recording', '1080p at 60 FPS'],
-            ['Sensor', '1/1.5-inch Sony CMOS'],
-            ['Autofocus', 'Phase detection (PDAF)'],
-            ['Field of view', '73°'],
-            ['Microphones', 'Dual built-in microphones'],
-            ['Privacy shutter', 'Physical rotating shutter'],
-            ['Connectivity', 'USB-C'],
-            ['Mounting', 'Monitor clip and tripod'],
-            ['Software', 'EMEET STUDIO'],
-            ['Compatibility', 'Windows and macOS'],
-          ],
-        },
-        {
           kind: 'note',
-          title: 'Where these figures come from',
-          text: 'The specification rows above are EMEET’s own published figures, not measurements I took. I have no lab to time a sensor against, and repeating a manufacturer’s number as if I had verified it would make the rest of this review less trustworthy, not more.',
+          title: 'Where the figures come from',
+          text: 'The specification table above is EMEET’s own published data, not measurements I took. I have no lab to time a sensor against, and repeating a manufacturer’s number as if I had verified it would make the rest of this review less trustworthy, not more.',
         },
       ],
     },
@@ -239,6 +223,30 @@ const review: ContentReview = {
       ],
     },
     {
+      heading: 'EMEET C960 Ultra price in India',
+      body: 'What I actually paid, and where. Prices move, so the figure is dated rather than presented as the current rate.',
+      blocks: [
+        {
+          kind: 'table',
+          head: ['Detail', 'Value'],
+          rows: [
+            ['Price paid', '₹9,539.00'],
+            ['Retailer', 'Amazon India'],
+            ['Order placed', '24 December 2026'],
+          ],
+        },
+        {
+          kind: 'p',
+          text: 'That is the full amount charged, including any tax Amazon collected at checkout. I have not added shipping, a warranty extension, or an accessory to it, so the figure is the camera and nothing else.',
+        },
+        {
+          kind: 'note',
+          title: 'Check the price before you buy',
+          text: 'Electronics pricing on Amazon India moves with sales, coupons, and seller stock, so ₹9,539 is what I paid in late December 2026, not a promise about today. Open the current listing before you decide.',
+        },
+      ],
+    },
+    {
       heading: 'Pros and cons',
       body: 'What works, and what does not.',
       blocks: [
@@ -289,15 +297,15 @@ const review: ContentReview = {
       blocks: [
         {
           kind: 'p',
-          text: 'I am very happy with my purchase so far. What I appreciate most is the combination of elegant design, practical privacy features, and capable camera hardware.',
+          text: 'I’m very happy with my initial purchase of the EMEET SmartCam C960 Ultra. Its elegant design and physical privacy shutter stand out to me, while its 4K resolution and autofocus make it an attractive option for work and content creation.',
         },
         {
           kind: 'p',
-          text: 'The physical shutter is a feature I would love to see on more webcams. Along with the C960 Ultra’s premium appearance, it makes the device a particularly welcome addition to my workspace.',
+          text: 'The shutter is a feature I would love to see on more webcams. Along with the C960 Ultra’s premium appearance, it makes the device a particularly welcome addition to my workspace.',
         },
         {
           kind: 'p',
-          text: 'If you are looking for a 4K webcam that combines functionality with thoughtful design, the EMEET C960 Ultra is worth considering.',
+          text: 'If you’re looking for a dedicated webcam that combines a premium appearance with practical features, the C960 Ultra is worth considering.',
         },
       ],
     },

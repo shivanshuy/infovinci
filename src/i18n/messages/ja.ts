@@ -277,7 +277,9 @@ export const ja: Messages = {
   'review.pricing': '現在の料金',
   'review.verdict': '評価',
   'review.verdictBody':
-    '{name} を 5 点中 {score} 点と評価しました。上の長所と短所がその根拠です。',
+    '{name} の総合評価は 5 点中 {score} 点です。上の表から計算できる 4 つの項目の単純平均（{average}）とは異なります。総合点では、毎日接することになる作りと使い勝手を平均より重く見ています。どちらも同じ長所と短所から導いた数字です。',
+  'review.verdictBodyEven':
+    '{name} の総合評価は 5 点中 {score} 点で、これは上の 4 項目の単純平均そのものです。2 つの数字の間に重み付けや調整はありません。項目別の表と総合点は、同じ判断を二度表したものです。',
   'review.moreIn': 'その他の {label}',
   'review.otherReviews': 'その他のレビュー',
   'home.use.cheapest': '最安の時間単価',

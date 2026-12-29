@@ -33,6 +33,15 @@ export type Review = {
   /** Display name of the thing being reviewed. */
   subject: string
   /** Overall score out of 5, in half steps. */
+  /**
+   * The page's `<h1>`, when it should differ from `subject`.
+   *
+   * `subject` is the product name and appears in breadcrumbs, cards, "Visit X",
+   * and the `itemReviewed` schema, so it has to stay short. A review headline
+   * wants the search phrase in it, and putting that in `subject` would put it in
+   * every breadcrumb too.
+   */
+  headline?: string
   score: number
   /** ISO date we last used the provider for real work. */
   reviewedOn: string

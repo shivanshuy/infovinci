@@ -284,7 +284,9 @@ export const en = {
   'review.pricing': 'Current pricing',
   'review.verdict': 'Verdict',
   'review.verdictBody':
-    'We scored {name} {score} out of 5. The pros and cons above are what moved the score — nothing else.',
+    'We scored {name} {score} out of 5 overall. That is not the plain average of the four sub-scores ({average}), which is the figure a reader can reproduce from the table above; the headline weights build quality and day-to-day use above the sub-score average, because those are what a reader lives with. Both numbers come from the same pros and cons.',
+  'review.verdictBodyEven':
+    'We scored {name} {score} out of 5 overall, which is the plain average of the four sub-scores above. Nothing is weighted or adjusted between the two — the category table and the headline figure are the same judgement expressed twice.',
   'review.moreIn': 'More {label}',
   'review.otherReviews': 'Other reviews',
   'home.use.cheapest': 'Lowest hourly rate',

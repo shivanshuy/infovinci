@@ -40,7 +40,17 @@ export type Offer = {
 export type ContentReview = SeoFields & {
   slug: string
   category: ReviewCategoryId
+  /** Short product name, used in breadcrumbs, cards, and structured data. */
   subject: string
+  /**
+   * The page's `<h1>`, when it should differ from `subject`.
+   *
+   * `subject` is the product name and appears in breadcrumbs, cards, "Visit X",
+   * and the `itemReviewed` schema, so it has to stay short. A review headline
+   * wants the search phrase in it — "EMEET C960 Ultra Review: …" — and putting
+   * that in `subject` would put it in every breadcrumb too.
+   */
+  headline?: string
   score: number
   reviewedOn: string
   author: string
