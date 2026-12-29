@@ -12,6 +12,7 @@
 
 export type ReviewCategoryId =
   | 'gpu-cloud'
+  | 'ai-models'
   | 'webcams'
   | 'browsers'
   | 'keyboards'
@@ -39,6 +40,14 @@ export const REVIEW_CATEGORIES: ReviewCategory[] = [
     unit: 'provider',
     kicker: 'Infrastructure',
     live: true,
+  },
+  {
+    id: 'ai-models',
+    label: 'AI coding models',
+    blurb: 'Coding models compared on how they behave in an editor: quality, reasoning effort, and what a session actually costs.',
+    unit: 'model',
+    kicker: 'Software',
+    live: false,
   },
   {
     id: 'webcams',

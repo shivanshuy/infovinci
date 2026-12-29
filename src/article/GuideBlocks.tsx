@@ -7,6 +7,12 @@ import {
   SeedFan,
   SerpRead,
 } from './seo/KeywordFigures'
+import {
+  CostPerTask,
+  ModelPicker,
+  PriceBars,
+  ReasoningDial,
+} from './ai-models/DeepSeekFigures'
 
 /**
  * Renders the structured blocks a content guide can carry.
@@ -37,6 +43,10 @@ const FIGURES: Record<string, (props: { caption?: string }) => React.ReactElemen
   'serp-read': SerpRead,
   'keyword-to-outline': KeywordToOutline,
   'measure-loop': MeasureLoop,
+  'model-picker': ModelPicker,
+  'reasoning-dial': ReasoningDial,
+  'price-bars': PriceBars,
+  'cost-per-task': CostPerTask,
 }
 
 export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {

@@ -731,6 +731,46 @@ export function WebcamScene({ className = '' }: { className?: string }) {
 }
 
 /**
+ * AI coding model — a model picker with one row switched on.
+ *
+ * Drawn for the DeepSeek review, but generic to the category: the thing being
+ * reviewed is a model in a list, and the only visible fact about it is that it
+ * is enabled. The orange row is the one under review.
+ */
+export function ModelSwitchScene({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 100 100"
+      role="img"
+      aria-label="A model list with one row switched on"
+    >
+      <Halo r={42} />
+      <rect x="14" y="20" width="72" height="60" rx="4" fill={PLAY.white} {...stroke()} />
+      <path d="M14 32h72" {...stroke(2.1)} />
+      <circle cx="21" cy="26" r="1.5" fill={PLAY.orange} />
+      <circle cx="26" cy="26" r="1.5" fill={PLAY.skyDeep} />
+
+      {/* Two unselected rows, then the selected one. */}
+      <rect x="21" y="39" width="58" height="9" rx="2" fill={PLAY.sky} {...stroke(1.6)} />
+      <circle cx="71" cy="43.5" r="2.6" fill={PLAY.white} {...stroke(1.4)} />
+      <rect x="21" y="52" width="58" height="9" rx="2" fill={PLAY.sky} {...stroke(1.6)} />
+      <circle cx="71" cy="56.5" r="2.6" fill={PLAY.white} {...stroke(1.4)} />
+
+      {/* The row in use. */}
+      <rect x="21" y="65" width="58" height="10" rx="2" fill={PLAY.orange} {...stroke(1.8)} />
+      <circle cx="72" cy="70" r="3" fill={PLAY.white} {...stroke(1.5)} />
+
+      <path
+        d="M84 18l1.4 3.1 3.1 1.4-3.1 1.4L84 27l-1.4-3.1-3.1-1.4 3.1-1.4Z"
+        fill={PLAY.butter}
+        {...stroke(1.6)}
+      />
+    </svg>
+  )
+}
+
+/**
  * Category → scene, for review hubs and cards that belong to a category rather
  * than to one provider. Separate from `guideScene`, which maps guide topics.
  *
@@ -740,6 +780,7 @@ export function WebcamScene({ className = '' }: { className?: string }) {
  */
 export function reviewCategoryScene(category: string | null | undefined) {
   if (category === 'webcams') return WebcamScene
+  if (category === 'ai-models') return ModelSwitchScene
   if (category === 'gpu-cloud') return InferenceScene
   return PickScene
 }

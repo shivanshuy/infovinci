@@ -278,7 +278,7 @@ export const hi: Messages = {
   'review.allShownAbove': 'इस दृश्य की सभी समीक्षाएँ ऊपर दिखाई गई हैं।',
   'page.guides.all': 'सभी गाइड',
   'review.openCategory': '{label} खोलें',
-  'review.allInCategory': 'हर {label} समीक्षा',
+  'review.allInCategory': 'सभी {label} समीक्षाएँ',
   'review.untested': 'अभी परखा नहीं गया',
   'review.specs': 'एक नज़र में',
   'review.pricing': 'मौजूदा कीमत',

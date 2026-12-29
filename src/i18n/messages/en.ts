@@ -280,7 +280,7 @@ export const en = {
   'review.allShownAbove': 'Every review in this view is shown above.',
   'page.guides.all': 'All guides',
   'review.openCategory': 'Open {label}',
-  'review.allInCategory': 'Every {label} review',
+  'review.allInCategory': 'All {label} reviews',
   'review.untested': 'Not yet tested',
   'review.specs': 'At a glance',
   'review.pricing': 'Current pricing',
