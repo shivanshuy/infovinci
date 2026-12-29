@@ -85,11 +85,17 @@ export function HeroBlock({
         )}
 
         {children}
+
+        {/*
+          The disclosure belongs inside the copy column, not after it. As a
+          sibling it was pushed to the bottom of the grid row, which the
+          illustration sets — so on a review it sat ~100px below the verdict it
+          is meant to follow, with empty space between them.
+        */}
+        {showDisclosure && <AffiliateDisclosure />}
       </div>
 
       {media}
-
-      {showDisclosure && <AffiliateDisclosure />}
     </section>
   )
 }

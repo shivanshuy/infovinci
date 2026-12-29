@@ -106,18 +106,21 @@
 /*
  * Hero with an illustration.
  *
- * Two columns on a wide viewport: copy on the left, drawing on the right, with
- * the disclosure spanning both underneath. The art column is fixed rather than
- * fractional so the headline keeps a predictable measure — a drawing that grows
- * with the window would squeeze the title instead of the other way round.
+ * Two columns on a wide viewport: copy on the left, drawing on the right. The
+ * disclosure lives inside the copy column so it follows the verdict directly —
+ * as a third grid row it was pushed below the illustration's height instead,
+ * leaving a gap of empty space above it.
+ *
+ * The art column is fixed rather than fractional so the headline keeps a
+ * predictable measure; a drawing that grew with the window would squeeze the
+ * title rather than the other way round.
  */
 .home-hero--with-art {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
     'top top'
-    'copy art'
-    'note note';
+    'copy art';
   align-items: start;
   gap: 0 1.25rem;
 }
@@ -129,11 +132,6 @@
 .home-hero--with-art .home-hero__copy {
   grid-area: copy;
   min-width: 0;
-}
-
-.home-hero--with-art .aff-note {
-  grid-area: note;
-  margin-top: 0.5rem;
 }
 
 .home-hero__art {
@@ -154,16 +152,15 @@
     grid-template-areas:
       'top'
       'copy'
-      'art'
-      'note';
+      'art';
   }
 
   .home-hero__art {
     width: 7.5rem;
-    /* Sits under the verdict, on the copy's left edge, rather than centred —
-       centred art under a left-aligned paragraph reads as a separate block. */
+    /* Sits under the copy, on its left edge, rather than centred — centred art
+       under a left-aligned paragraph reads as a separate block. */
     justify-self: start;
-    margin-top: 0.6rem;
+    margin-top: 0.75rem;
   }
 }
 

@@ -3,6 +3,13 @@
  * No new colors are introduced; both themes are supported automatically.
  */
 
+/*
+ * The disclosure spans the copy column rather than sitting in a 48rem box.
+ *
+ * It is a single sentence about the page, not a prose callout — capped at 48rem
+ * it ended 400px short of the paragraph above it, which read as an unrelated
+ * panel rather than a footnote on the review.
+ */
 .aff-note {
   margin: 0 0 1rem;
   padding: 0.6rem 0.8rem;
@@ -12,7 +19,7 @@
   color: var(--muted);
   font-size: 0.75rem;
   line-height: 1.5;
-  max-width: 48rem;
+  max-width: none;
 }
 
 /* —— Comparison table —— */
@@ -320,11 +327,10 @@
  */
 .aff-specs {
   display: grid;
-  grid-template-columns: minmax(9rem, 0.8fr) minmax(0, 1.2fr);
-  /* Capped to the prose measure. Left to fill the feed it stretched to 1175px
-     for two columns of short values, which read as a stretched layout rather
-     than a table, and put the table edge 470px past the paragraphs below it. */
-  max-width: 44rem;
+  /* The label column is fixed-ish and the value column takes the rest, so the
+     table fills the feed and long values ("Phase detection (PDAF)") never
+     squeeze into a few characters per line. */
+  grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr);
   margin: 0 0 1.25rem;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -400,16 +406,18 @@
   }
 }
 
-/* —— Review body measure ——
- * `.panel.panel--article` in style.css removes `.panel`'s 48rem cap so a guide
- * can use its full column. A guide's column is a narrow grid track; a review's
- * `.landing__feed` is not, so the same override let body copy run to 1134px —
- * about 130 characters per line, and four times the width of the spec table
- * sitting directly above it. Capping the panel to the same 44rem the table and
- * the verdict use puts the whole article on one measure.
+/*
+ * The review body uses the full feed width, matching how a guide uses its
+ * article column.
+ *
+ * This rule used to cap the panel at 44rem to match the spec table. That was
+ * the wrong end of the page to fix: it left a 470px gutter down the right of
+ * the whole article, so the review read as a narrow strip while a guide filled
+ * its column, and the tables and notes inside it were stranded against a
+ * paragraph measure they did not share.
  */
 .landing__feed > .panel--article {
-  max-width: 44rem;
+  max-width: none;
 }
 
 /* —— Breadcrumbs —— */
