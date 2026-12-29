@@ -45,6 +45,7 @@ export type Review = {
   score: number
   /** ISO date we last used the provider for real work. */
   reviewedOn: string
+  sameDayOrder?: number
   /** Hours actually spent on the platform, or `null` if we have not tested. */
   testedHours: number | null
   /** Who wrote it. A real byline is a trust signal; "Admin" is not. */
@@ -133,7 +134,10 @@ function fromContent(review: ContentReview): Review {
   }
 }
 
-export const REVIEWS: Review[] = CONTENT_REVIEWS.map(fromContent)
+export const REVIEWS: Review[] = CONTENT_REVIEWS.map(fromContent).sort(
+  (a, b) =>
+    b.reviewedOn.localeCompare(a.reviewedOn) || (b.sameDayOrder ?? 0) - (a.sameDayOrder ?? 0),
+)
 
 export const REVIEWS_BY_PROVIDER = Object.fromEntries(
   REVIEWS.filter((r) => r.providerSlug).map((r) => [r.providerSlug, r]),

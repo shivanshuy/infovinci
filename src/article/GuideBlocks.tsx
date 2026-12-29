@@ -88,9 +88,19 @@ export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
                 key={i}
                 className={`guide-photo${block.narrow ? ' guide-photo--narrow' : ''}${
                   block.screenshot ? ' guide-photo--screenshot' : ''
-                }`}
+                }${block.size ? ' guide-photo--sized' : ''}`}
               >
-                <img src={block.src} alt={block.alt} loading="lazy" decoding="async" />
+                <img
+                  src={block.src}
+                  alt={block.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width={block.size?.[0]}
+                  height={block.size?.[1]}
+                  style={
+                    block.size ? { aspectRatio: `${block.size[0]} / ${block.size[1]}` } : undefined
+                  }
+                />
                 {block.caption ? <figcaption>{block.caption}</figcaption> : null}
               </figure>
             )

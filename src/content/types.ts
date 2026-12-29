@@ -53,6 +53,8 @@ export type ContentReview = SeoFields & {
   headline?: string
   score: number
   reviewedOn: string
+  /** Breaks ties between reviews dated the same day; higher is newer. */
+  sameDayOrder?: number
   author: string
   summary: string
   nickname: string
@@ -151,6 +153,11 @@ export type GuideBlock =  /** A paragraph. `text` may contain inline `<strong>`/
       caption?: string
       narrow?: boolean
       screenshot?: boolean
+      /**
+       * Native pixel size. Reserves the photo's exact proportions, so an
+       * upright or near-square shot is shown whole without letterboxing.
+       */
+      size?: [width: number, height: number]
     }
 
 /**

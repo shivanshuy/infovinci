@@ -771,6 +771,54 @@ export function ModelSwitchScene({ className = '' }: { className?: string }) {
 }
 
 /**
+ * Earbuds — an open charging case holding a pair of hooked earbuds.
+ *
+ * The ear hooks are drawn large because they are what this category's first
+ * review is about.
+ */
+export function EarbudsScene({ className = '' }: { className?: string }) {
+  const hook = 'M38 52c-4-7-15-6-17 2s4 14 13 13'
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 100 100"
+      role="img"
+      aria-label="An open charging case holding a pair of earbuds with ear hooks"
+    >
+      <Halo r={42} />
+      {/* Lid, tilted open behind the case. */}
+      <g transform="rotate(-6 50 44)">
+        <rect x="16" y="18" width="68" height="26" rx="13" fill={PLAY.white} {...stroke(2.6)} />
+        <rect x="23" y="24" width="54" height="14" rx="7" fill={PLAY.sky} {...stroke(2)} />
+      </g>
+
+      {/* Case. */}
+      <rect x="12" y="42" width="76" height="38" rx="19" fill={PLAY.white} {...stroke(2.6)} />
+      <rect x="17" y="46" width="66" height="27" rx="13.5" fill={PLAY.sky} {...stroke(2)} />
+
+      {[false, true].map((mirror) => (
+        <g key={String(mirror)} transform={mirror ? 'translate(100 0) scale(-1 1)' : undefined}>
+          <path d={hook} fill="none" stroke={PLAY.ink} strokeWidth="5.6" strokeLinecap="round" />
+          <path d={hook} fill="none" stroke={PLAY.white} strokeWidth="3.2" strokeLinecap="round" />
+          <circle cx="38" cy="58" r="7.6" fill={PLAY.orange} {...stroke(2.6)} />
+          <path d="M34.5 55.5a4.5 4.5 0 0 1 4-1.6" fill="none" stroke={PLAY.white} strokeWidth="1.3" strokeLinecap="round" />
+        </g>
+      ))}
+
+      <circle cx="47" cy="76.5" r="1.2" fill={PLAY.skyDeep} />
+      <circle cx="50.5" cy="76.5" r="1.2" fill={PLAY.skyDeep} />
+      <circle cx="54" cy="76.5" r="1.2" fill={PLAY.orange} />
+
+      <path
+        d="M86 16l1.4 3.1 3.1 1.4-3.1 1.4L86 25l-1.4-3.1-3.1-1.4 3.1-1.4Z"
+        fill={PLAY.butter}
+        {...stroke(1.6)}
+      />
+    </svg>
+  )
+}
+
+/**
  * Category → scene, for review hubs and cards that belong to a category rather
  * than to one provider. Separate from `guideScene`, which maps guide topics.
  *
@@ -780,6 +828,7 @@ export function ModelSwitchScene({ className = '' }: { className?: string }) {
  */
 export function reviewCategoryScene(category: string | null | undefined) {
   if (category === 'webcams') return WebcamScene
+  if (category === 'earbuds') return EarbudsScene
   if (category === 'ai-models') return ModelSwitchScene
   if (category === 'gpu-cloud') return InferenceScene
   return PickScene

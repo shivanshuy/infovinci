@@ -14,6 +14,7 @@ export type ReviewCategoryId =
   | 'gpu-cloud'
   | 'ai-models'
   | 'webcams'
+  | 'earbuds'
   | 'browsers'
   | 'keyboards'
   | 'mice'
@@ -54,6 +55,14 @@ export const REVIEW_CATEGORIES: ReviewCategory[] = [
     label: 'Webcams',
     blurb: 'Resolution, sensors, and the details that decide whether a camera is pleasant to live with.',
     unit: 'webcam',
+    kicker: 'Hardware',
+    live: false,
+  },
+  {
+    id: 'earbuds',
+    label: 'Earbuds',
+    blurb: 'Fit, sound, and battery life — what matters when earbuds go everywhere with you.',
+    unit: 'pair of earbuds',
     kicker: 'Hardware',
     live: false,
   },

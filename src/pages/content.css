@@ -744,6 +744,17 @@ ol.guide-list {
   }
 }
 
+/* A photo with its native size recorded keeps that ratio, capped so an
+ * upright shot does not fill a whole screen. */
+.guide-photo--sized {
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.guide-photo--sized img {
+  object-fit: contain;
+}
+
 .guide-photo figcaption {
   margin-top: 0.55rem;
   padding-top: 0.5rem;
