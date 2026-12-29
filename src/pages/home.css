@@ -147,20 +147,24 @@
 }
 
 @media (max-width: 760px) {
+  /*
+   * The illustration is dropped rather than stacked.
+   *
+   * Beside the copy it costs no height, but once it wraps to its own row it is
+   * a 120px block between the headline and the disclosure — on a phone that is
+   * most of the first screen, spent on a drawing the reader has already
+   * understood from the title. The grid collapses to a single column here, so
+   * the copy simply takes the full width.
+   */
   .home-hero--with-art {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       'top'
-      'copy'
-      'art';
+      'copy';
   }
 
   .home-hero__art {
-    width: 7.5rem;
-    /* Sits under the copy, on its left edge, rather than centred — centred art
-       under a left-aligned paragraph reads as a separate block. */
-    justify-self: start;
-    margin-top: 0.75rem;
+    display: none;
   }
 }
 
