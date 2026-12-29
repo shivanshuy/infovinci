@@ -239,15 +239,20 @@
 .ui-review__title {
   margin: 0 0 0.2rem;
   font-family: 'Outfit', var(--sans);
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--fg);
 }
 
+/*
+ * The byline stays in the mono face at label size — it is metadata, and the
+ * post's own meta rows are set the same way. Everything a reader actually reads
+ * below it is at body scale.
+ */
 .ui-review__byline {
   margin: 0;
   font-family: var(--mono);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--muted);
   line-height: 1.5;
@@ -262,16 +267,22 @@
 
 .ui-review__scoreLabel {
   font-family: var(--mono);
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
+/*
+ * Summary at body size. This block is the first prose on a review page, sitting
+ * directly under the hero, and it was set at 13px while the article below runs
+ * at 16px — the reader stepped down a size to reach the summary of the thing
+ * they came to read, then back up for the review itself.
+ */
 .ui-review__summary {
   margin: 0 0 0.8rem;
-  font-size: 0.875rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--text);
   max-width: 44rem;
 }
@@ -284,9 +295,9 @@
 }
 
 .ui-review__subhead {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.4rem;
   font-family: var(--mono);
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -296,9 +307,9 @@
 .ui-review__pros ul,
 .ui-review__cons ul {
   margin: 0;
-  padding-left: 1rem;
-  font-size: 0.8125rem;
-  line-height: 1.5;
+  padding-left: 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
   color: var(--text);
 }
 
@@ -332,7 +343,7 @@
 }
 
 .ui-review__scoreRow dt {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
@@ -347,13 +358,13 @@
 
 .ui-review__method {
   margin-bottom: 0.8rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 .ui-review__method summary {
   cursor: pointer;
   font-family: var(--mono);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;

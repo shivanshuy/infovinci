@@ -207,10 +207,9 @@
   max-width: none;
 }
 
+/* Same reason as `mockup.css`: spacing only, type from `pages/home.css`. */
 .home-hero__verdict {
   margin: 0 0 10px;
-  font-size: 0.8125rem;
-  line-height: 1.5;
   max-width: 42rem;
 }
 
@@ -701,30 +700,22 @@
   border-radius: 8px;
 }
 
-.split-feature__title {
-  font-size: 1.0625rem;
-  letter-spacing: -0.02em;
-}
+/*
+ * The review summary block's type lives in `ui/feedback.css`.
+ *
+ * This file used to restate it at smaller sizes, and because it loads after
+ * `feedback.css` it silently won: the summary rendered at 13px, the pros and
+ * cons at 12px, and the section labels at 11px, against a 16px article below.
+ * The reader stepped down two sizes to reach the summary of the thing the page
+ * is about. Only the box measurements belong here.
+ */
 
-.split-feature__verdict,
-.ui-review__summary {
+.split-feature__verdict {
   font-size: 0.8125rem;
 }
 
-.split-feature__kicker,
-.ui-review__byline,
-.ui-review__subhead {
+.split-feature__kicker {
   font-size: 0.6875rem;
-}
-
-.ui-review__title {
-  font-size: 1.0625rem;
-  letter-spacing: -0.02em;
-}
-
-.ui-review__pros ul,
-.ui-review__cons ul {
-  font-size: 0.75rem;
 }
 
 .hero-meta {

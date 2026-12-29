@@ -269,10 +269,11 @@
   letter-spacing: -0.015em;
 }
 
+/* The verdict's type lives in `pages/home.css`; only its box spacing is set
+   here, so this file cannot pull the first paragraph of a review below the
+   article's own size. */
 .home-hero__verdict {
   margin: 0 0 9px;
-  font-size: 0.75rem; /* 12px, matching .iv-verdict */
-  line-height: 1.5;
 }
 
 .home-hero__chips {
@@ -658,7 +659,11 @@
   font-size: 0.5625rem;
 }
 
-/* —— Review blocks —— */
+/* —— Review blocks ——
+ * Box measurements only. Type sizes live in `ui/feedback.css`; restating them
+ * here at smaller values is what made the summary block read a size down from
+ * the article it summarises.
+ */
 
 .ui-review {
   padding: 12px 14px;
@@ -666,18 +671,8 @@
   border-left-width: 3px;
 }
 
-.ui-review__title {
-  font-size: 0.9375rem; /* 15px */
-}
-
-.ui-review__byline {
-  font-size: 0.5625rem; /* 9px */
-}
-
 .ui-review__summary {
   margin: 0 0 10px;
-  font-size: 0.75rem;
-  line-height: 1.5;
 }
 
 .ui-review__proscons {
@@ -687,13 +682,10 @@
 
 .ui-review__subhead {
   margin: 0 0 4px;
-  font-size: 0.53125rem;
 }
 
 .ui-review__pros ul,
 .ui-review__cons ul {
-  font-size: 0.6875rem;
-  line-height: 1.5;
   padding-left: 14px;
 }
 
@@ -708,17 +700,8 @@
   padding-top: 8px;
 }
 
-.ui-review__scoreRow dt {
-  font-size: 0.6875rem;
-}
-
 .ui-review__method {
   margin-bottom: 10px;
-  font-size: 0.6875rem;
-}
-
-.ui-review__method summary {
-  font-size: 0.5625rem;
 }
 
 .ui-review__actions {

@@ -42,7 +42,9 @@
   font-size: 0.6875rem;
 }
 
-/* The smallest labels (8–10px) get a floor of 11px on every viewport. */
+/* The smallest labels (8–10px) get a floor of 11px on every viewport. The
+   review byline is not on this list: it is set to 12px in `feedback.css`, and
+   a floor of 11px here would only pull it back down. */
 .home-picks__cta,
 .landing-widget__btn,
 .home-hero__eyebrow,
@@ -50,7 +52,6 @@
 .lang__code,
 .theme-switch__trigger,
 .theme-switch__current,
-.ui-review__byline,
 .aff-cell-score__none,
 .landing-card__date,
 .aff-calc__total em,
@@ -187,7 +188,6 @@
   .ui-review__subhead,
   .ui-review__scoreLabel,
   .ui-review__method summary,
-  .ui-review__byline,
   .ui-stars--small .ui-stars__value,
   .landing-card__cat,
   .landing-card__date,
@@ -460,7 +460,7 @@
   overflow-wrap: break-word;
 }
 
-.home-hero__verdict,
+/* The verdict stays at body size on small screens; only the spot meta shrinks. */
 .home-hero__spot-meta {
   font-size: 0.8125rem;
 }

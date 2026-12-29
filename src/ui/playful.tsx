@@ -760,6 +760,57 @@ export function ShareIcon({ id }: { id: 'copy' | 'x' | 'linkedin' }) {
   )
 }
 
+/**
+ * Webcam — a monitor-mounted camera with its shutter half-drawn.
+ *
+ * Drawn for the C960 Ultra review, but generic to the category: the shape is a
+ * monitor lip with a cylindrical camera clipped over it, which is what any
+ * webcam looks like on a desk. The shutter is the one detail worth drawing,
+ * because it is the reason this review exists.
+ */
+export function WebcamScene({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 100 100"
+      role="img"
+      aria-label="A webcam clipped to a monitor, with a sliding privacy shutter"
+    >
+      <Halo r={42} />
+      {/* Monitor: a slab with a lip, so the camera has something to sit on. */}
+      <rect x="14" y="30" width="72" height="46" rx="4" fill={PLAY.white} {...stroke()} />
+      <rect x="20" y="36" width="60" height="34" rx="2" fill={PLAY.sky} {...stroke(2.1)} />
+      <path d="M30 52h26M30 59h16" fill="none" {...stroke(1.8)} />
+      <path d="M38 76v8M62 76v8" {...stroke(2.4)} />
+      <path d="M30 84h40" {...stroke(2.4)} />
+
+      {/* The camera body, sitting over the monitor's top edge. */}
+      <g transform="rotate(-4 50 24)">
+        <rect x="30" y="13" width="40" height="20" rx="6" fill={PLAY.white} {...stroke(2.6)} />
+        {/* Lens barrel and glass. */}
+        <circle cx="50" cy="23" r="7.4" fill={PLAY.ink} {...stroke(2.4)} />
+        <circle cx="50" cy="23" r="4" fill={PLAY.skyDeep} {...stroke(1.5)} />
+        <circle cx="47.6" cy="20.6" r="1.4" fill={PLAY.white} />
+        {/* The shutter, drawn half across the lens. */}
+        <path
+          d="M50 15.6a7.4 7.4 0 0 1 0 14.8Z"
+          fill={PLAY.orange}
+          {...stroke(1.9)}
+        />
+        <path d="M56.6 23h6.2" fill="none" {...stroke(1.8)} />
+      </g>
+
+      {/* Status dot, and a small sparkle for the set's shared vocabulary. */}
+      <circle cx="35.5" cy="20.5" r="1.7" fill={PLAY.mint} />
+      <path
+        d="M82 24l1.4 3.1 3.1 1.4-3.1 1.4L82 33l-1.4-3.1-3.1-1.4 3.1-1.4Z"
+        fill={PLAY.butter}
+        {...stroke(1.6)}
+      />
+    </svg>
+  )
+}
+
 /** Provider slug → scene. Falls back to the generic pick scene. */
 export const PROVIDER_SCENES = {
   'vast-ai': VastScene,
@@ -769,4 +820,14 @@ export const PROVIDER_SCENES = {
 
 export function providerScene(slug: string) {
   return PROVIDER_SCENES[slug as keyof typeof PROVIDER_SCENES] ?? PickScene
+}
+
+/**
+ * Category → scene, for review hubs and cards that belong to a category rather
+ * than to one provider. Separate from `guideScene`, which maps guide topics.
+ */
+export function reviewCategoryScene(category: string | null | undefined) {
+  if (category === 'webcams') return WebcamScene
+  if (category === 'gpu-cloud') return InferenceScene
+  return PickScene
 }

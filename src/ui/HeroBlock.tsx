@@ -23,6 +23,19 @@ export type HeroBlockProps = {
   score?: number
   /** Primary action. Rendered as a solid accent button, right-aligned. */
   cta?: { label: string; to: string }
+  /**
+   * Action group for the title row — share and back on a review page. Sits
+   * level with the top of the headline, the way the same group does on a guide,
+   * rather than on a row of its own below the hero.
+   */
+  actions?: ReactNode
+  /**
+   * Illustration for the hero's right column. When present the hero becomes two
+   * columns on a wide viewport and the art sits beside the copy; below 760px the
+   * art drops under the verdict and shrinks, because a drawing is not worth
+   * pushing the headline down the page for.
+   */
+  media?: ReactNode
   /** Extra content between the meta row and the disclosure. */
   children?: ReactNode
   /** Hide the disclosure on pages with no affiliate links. */
@@ -36,35 +49,45 @@ export function HeroBlock({
   meta,
   score,
   cta,
+  actions,
+  media,
   children,
   showDisclosure = true,
 }: HeroBlockProps) {
   const hasMetaRow = Boolean(meta || score != null || cta)
 
   return (
-    <section className="home-hero">
-      <p className="home-hero__eyebrow">{eyebrow}</p>
-      <h1 className="home-hero__title">{title}</h1>
-      <p className="home-hero__verdict">{verdict}</p>
+    <section className={`home-hero${media ? ' home-hero--with-art' : ''}`}>
+      <div className="home-hero__toprow">
+        <p className="home-hero__eyebrow">{eyebrow}</p>
+        {actions && <div className="home-hero__tools">{actions}</div>}
+      </div>
 
-      {hasMetaRow && (
-        <div className="hero-meta">
-          {meta && <span className="hero-meta__text">{meta}</span>}
-          {score != null && (
-            <span className="hero-meta__score">
-              {score.toFixed(1)}
-              <em>/5</em>
-            </span>
-          )}
-          {cta && (
-            <LocaleLink className="aff-cta hero-meta__cta" to={cta.to}>
-              {cta.label}
-            </LocaleLink>
-          )}
-        </div>
-      )}
+      <div className="home-hero__copy">
+        <h1 className="home-hero__title">{title}</h1>
+        <p className="home-hero__verdict">{verdict}</p>
 
-      {children}
+        {hasMetaRow && (
+          <div className="hero-meta">
+            {meta && <span className="hero-meta__text">{meta}</span>}
+            {score != null && (
+              <span className="hero-meta__score">
+                {score.toFixed(1)}
+                <em>/5</em>
+              </span>
+            )}
+            {cta && (
+              <LocaleLink className="aff-cta hero-meta__cta" to={cta.to}>
+                {cta.label}
+              </LocaleLink>
+            )}
+          </div>
+        )}
+
+        {children}
+      </div>
+
+      {media}
 
       {showDisclosure && <AffiliateDisclosure />}
     </section>

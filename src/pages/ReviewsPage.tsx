@@ -7,7 +7,7 @@ import { PriceTable } from '../affiliate/PriceTable'
 import { CostCalculator } from '../affiliate/CostCalculator'
 import { AffiliateLink } from '../affiliate/AffiliateLink'
 import { FeatureBlock, PanelGroup, PanelList } from '../ui/SplitLayout'
-import { PickScene, providerScene } from '../ui/playful'
+import { PickScene, providerScene, reviewCategoryScene } from '../ui/playful'
 import { HeroBlock, FeedSearch } from '../ui/HeroBlock'
 import { CategoryFilter } from '../ui/CategoryFilter'
 import { SITE_URL } from '../seo/Seo'
@@ -46,7 +46,7 @@ import {
 import { seoFrom } from '../content/seo'
 import { sectionId } from '../content/seo'
 import { GuideBlocks } from '../article/GuideBlocks'
-import { ShareBar, OfferBox, RelatedLinks } from '../ui/Engage'
+import { ShareBar, OfferBox, RelatedLinks, BackButton } from '../ui/Engage'
 import { getPostBySlug } from '../blog/posts'
 import { PROVIDERS_BY_SLUG } from '../data/providers'
 
@@ -631,10 +631,31 @@ export function ReviewPage() {
               eyebrow={`${meta.kicker} · ${t('review.reviewedOn', { date: review.reviewedOn })}`}
               title={review.headline ?? review.subject}
               verdict={review.summary}
+              actions={
+                <>
+                  <ShareBar title={`${review.subject} review`} />
+                  <BackButton fallback="/reviews" />
+                </>
+              }
+              media={
+                /*
+                 * The category illustration. Every other surface on the site
+                 * pairs its copy with a drawing from the same set — the guide
+                 * rail, the home hero, the listing tiles — so a review with no
+                 * art read as the one page that had not been finished.
+                 */
+                (() => {
+                  const Scene = reviewCategoryScene(review.category)
+                  return (
+                    <figure className="home-hero__art">
+                      <Scene className="play-art" />
+                    </figure>
+                  )
+                })()
+              }
             />
 
-            <ReviewBlock review={review} />
-            <ShareBar title={`${review.subject} review`} />
+            <ReviewBlock review={review} showSummary={false} />
             <OfferBox offerId={review.offerId ?? review.providerSlug} placement="review-page" />
 
             {/*

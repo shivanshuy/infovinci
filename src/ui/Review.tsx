@@ -51,7 +51,18 @@ export function ScoreBadge({ score }: { score: number }) {
  * Shows the byline, the hours tested, and the method, because "we tested it" is
  * only a trust signal if the reader can see how much testing happened.
  */
-export function ReviewBlock({ review }: { review: Review }) {
+export function ReviewBlock({
+  review,
+  showSummary = true,
+}: {
+  review: Review
+  /**
+   * The hero above already prints `review.summary` as its verdict, so a review
+   * page passes `false` here rather than repeating the same sentence twice
+   * within one screen.
+   */
+  showSummary?: boolean
+}) {
   const { t } = useI18n()
   const provider = review.providerSlug
     ? PROVIDERS_BY_SLUG[review.providerSlug]
@@ -78,7 +89,7 @@ export function ReviewBlock({ review }: { review: Review }) {
         </div>
       </header>
 
-      <p className="ui-review__summary">{review.summary}</p>
+      {showSummary && <p className="ui-review__summary">{review.summary}</p>}
 
       <div className="ui-review__proscons">
         <div className="ui-review__pros">

@@ -35,12 +35,136 @@
   color: var(--fg);
 }
 
+/*
+ * Hero top row: eyebrow on the left, share/back on the right.
+ *
+ * The action group belongs on this row rather than beside the headline. Beside
+ * a three-line title it sits in the middle of the column and has no edge to
+ * align to; on the eyebrow row it lands on the header's right edge, level with
+ * the top of the block, which is where the same group sits on a guide.
+ */
+.home-hero__toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 1.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.home-hero__toprow .home-hero__eyebrow {
+  margin: 0;
+  min-width: 0;
+}
+
+.home-hero__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 0 0 auto;
+}
+
+/* The share row inside the hero is bare — the label stays, because it is what
+   identifies the three icons at a glance. */
+.home-hero__tools .engage-share {
+  margin: 0;
+}
+
+/* A wider gap before the back button than between the share icons, so the two
+   actions read as two groups rather than one run of four buttons. */
+.home-hero__tools .engage-back {
+  margin-left: 0.6rem;
+}
+
+@media (max-width: 520px) {
+  .home-hero__toprow {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  /* On a narrow phone the eyebrow and the group do not fit on one line; the
+     group drops under it, still left-aligned. */
+  .home-hero__tools {
+    width: 100%;
+  }
+}
+
+/*
+ * The hero verdict is the review's one-sentence summary, and it sits directly
+ * above a 16px article. At 14px it read as a caption to the headline rather
+ * than as the first paragraph of the review, so it is set at body size and
+ * given a measure the eye can follow.
+ */
 .home-hero__verdict {
   margin: 0 0 0.7rem;
-  font-size: 0.875rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
   color: var(--text);
   max-width: 44rem;
+}
+
+/*
+ * Hero with an illustration.
+ *
+ * Two columns on a wide viewport: copy on the left, drawing on the right, with
+ * the disclosure spanning both underneath. The art column is fixed rather than
+ * fractional so the headline keeps a predictable measure — a drawing that grows
+ * with the window would squeeze the title instead of the other way round.
+ */
+.home-hero--with-art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'top top'
+    'copy art'
+    'note note';
+  align-items: start;
+  gap: 0 1.25rem;
+}
+
+.home-hero--with-art .home-hero__toprow {
+  grid-area: top;
+}
+
+.home-hero--with-art .home-hero__copy {
+  grid-area: copy;
+  min-width: 0;
+}
+
+.home-hero--with-art .aff-note {
+  grid-area: note;
+  margin-top: 0.5rem;
+}
+
+.home-hero__art {
+  grid-area: art;
+  margin: 0;
+  width: 11.5rem;
+  flex: 0 0 auto;
+}
+
+.home-hero__art .play-art {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 760px) {
+  .home-hero--with-art {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'top'
+      'copy'
+      'art'
+      'note';
+  }
+
+  .home-hero__art {
+    width: 7.5rem;
+    /* Sits under the verdict, on the copy's left edge, rather than centred —
+       centred art under a left-aligned paragraph reads as a separate block. */
+    justify-self: start;
+    margin-top: 0.6rem;
+  }
 }
 
 .home-hero__verdict b {
