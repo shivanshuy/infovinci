@@ -43,6 +43,8 @@ import {
   type ReviewUseCaseId,
 } from '../data/reviews'
 import { seoFrom } from '../content/seo'
+import { sectionId } from '../content/seo'
+import { GuideBlocks } from '../article/GuideBlocks'
 import { ShareBar, OfferBox, RelatedLinks } from '../ui/Engage'
 import { getPostBySlug } from '../blog/posts'
 import { PROVIDERS_BY_SLUG } from '../data/providers'
@@ -576,6 +578,7 @@ export function ReviewPage() {
         title={seo.title}
         description={seo.description}
         image={seo.image}
+        keywords={review.seoKeywords}
         path={`/review/${review.slug}`}
         type="article"
         publishedTime={review.reviewedOn}
@@ -632,6 +635,26 @@ export function ReviewPage() {
             <ReviewBlock review={review} />
             <ShareBar title={`${review.subject} review`} />
             <OfferBox offerId={review.offerId ?? review.providerSlug} placement="review-page" />
+
+            {/*
+              The long-form body, when a review has one. The GPU-cloud reviews
+              predate this and skip it; a product review with photographs needs
+              somewhere to put them between the verdict and the spec table.
+            */}
+            {review.sections?.length ? (
+              <div className="panel panel--article">
+                {review.sections.map((section, index) => (
+                  <section key={section.heading} id={sectionId(section.heading, index)}>
+                    <h2 className="engage-section-title">{section.heading}</h2>
+                    {section.blocks?.length ? (
+                      <GuideBlocks blocks={section.blocks} />
+                    ) : (
+                      <p>{section.body}</p>
+                    )}
+                  </section>
+                ))}
+              </div>
+            ) : null}
 
             {(review.specs?.length || provider) && (
               <>

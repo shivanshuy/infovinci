@@ -12,6 +12,7 @@
 
 export type ReviewCategoryId =
   | 'gpu-cloud'
+  | 'webcams'
   | 'browsers'
   | 'keyboards'
   | 'mice'
@@ -38,6 +39,14 @@ export const REVIEW_CATEGORIES: ReviewCategory[] = [
     unit: 'provider',
     kicker: 'Infrastructure',
     live: true,
+  },
+  {
+    id: 'webcams',
+    label: 'Webcams',
+    blurb: 'Resolution, sensors, and the details that decide whether a camera is pleasant to live with.',
+    unit: 'webcam',
+    kicker: 'Hardware',
+    live: false,
   },
   {
     id: 'browsers',

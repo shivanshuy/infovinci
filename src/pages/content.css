@@ -665,6 +665,75 @@ ol.guide-list {
 }
 
 /*
+ * A photograph in a guide or review.
+ *
+ * `aspect-ratio` reserves the box before the file arrives, so a photo dropping
+ * into the middle of an article does not shove the text below it down the page.
+ * 3:2 is the shape most cameras produce, and `object-fit: cover` crops rather
+ * than distorting if a file differs. The caption is set like a figure caption so
+ * photos and drawings read as the same family of evidence.
+ */
+.guide-photo {
+  margin: 1.1rem 0 1.3rem;
+}
+
+.guide-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--panel-bg);
+}
+
+/*
+ * A portrait photo keeps its own proportions.
+ *
+ * The 3:2 crop above is right for a wide shot of a product on a desk, and wrong
+ * for a close-up taken upright: cropping a portrait to landscape removes the top
+ * and bottom, which is where the thing being photographed usually is. These are
+ * capped in width and centred so they read as a detail shot rather than a
+ * half-empty column.
+ */
+.guide-photo--narrow {
+  max-width: 22rem;
+  margin-inline: auto;
+}
+
+.guide-photo--narrow img {
+  /*
+   * A portrait ratio, not `auto`. With `auto` and `height: auto`, an image that
+   * has not loaded yet has no intrinsic size and collapses to a 2px sliver —
+   * which then jumps to full height when the file arrives. Reserving 4:5 keeps
+   * the box the right shape from the first paint. `contain` rather than `cover`
+   * so a file with a slightly different ratio is letterboxed instead of cropped.
+   */
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+}
+
+.guide-photo figcaption {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+/* Two photos in a row read as a pair — the shutter open and closed being the
+ * obvious case. Side by side on a wide screen, stacked on a phone. */
+@media (min-width: 720px) {
+  .guide-photo--narrow + .guide-photo--narrow {
+    margin-top: -0.4rem;
+  }
+}
+
+/*
  * Generic guide tables on a phone.
  *
  * Below 720px the shared `.aff-table` styles hide the header row and stack each

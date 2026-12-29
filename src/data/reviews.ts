@@ -14,7 +14,7 @@
  */
 
 import { CONTENT_REVIEWS } from '../content/load'
-import type { ContentReview } from '../content/types'
+import type { ContentReview, GuideSection } from '../content/types'
 import {
   REVIEW_CATEGORIES,
   type ReviewCategory,
@@ -65,8 +65,12 @@ export type Review = {
   seoTitle?: string
   seoDescription?: string
   seoImage?: string
+  /** Focus and related search terms; see `SeoFields.seoKeywords`. */
+  seoKeywords?: string[]
   specs?: { label: string; value: string }[]
   relatedGuideSlugs?: string[]
+  /** Long-form body; see `ContentReview.sections`. */
+  sections?: GuideSection[]
 }
 
 export type ReviewUseCaseId = 'cheapest' | 'training' | 'inference' | 'beginners'
@@ -202,6 +206,8 @@ function fromContent(review: ContentReview): Review {
     providerSlug: review.providerSlug ?? '',
     testedHours: review.testedHours ?? null,
     useCases: review.useCases ?? [],
+    // `sections` rides along with the spread above; the review page renders it
+    // only when present, so the GPU-cloud reviews are untouched.
   }
 }
 

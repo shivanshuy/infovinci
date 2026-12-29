@@ -63,6 +63,14 @@ export type ContentReview = SeoFields & {
   useCases?: ReviewUseCaseId[]
   specs?: { label: string; value: string }[]
   relatedGuideSlugs?: string[]
+  /**
+   * Long-form body, when the review needs more than a verdict and a spec list.
+   *
+   * Reuses `GuideSection`, so a review gets the same paragraphs, lists, tables,
+   * notes, and photos a guide does. Optional: the GPU-cloud reviews predate it
+   * and render exactly as before.
+   */
+  sections?: GuideSection[]
 }
 
 export type GuideSection = {
@@ -108,6 +116,20 @@ export type GuideBlock =
    * place where the shared palette and stroke weight live.
    */
   | { kind: 'figure'; name: string; caption?: string }
+  /**
+   * A photograph, from `public/`.
+   *
+   * Separate from `figure` because that one names a drawing in a registry; a
+   * photograph is a file. `alt` is required rather than optional: a review photo
+   * carries information a screen reader cannot get any other way, and an empty
+   * alt on a product shot is a hole in the page.
+   *
+   * `narrow` is for portrait shots. Forcing every photo to a landscape crop
+   * would cut the top and bottom off a close-up — which is where the detail
+   * being shown actually lives — so a portrait photo is capped in width and
+   * centred instead, keeping its own proportions.
+   */
+  | { kind: 'photo'; src: string; alt: string; caption?: string; narrow?: boolean }
 
 /**
  * A table cell: either plain text, or text that links somewhere.

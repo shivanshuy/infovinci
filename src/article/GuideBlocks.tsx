@@ -60,6 +60,26 @@ export function GuideBlocks({ blocks }: { blocks: GuideBlock[] }) {
             return <Drawing key={i} caption={block.caption} />
           }
 
+          case 'photo':
+            /*
+             * A plain <img> with its box reserved through `aspect-ratio` in the
+             * stylesheet, so the article does not reflow when the photograph
+             * arrives. `loading="lazy"` because these sit below the fold by
+             * construction — a photo in the first screen would be the hero,
+             * which this block is not.
+             *
+             * `narrow` drops the landscape crop for a portrait shot: the crop is
+             * what makes a run of photos feel composed, but it would cut the top
+             * and bottom off a close-up, and a close-up's whole job is that
+             * detail.
+             */
+            return (
+              <figure key={i} className={`guide-photo${block.narrow ? ' guide-photo--narrow' : ''}`}>
+                <img src={block.src} alt={block.alt} loading="lazy" decoding="async" />
+                {block.caption ? <figcaption>{block.caption}</figcaption> : null}
+              </figure>
+            )
+
           case 'list': {
             const List = block.ordered ? 'ol' : 'ul'
             return (
