@@ -37,6 +37,12 @@ function PriceByModel({ model }: { model?: GpuModel }) {
   const { t } = useI18n()
   const target = model ?? 'H100 SXM'
   const best = cheapestFor(target)
+  /*
+   * The score column only earns its place when at least one provider has been
+   * reviewed. With none, every cell reads "None listed" — a whole column of
+   * nothing, which looks like missing data rather than an honest absence.
+   */
+  const hasReviews = PROVIDERS.some((p) => REVIEWS_BY_PROVIDER[p.slug])
 
   const rows = PROVIDERS.map((provider) => ({
     provider,
@@ -59,7 +65,7 @@ function PriceByModel({ model }: { model?: GpuModel }) {
           <tr>
             <th scope="col">{t('table.provider')}</th>
             <th scope="col">{t('table.bestFor')}</th>
-            <th scope="col">{t('review.reviews')}</th>
+            {hasReviews && <th scope="col">{t('review.reviews')}</th>}
             <th scope="col">
               {target} {t('common.perHour')}
             </th>
@@ -87,22 +93,24 @@ function PriceByModel({ model }: { model?: GpuModel }) {
                   <span className="aff-cell-note">{provider.positioning}</span>
                 </th>
                 <td className="aff-cell-bestfor">{provider.bestFor}</td>
-                <td className="aff-cell-score">
-                  {REVIEWS_BY_PROVIDER[provider.slug] ? (
-                    <LocaleLink
-                      to={`/review/${REVIEWS_BY_PROVIDER[provider.slug].slug}`}
-                      className="aff-cell-score__link"
-                      aria-label={`${provider.name} — ${t('review.readFull')}`}
-                    >
-                      <StarRating
-                        score={REVIEWS_BY_PROVIDER[provider.slug].score}
-                        size="small"
-                      />
-                    </LocaleLink>
-                  ) : (
-                    <span className="aff-cell-score__none">{t('spec.noneListed')}</span>
-                  )}
-                </td>
+                {hasReviews && (
+                  <td className="aff-cell-score">
+                    {REVIEWS_BY_PROVIDER[provider.slug] ? (
+                      <LocaleLink
+                        to={`/review/${REVIEWS_BY_PROVIDER[provider.slug].slug}`}
+                        className="aff-cell-score__link"
+                        aria-label={`${provider.name} — ${t('review.readFull')}`}
+                      >
+                        <StarRating
+                          score={REVIEWS_BY_PROVIDER[provider.slug].score}
+                          size="small"
+                        />
+                      </LocaleLink>
+                    ) : (
+                      <span className="aff-cell-score__none">{t('spec.noneListed')}</span>
+                    )}
+                  </td>
+                )}
                 <td className="aff-cell-price" data-label={`${target} ${t('common.perHour')}`}>
                   <b>{formatUsd(price!.usdPerHour as number)}</b>
                   {price!.usdPerHourFrom != null && (

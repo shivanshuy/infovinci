@@ -251,6 +251,8 @@ export const hi: Messages = {
   'category.all': 'सभी',
   'category.filter': 'श्रेणी से छाँटें',
   'category.empty': 'इस श्रेणी में अभी कुछ नहीं है।',
+  'category.pricesOnly':
+    'यहाँ अभी कोई समीक्षा नहीं है — ऊपर की तुलना प्रदाताओं के प्रकाशित दामों से बनी है, किसी अपने परीक्षण से नहीं।',
   'kind.best': 'कीमत तुलना',
   'kind.versus': 'आमने-सामने',
   'kind.guide': 'गाइड',

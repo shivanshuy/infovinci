@@ -7,7 +7,7 @@ import { PriceTable } from '../affiliate/PriceTable'
 import { CostCalculator } from '../affiliate/CostCalculator'
 import { AffiliateLink } from '../affiliate/AffiliateLink'
 import { FeatureBlock, PanelGroup, PanelList } from '../ui/SplitLayout'
-import { PickScene, providerScene, reviewCategoryScene } from '../ui/playful'
+import { PickScene, reviewCategoryScene } from '../ui/playful'
 import { HeroBlock, FeedSearch } from '../ui/HeroBlock'
 import { CategoryFilter } from '../ui/CategoryFilter'
 import { SITE_URL } from '../seo/Seo'
@@ -48,7 +48,7 @@ import { sectionId } from '../content/seo'
 import { GuideBlocks } from '../article/GuideBlocks'
 import { ShareBar, OfferBox, RelatedLinks, BackButton } from '../ui/Engage'
 import { getPostBySlug } from '../blog/posts'
-import { PROVIDERS_BY_SLUG } from '../data/providers'
+import { PROVIDERS_BY_SLUG, lastVerified } from '../data/providers'
 
 /**
  * Review architecture.
@@ -162,7 +162,9 @@ export function ReviewsPage() {
                 </p>
                 <h1 className="play-guide-hero__title" id="reviews-title">
                   {featured ? (
-                    <LocaleLink to={`/review/${featured.slug}`}>{featured.subject}</LocaleLink>
+                    <LocaleLink to={`/review/${featured.slug}`}>
+                      {featured.headline ?? featured.subject}
+                    </LocaleLink>
                   ) : (
                     t('page.reviews.title')
                   )}
@@ -174,7 +176,7 @@ export function ReviewsPage() {
               <div className="play-guide-hero__art">
                 {featured ? (
                   (() => {
-                    const Scene = providerScene(featured.providerSlug)
+                    const Scene = reviewCategoryScene(featured.category)
                     return <Scene className="play-art play-art--guide-hero" />
                   })()
                 ) : (
@@ -260,9 +262,9 @@ function ReviewTile({ review, rank }: { review: Review; rank?: number }) {
 
   return (
     <Card as="section" accent={false} className={`play-review${isTop ? ' ui-card--best' : ''}`}>
-      <div className={`play-review__art play-review__art--${review.providerSlug}`}>
+      <div className={`play-review__art play-review__art--${review.category}`}>
         {(() => {
-          const Scene = providerScene(review.providerSlug)
+          const Scene = reviewCategoryScene(review.category)
           return <Scene className="play-art play-art--review" />
         })()}
       </div>
@@ -274,7 +276,9 @@ function ReviewTile({ review, rank }: { review: Review; rank?: number }) {
         )}
       </div>
       <h3 className="aff-card__title">
-        <LocaleLink to={`/review/${review.slug}`}>{review.subject}</LocaleLink>
+        <LocaleLink to={`/review/${review.slug}`}>
+          {review.headline ?? review.subject}
+        </LocaleLink>
       </h3>
       <div className="rev-tile__stars">
         <StarRating score={review.score} size="small" />
@@ -396,16 +400,23 @@ export function ReviewCategoryPage() {
       <div className="landing">
         <div className="landing__shell">
           <aside className="landing__sidebar">
-            <PanelGroup title={t('review.products')}>
-              <PanelList
-                items={inCategory.map((r) => ({
-                  id: r.slug,
-                  label: r.subject,
-                  href: `/review/${r.slug}`,
-                  active: r.slug === feature?.slug,
-                }))}
-              />
-            </PanelGroup>
+            {/*
+              Only render the products panel when the category has reviews. GPU
+              cloud has none — its page is the price comparison — and an empty
+              bordered panel under a "Products" heading reads as a broken page.
+            */}
+            {inCategory.length > 0 && (
+              <PanelGroup title={t('review.products')}>
+                <PanelList
+                  items={inCategory.map((r) => ({
+                    id: r.slug,
+                    label: r.subject,
+                    href: `/review/${r.slug}`,
+                    active: r.slug === feature?.slug,
+                  }))}
+                />
+              </PanelGroup>
+            )}
 
             {useCasesHere.length > 0 && (
               <PanelGroup title={t('review.byUseCase')}>
@@ -444,7 +455,9 @@ export function ReviewCategoryPage() {
 
           <div className="landing__feed">
             <HeroBlock
-              eyebrow={`${meta.kicker} · ${t('common.reviewed', { date: lastReviewed() })}`}
+              eyebrow={`${meta.kicker} · ${t('common.reviewed', {
+                date: feature?.reviewedOn ?? lastVerified(),
+              })}`}
               title={meta.label}
               verdict={meta.blurb}
             />
@@ -514,7 +527,17 @@ export function ReviewCategoryPage() {
             ) : query.trim() ? (
               <NoResults query={query.trim()} onClear={() => updateQuery('')} />
             ) : inCategory.length === 0 ? (
-              <Prose>{t('review.comingSoonBody')}</Prose>
+              /*
+               * GPU cloud has no written reviews now — its page is the price
+               * comparison above. Saying "coming soon" there would contradict
+               * the table the reader is looking at, so it says what the page
+               * actually is.
+               */
+              <Prose>
+                {category === 'gpu-cloud'
+                  ? t('category.pricesOnly')
+                  : t('review.comingSoonBody')}
+              </Prose>
             ) : (
               <Prose>{t('category.empty')}</Prose>
             )}

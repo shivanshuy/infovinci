@@ -253,6 +253,8 @@ export const en = {
   'category.all': 'All',
   'category.filter': 'Filter by category',
   'category.empty': 'Nothing in this category yet.',
+  'category.pricesOnly':
+    'No review here yet — the comparison above is built from published provider pricing, not from hands-on testing.',
   'kind.best': 'Price comparison',
   'kind.versus': 'Head to head',
   'kind.guide': 'Guide',

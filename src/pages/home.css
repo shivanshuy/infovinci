@@ -890,12 +890,8 @@
   background: color-mix(in srgb, #afdff9 22%, var(--bg));
 }
 
-.play-review__art--runpod {
-  background: color-mix(in srgb, #afdff9 32%, var(--bg));
-}
-
-.play-review__art--lambda {
-  background: color-mix(in srgb, #ee701e 18%, var(--bg));
+.play-review__art--webcams {
+  background: color-mix(in srgb, #afdff9 22%, var(--bg));
 }
 
 .play-art--review {

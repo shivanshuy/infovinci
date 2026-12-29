@@ -11,7 +11,7 @@ import {
   HeroScene,
   PlayBenefitIcon,
   guideScene,
-  providerScene,
+  reviewCategoryScene,
 } from '../ui/playful'
 import { useI18n } from '../i18n/I18nProvider'
 import { FooterDivider } from '../ui/FooterDivider'
@@ -117,15 +117,17 @@ function FeaturedReviews() {
       <Grid min="16rem">
         {reviews.map((review) => (
           <Card key={review.slug} as="section" accent={false} className="play-review">
-            <div className={`play-review__art play-review__art--${review.slug}`}>
+            <div className={`play-review__art play-review__art--${review.category}`}>
               {(() => {
-                const Scene = providerScene(review.providerSlug)
+                const Scene = reviewCategoryScene(review.category)
                 return <Scene className="play-art play-art--review" />
               })()}
             </div>
             <p className="play-review__nick">{review.nickname}</p>
             <h3 className="aff-card__title">
-              <LocaleLink to={`/review/${review.slug}`}>{review.subject}</LocaleLink>
+              <LocaleLink to={`/review/${review.slug}`}>
+                {review.headline ?? review.subject}
+              </LocaleLink>
             </h3>
             <p className="play-review__score">
               {review.score.toFixed(1)}

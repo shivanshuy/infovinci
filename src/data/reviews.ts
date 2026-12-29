@@ -117,110 +117,23 @@ export const REVIEW_USE_CASES_BY_ID = Object.fromEntries(
   REVIEW_USE_CASES.map((c) => [c.id, c]),
 ) as Record<ReviewUseCaseId, ReviewUseCase>
 
-export const REVIEWS: Review[] = [
-  {
-    slug: 'vast-ai',
-    category: 'gpu-cloud',
-    subject: 'Vast.ai',
-    providerSlug: 'vast-ai',
-    score: 3.5,
-    reviewedOn: '2026-12-20',
-    testedHours: 42,
-    author: 'Infovinci editorial',
-    summary:
-      'Unbeatable on price per hour. You are renting from an individual host, and the variance that comes with that is real.',
-    nickname: 'The bargain bench',
-    pros: [
-      'Lowest H100 and A100 rates we found — often half of RunPod',
-      'Per-second billing with no minimum commitment',
-      'Interruptible instances can cut the rate further',
-      'Wide GPU selection from RTX 4090 up to H200',
-    ],
-    cons: [
-      'Prices move hourly, so a quoted rate is not a guaranteed rate',
-      'Host quality varies — reliability depends on whose machine you land on',
-      'Capacity for the newest GPUs can disappear between page load and deploy',
-      'Cashing out referral credit requires a dedicated account',
-    ],
-    method:
-      'Rented a single H100 SXM and an A100 80GB across four sessions totalling roughly 42 GPU-hours, running fine-tuning jobs and measuring time-to-first-token on a small inference workload. Prices sampled daily for two weeks.',
-    useCases: ['cheapest', 'training'],
-    scores: { price: 5, reliability: 3, docs: 3, support: 3 },
-    offerId: 'vast-ai',
-  },
-  {
-    slug: 'runpod',
-    category: 'gpu-cloud',
-    subject: 'RunPod',
-    providerSlug: 'runpod',
-    score: 4.5,
-    reviewedOn: '2026-12-18',
-    testedHours: 60,
-    author: 'Infovinci editorial',
-    summary:
-      'The best balance of predictable pricing and low friction. Serverless billing is the reason to pick it over a raw marketplace.',
-    nickname: 'The steady studio',
-    pros: [
-      'Fixed pod pricing — the rate you see is the rate you pay',
-      'Serverless workers scale to zero, so idle time is not billed',
-      '30+ regions and the widest GPU range of the three',
-      'Clear distinction between Secure Cloud and Community Cloud',
-    ],
-    cons: [
-      'Serverless costs roughly double the pod rate per hour',
-      'Cold starts and the 5-second idle timeout are billable',
-      'The affiliate programme requires 25 paying referrals before cash payouts',
-    ],
-    method:
-      'Ran a persistent pod for a week of iterative development plus a serverless endpoint for a small model, roughly 60 GPU-hours total. Compared billed hours against wall-clock time to measure idle overhead.',
-    useCases: ['inference', 'beginners'],
-    scores: { price: 4, reliability: 5, docs: 4, support: 4 },
-    offerId: 'runpod',
-  },
-  {
-    slug: 'lambda',
-    category: 'gpu-cloud',
-    subject: 'Lambda',
-    providerSlug: 'lambda',
-    score: 4,
-    reviewedOn: '2026-12-15',
-    testedHours: 24,
-    author: 'Infovinci editorial',
-    summary:
-      'The cleanest experience for multi-GPU training. Pricier per hour than the others, and capacity is the catch.',
-    nickname: 'The training bench',
-    pros: [
-      'Lambda Stack ships CUDA, PyTorch, and cuDNN preinstalled',
-      'Per-GPU rate falls as the instance grows — 8x is cheapest',
-      'No egress fees, billed per minute',
-      'Reserved 1-Click Clusters for longer training runs',
-    ],
-    cons: [
-      'On-demand H100 capacity is intermittent; multi-week waitlists are common',
-      'Most expensive per hour of the three on a single GPU',
-      'No free tier or trial credit',
-      'Reserved rates can exceed the 8x on-demand rate',
-    ],
-    method:
-      'Provisioned a 1x H100 PCIe and an 8x H100 SXM node for a distributed training run, 24 GPU-hours total. Recorded provisioning wait time and setup effort against a bare-metal baseline.',
-    useCases: ['training', 'beginners'],
-    scores: { price: 3, reliability: 5, docs: 5, support: 4 },
-    offerId: 'lambda',
-  },
-]
-
+/*
+ * Every review is authored content, in `src/content/reviews/`. The three GPU
+ * cloud providers that used to be hard-coded here were removed: their review
+ * pages, listing tiles, and home-page cards are gone, and the price comparison
+ * data they were built from still lives in `providers.ts`, which is what the
+ * `/best/*` and `/vs/*` pages read.
+ */
 function fromContent(review: ContentReview): Review {
   return {
     ...review,
     providerSlug: review.providerSlug ?? '',
     testedHours: review.testedHours ?? null,
     useCases: review.useCases ?? [],
-    // `sections` rides along with the spread above; the review page renders it
-    // only when present, so the GPU-cloud reviews are untouched.
   }
 }
 
-REVIEWS.push(...CONTENT_REVIEWS.map(fromContent))
+export const REVIEWS: Review[] = CONTENT_REVIEWS.map(fromContent)
 
 export const REVIEWS_BY_PROVIDER = Object.fromEntries(
   REVIEWS.filter((r) => r.providerSlug).map((r) => [r.providerSlug, r]),

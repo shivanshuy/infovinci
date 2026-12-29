@@ -227,87 +227,6 @@ export function StepReport({ className = '' }: { className?: string }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Provider scenes — one per reviewed provider, so tiles differ.        */
-/* ------------------------------------------------------------------ */
-
-/** Vast.ai — a marketplace of individual hosts, hence the scattered cards. */
-export function VastScene({ className = '' }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Scattered host machines with a price tag">
-      <Halo r={42} />
-      <g transform="rotate(-12 34 44)">
-        <rect x="18" y="34" width="32" height="22" rx="3" fill={PLAY.white} {...stroke(2.8)} />
-        <circle cx="27" cy="45" r="4.4" fill={PLAY.sky} {...stroke(1.9)} />
-        <circle cx="40" cy="45" r="4.4" fill={PLAY.mint} {...stroke(1.9)} />
-      </g>
-      <g transform="rotate(8 66 38)">
-        <rect x="50" y="27" width="32" height="22" rx="3" fill={PLAY.white} {...stroke(2.8)} />
-        <circle cx="59" cy="38" r="4.4" fill={PLAY.butter} {...stroke(1.9)} />
-        <circle cx="72" cy="38" r="4.4" fill={PLAY.blush} {...stroke(1.9)} />
-      </g>
-      <g transform="rotate(-4 48 68)">
-        <rect x="32" y="58" width="32" height="22" rx="3" fill={PLAY.white} {...stroke(2.8)} />
-        <circle cx="41" cy="69" r="4.4" fill={PLAY.skyDeep} {...stroke(1.9)} />
-        <circle cx="54" cy="69" r="4.4" fill={PLAY.orange} {...stroke(1.9)} />
-      </g>
-      <g transform="rotate(-14 82 74)">
-        <rect x="70" y="66" width="24" height="14" rx="3" fill={PLAY.butter} {...stroke(2.4)} />
-        <path d="M74 71h16M74 75h10" {...stroke(1.8)} />
-      </g>
-      <circle cx="70.5" cy="66.5" r="1.6" fill={PLAY.ink} />
-    </svg>
-  )
-}
-
-/** RunPod — fixed pods in a tidy grid, with serverless scaling to zero. */
-export function RunpodScene({ className = '' }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="A tidy grid of fixed-rate pods">
-      <Halo r={42} />
-      <rect x="18" y="24" width="64" height="56" rx="5" fill={PLAY.white} {...stroke()} />
-      <rect x="26" y="32" width="22" height="18" rx="3" fill={PLAY.sky} {...stroke(2.3)} />
-      <rect x="52" y="32" width="22" height="18" rx="3" fill={PLAY.sky} {...stroke(2.3)} />
-      <rect x="26" y="54" width="22" height="18" rx="3" fill={PLAY.mint} {...stroke(2.3)} />
-      <rect x="52" y="54" width="22" height="18" rx="3" fill={PLAY.mint} {...stroke(2.3)} />
-      <path d="M31 41l2 2 3.6-4" fill="none" {...stroke(2)} />
-      <path d="M57 41l2 2 3.6-4" fill="none" {...stroke(2)} />
-      <path d="M34 84h32" {...stroke(2.4)} />
-      <path d="M62 80.6 66 84l-4 3.4" fill="none" {...stroke(2.4)} />
-      <g transform="rotate(10 80 30)">
-        <rect x="68" y="22" width="24" height="14" rx="3" fill={PLAY.butter} {...stroke(2.4)} />
-        <path d="M72 27h16M72 31h9" {...stroke(1.8)} />
-      </g>
-    </svg>
-  )
-}
-
-/** Lambda — a rack of GPUs wired for multi-node training. */
-export function LambdaScene({ className = '' }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="A multi-GPU training node">
-      <Halo r={42} />
-      <rect x="16" y="30" width="68" height="42" rx="5" fill={PLAY.white} {...stroke()} />
-      <g fill={PLAY.butter} {...stroke(1.9)}>
-        <rect x="22" y="37" width="12" height="12" rx="2" />
-        <rect x="38" y="37" width="12" height="12" rx="2" />
-        <rect x="54" y="37" width="12" height="12" rx="2" />
-        <rect x="70" y="37" width="8" height="12" rx="2" />
-        <rect x="22" y="53" width="12" height="12" rx="2" />
-        <rect x="38" y="53" width="12" height="12" rx="2" />
-        <rect x="54" y="53" width="12" height="12" rx="2" />
-        <rect x="70" y="53" width="8" height="12" rx="2" />
-      </g>
-      <path d="M16 24h68" {...stroke(2.4)} />
-      <path d="M28 24v6M50 24v6M72 24v6" {...stroke(2)} />
-      <path d="M24 72v8M76 72v8" {...stroke(2.4)} />
-      <path
-        d="M78 20l1.6 3.4L83 25l-3.4 1.6L78 30l-1.6-3.4L73 25l3.4-1.6Z"
-        fill={PLAY.orange}
-        {...stroke(1.8)}
-      />
-    </svg>
-  )
-}
 
 /** Product moment on the home page: the cheapest card, tagged. */
 export function PickScene({ className = '' }: { className?: string }) {
@@ -811,20 +730,13 @@ export function WebcamScene({ className = '' }: { className?: string }) {
   )
 }
 
-/** Provider slug → scene. Falls back to the generic pick scene. */
-export const PROVIDER_SCENES = {
-  'vast-ai': VastScene,
-  runpod: RunpodScene,
-  lambda: LambdaScene,
-} as const
-
-export function providerScene(slug: string) {
-  return PROVIDER_SCENES[slug as keyof typeof PROVIDER_SCENES] ?? PickScene
-}
-
 /**
  * Category → scene, for review hubs and cards that belong to a category rather
  * than to one provider. Separate from `guideScene`, which maps guide topics.
+ *
+ * This replaced a provider-slug registry. A review's illustration should say
+ * what kind of product it is, not which vendor made it, and the registry only
+ * had entries for the three GPU clouds that used to be reviewed here.
  */
 export function reviewCategoryScene(category: string | null | undefined) {
   if (category === 'webcams') return WebcamScene

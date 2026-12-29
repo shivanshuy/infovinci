@@ -246,6 +246,8 @@ export const ja: Messages = {
   'category.all': 'すべて',
   'category.filter': 'カテゴリで絞り込む',
   'category.empty': 'このカテゴリにはまだ何もありません。',
+  'category.pricesOnly':
+    'ここにはまだレビューがありません。上の比較は各社が公開している料金をもとにしたもので、実機での検証ではありません。',
   'kind.best': '料金比較',
   'kind.versus': '直接比較',
   'kind.guide': 'ガイド',

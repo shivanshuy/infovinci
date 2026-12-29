@@ -247,6 +247,8 @@ export const de: Messages = {
   'category.all': 'Alle',
   'category.filter': 'Nach Kategorie filtern',
   'category.empty': 'In dieser Kategorie gibt es noch nichts.',
+  'category.pricesOnly':
+    'Hier gibt es noch keinen Test — der Vergleich oben stammt aus den veröffentlichten Preisen der Anbieter, nicht aus eigenen Messungen.',
   'kind.best': 'Preisvergleich',
   'kind.versus': 'Direktvergleich',
   'kind.guide': 'Ratgeber',
