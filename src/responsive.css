@@ -831,6 +831,17 @@
   min-height: 8rem;
 }
 
+@media (min-width: 861px) {
+  .landing__feed > .play-guide-hero .play-guide-hero__copy {
+    align-self: start;
+  }
+
+  .landing__feed > .play-guide-hero .play-hero__eyebrow {
+    line-height: 1.2;
+    margin-top: -0.1em;
+  }
+}
+
 .landing__feed > .play-guide-hero .play-art--guide-hero {
   width: 8rem;
   height: 8rem;

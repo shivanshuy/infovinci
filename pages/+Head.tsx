@@ -28,6 +28,12 @@ export function Head() {
           __html: `try{var stored=localStorage.getItem('arkmind-theme');var theme=stored==='black-hole'?'black-hole':'white-dwarf';document.documentElement.setAttribute('data-theme',theme);document.documentElement.setAttribute('data-scheme',theme==='black-hole'?'dark':'light');}catch(e){}`,
         }}
       />
+      <script
+        defer
+        src="https://cloud.umami.is/script.js"
+        data-website-id="68247bdf-f54b-48d6-ba04-1251692e0534"
+        data-domains="infovinci.com,www.infovinci.com"
+      />
     </>
   )
 }
