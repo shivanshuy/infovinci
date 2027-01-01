@@ -71,7 +71,7 @@ const review: ContentReview = {
     { label: 'App support', value: 'Soundcore app' },
   ],
 
-  relatedGuideSlugs: ['how-to-read-a-spec-sheet'],
+  relatedGuideSlugs: [],
 
   sections: [
     {

@@ -298,7 +298,7 @@
     bottom: 0;
     z-index: 60;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0;
     width: 100%;
     height: calc(var(--phone-tabbar-height) + var(--phone-tabbar-inset));
@@ -413,7 +413,8 @@
 
   .play-benefits,
   .play-reviews,
-  .play-guides {
+  .play-guides,
+  .play-blog {
     padding-inline: 10px;
   }
 
@@ -999,7 +1000,8 @@
 
 .play-benefits,
 .play-reviews,
-.play-guides {
+.play-guides,
+.play-blog {
   padding-top: 1.7rem;
   padding-bottom: 1.8rem;
 }
@@ -1029,7 +1031,8 @@
 
   .play-benefits,
   .play-reviews,
-  .play-guides {
+  .play-guides,
+  .play-blog {
     padding-top: 1.15rem;
     padding-bottom: 1.25rem;
   }
@@ -1076,6 +1079,7 @@
 .play-benefits,
 .play-reviews,
 .play-guides,
+.play-blog,
 .landing-footer__inner {
   padding-left: var(--page-gutter);
   padding-right: var(--page-gutter);

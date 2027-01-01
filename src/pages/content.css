@@ -49,7 +49,8 @@
     gap: 1rem 1.5rem;
   }
 
-  .post__head {
+  .post__head,
+  .post__hero {
     grid-column: 2;
     grid-row: 1;
   }
@@ -145,6 +146,10 @@
  * illustrated family. The negative margin matches the widget's own padding, so
  * the art reaches the border on three sides without overflowing it.
  */
+.post__hero .home-hero {
+  margin-bottom: 0;
+}
+
 .post__info {
   overflow: hidden;
   padding-bottom: 10px;

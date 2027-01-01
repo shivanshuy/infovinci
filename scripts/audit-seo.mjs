@@ -9,6 +9,7 @@ const PAGES = [
   '/reviews/gpu-cloud',
   '/review/runpod',
   '/posts',
+  '/blog',
   '/post/a2a',
   '/about',
   '/hi/reviews',

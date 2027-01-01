@@ -120,6 +120,9 @@ export function AboutPage() {
                 <LocaleLink to="/posts">{t('nav.learn')}</LocaleLink>
               </li>
               <li>
+                <LocaleLink to="/blog">{t('nav.blog')}</LocaleLink>
+              </li>
+              <li>
                 <LocaleLink to="/p/how-we-review">{t('about.method')}</LocaleLink>
               </li>
             </ul>

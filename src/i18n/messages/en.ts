@@ -11,6 +11,7 @@ export const en = {
   'nav.home': 'Home',
   'nav.compare': 'Compare',
   'nav.learn': 'Guides',
+  'nav.blog': 'Blog',
   'nav.about': 'About',
   'nav.language': 'Language',
   'nav.theme': 'Theme',
@@ -68,7 +69,10 @@ export const en = {
   'home.featuredReviews': 'Reviews',
   'home.reviewsLead': 'Reliable reviews of the products we cover. Start with a score, then read the full verdict.',
   'home.featuredGuides': 'Guides',
-  'home.guidesLead': 'Short notes that explain the tech, so a review never has to assume you already know the jargon.',
+  'home.guidesLead': 'Step-by-step guides to SEO, keyword research, and affiliate publishing.',
+  'home.featuredBlog': 'Blog',
+  'home.blogLead': 'Technical deep dives, explainers, and notes on AI, agents, and infrastructure.',
+  'home.allBlog': 'All blog posts',
   'home.allReviews': 'All reviews',
   'home.chooseTitle': 'Choose by what you are doing',
   'home.chooseLead':
@@ -143,7 +147,7 @@ export const en = {
   'footer.compare': 'Compare',
   'footer.reviews': 'Reviews',
   'footer.learn': 'Guides',
-  'footer.specGuide': 'How to read a spec sheet',
+
   'footer.about': 'About',
   'footer.contact': 'Contact',
   'footer.privacy': 'Privacy Policy',
@@ -234,6 +238,7 @@ export const en = {
 
   'listing.latestReview': 'Latest review',
   'listing.latestGuide': 'Latest guide',
+  'listing.latestBlog': 'Latest post',
 
   'page.reviews.title': 'Tech and gadget reviews',
   'page.reviews.lead':
@@ -249,6 +254,17 @@ export const en = {
     'A guide explains the idea. A review tells you whether the product is worth it.',
   'guides.compareCta': 'Browse reviews',
   'guides.reviewCta': 'Read the reviews',
+
+  'page.blog.title': 'Blog',
+  'page.blog.kicker': 'Notes & deep dives',
+  'page.blog.lead':
+    'Technical articles, explainers, and experiments on AI, agents, infrastructure, and hardware.',
+  'page.blog.all': 'All posts',
+  'blog.readFull': 'Read the post',
+  'blog.search': 'Search blog',
+  'blog.searchPlaceholder': 'Search blog…',
+  'blog.results': '{count} results for “{query}”',
+  'blog.resultsLabel': 'Results for your search',
 
   'category.all': 'All',
   'category.filter': 'Filter by category',

@@ -13,6 +13,7 @@ import { LanguageSwitcher } from './ui/LanguageSwitcher'
 import { ThemeSwitcher } from './ui/ThemeSwitcher'
 import { Link, useLocation } from './routing/router'
 import type { LocaleCode } from './i18n/locales'
+import { getPostByRouteParam, isGuidePost } from './blog/posts'
 import { applyTheme, readStoredTheme, type AppTheme } from './theme'
 
 /**
@@ -58,6 +59,11 @@ function AppShell({ children }: { children: ReactNode }) {
   const { t, localizedPath, pathWithoutLocale } = useI18n()
   useScrollToTop()
 
+  const postRouteParam = pathWithoutLocale.startsWith('/post/')
+    ? pathWithoutLocale.slice('/post/'.length).split('/')[0]
+    : null
+  const activePost = postRouteParam ? getPostByRouteParam(postRouteParam) : undefined
+
   const reviewsActive =
     pathWithoutLocale === '/reviews' ||
     pathWithoutLocale.startsWith('/review/') ||
@@ -65,7 +71,9 @@ function AppShell({ children }: { children: ReactNode }) {
     pathWithoutLocale.startsWith('/best/') ||
     pathWithoutLocale.startsWith('/vs/')
   const guidesActive =
-    pathWithoutLocale === '/posts' || pathWithoutLocale.startsWith('/post/')
+    pathWithoutLocale === '/posts' || (activePost ? isGuidePost(activePost) : false)
+  const blogActive =
+    pathWithoutLocale === '/blog' || (activePost ? !isGuidePost(activePost) : pathWithoutLocale.startsWith('/post/'))
 
   const navClass = (active: boolean) =>
     `app__header-nav-link${active ? ' app__header-nav-link--active' : ''}`
@@ -88,6 +96,12 @@ function AppShell({ children }: { children: ReactNode }) {
       label: t('nav.learn'),
       active: guidesActive,
       icon: <NavTabIcon id="guides" />,
+    },
+    {
+      to: '/blog',
+      label: t('nav.blog'),
+      active: blogActive,
+      icon: <NavTabIcon id="blog" />,
     },
     {
       to: '/about',

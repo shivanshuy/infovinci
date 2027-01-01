@@ -26,6 +26,9 @@ export function NotFoundPage() {
         <LocaleLink className="aff-cta aff-cta--ghost" to="/posts">
           {t('nav.learn')}
         </LocaleLink>
+        <LocaleLink className="aff-cta aff-cta--ghost" to="/blog">
+          {t('nav.blog')}
+        </LocaleLink>
       </div>
     </Page>
   )

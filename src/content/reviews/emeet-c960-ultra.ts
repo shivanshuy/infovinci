@@ -77,7 +77,7 @@ const review: ContentReview = {
     { label: 'Compatibility', value: 'Windows and macOS' },
   ],
 
-  relatedGuideSlugs: ['how-to-read-a-spec-sheet'],
+  relatedGuideSlugs: [],
 
   sections: [
     {

@@ -40,10 +40,10 @@ export type BundledArticle = {
 
 /** Offline / demo articles shipped with the app (used when the API is unavailable). */
 export const BUNDLED_ARTICLES: BundledArticle[] = [
-  { slug: A2UI_SLUG, dateISO: '2026-10-31', category: 'Guide', doc: a2uiContent as RichArticleDoc },
-  { slug: A2A_SLUG, dateISO: '2026-10-31', category: 'Guide', doc: a2aContent as RichArticleDoc },
-  { slug: PII_AGENTS_SLUG, dateISO: '2026-10-31', category: 'Guide', doc: piiAgentsContent as RichArticleDoc },
-  { slug: EDGE_STACK_SLUG, dateISO: '2026-10-31', category: 'Guide', doc: edgeStackContent as RichArticleDoc },
+  { slug: A2UI_SLUG, dateISO: '2026-10-31', category: 'Article', doc: a2uiContent as RichArticleDoc },
+  { slug: A2A_SLUG, dateISO: '2026-10-31', category: 'Article', doc: a2aContent as RichArticleDoc },
+  { slug: PII_AGENTS_SLUG, dateISO: '2026-10-31', category: 'Article', doc: piiAgentsContent as RichArticleDoc },
+  { slug: EDGE_STACK_SLUG, dateISO: '2026-10-31', category: 'Article', doc: edgeStackContent as RichArticleDoc },
   { slug: 'elastic', dateISO: '2026-05-20', category: 'Article', doc: elasticContent as RichArticleDoc },
   { slug: 'web-server', dateISO: '2026-05-19', category: 'Article', doc: webServerArticle as RichArticleDoc },
   { slug: 'mcp', dateISO: '2026-05-18', category: 'Article', doc: mcpContent as RichArticleDoc },

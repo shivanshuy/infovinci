@@ -11,12 +11,13 @@ import {
   HeroScene,
   PlayBenefitIcon,
   guideScene,
+  postScene,
   reviewCategoryScene,
 } from '../ui/playful'
 import { useI18n } from '../i18n/I18nProvider'
 import { FooterDivider } from '../ui/FooterDivider'
 import { lastReviewed, populatedCategories, reviewsByScore } from '../data/reviews'
-import { staticPostsWithIds } from '../blog/posts'
+import { blogPostsWithIds, guidesWithIds } from '../blog/posts'
 import { GUIDE_CATEGORY_BY_SLUG, categoryForGuide } from '../data/guideCategories'
 
 /**
@@ -43,6 +44,7 @@ export function HomePage() {
         <Benefits />
         <FeaturedReviews />
         <FeaturedGuides />
+        <FeaturedBlog />
       </div>
     </Page>
   )
@@ -154,7 +156,7 @@ function FeaturedReviews() {
 
 function FeaturedGuides() {
   const { t } = useI18n()
-  const posts = useMemo(() => staticPostsWithIds().slice(0, 6), [])
+  const posts = useMemo(() => guidesWithIds().slice(0, 6), [])
 
   return (
     <section className="play-guides" aria-labelledby="home-guides">
@@ -187,6 +189,47 @@ function FeaturedGuides() {
       <div className="play-section-more">
         <LocaleLink className="aff-cta aff-cta--ghost" to="/posts">
           {t('home.allGuides')}
+        </LocaleLink>
+      </div>
+    </section>
+  )
+}
+
+function FeaturedBlog() {
+  const { t } = useI18n()
+  const posts = useMemo(() => blogPostsWithIds().slice(0, 6), [])
+
+  return (
+    <section className="play-blog" aria-labelledby="home-blog">
+      <h2 className="play-section-title" id="home-blog">
+        {t('home.featuredBlog')}
+      </h2>
+      <p className="play-section-lead">{t('home.blogLead')}</p>
+      <Grid min="15rem">
+        {posts.map((post) => {
+          const catId = GUIDE_CATEGORY_BY_SLUG[post.slug]
+          const Scene = postScene(post.slug, catId)
+          const cat = categoryForGuide(post.slug)
+          return (
+            <Card key={post.slug} as="section" accent={false} className="play-guide">
+              <div className={`play-guide__art play-guide__art--${catId ?? 'guide'}`}>
+                <Scene className="play-art play-art--guide" />
+              </div>
+              <span className="aff-card__kind">{cat?.label ?? post.category}</span>
+              <h3 className="aff-card__title">
+                <LocaleLink to={`/post/${post.slug}`}>{post.title}</LocaleLink>
+              </h3>
+              <p className="aff-card__verdict">{post.summary}</p>
+              <LocaleLink to={`/post/${post.slug}`} className="aff-cta aff-cta--ghost">
+                {t('blog.readFull')}
+              </LocaleLink>
+            </Card>
+          )
+        })}
+      </Grid>
+      <div className="play-section-more">
+        <LocaleLink className="aff-cta aff-cta--ghost" to="/blog">
+          {t('home.allBlog')}
         </LocaleLink>
       </div>
     </section>
@@ -260,9 +303,7 @@ export function SiteFooter() {
                     <LocaleLink to="/posts">{t('nav.learn')}</LocaleLink>
                   </li>
                   <li>
-                    <LocaleLink to="/post/how-to-read-a-spec-sheet">
-                      {t('footer.specGuide')}
-                    </LocaleLink>
+                    <LocaleLink to="/blog">{t('nav.blog')}</LocaleLink>
                   </li>
                   <li>
                     <LocaleLink to="/p/how-we-review">{t('about.method')}</LocaleLink>

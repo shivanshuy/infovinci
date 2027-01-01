@@ -10,6 +10,7 @@ export const hi: Messages = {
   'nav.home': 'होम',
   'nav.compare': 'तुलना',
   'nav.learn': 'गाइड',
+  'nav.blog': 'ब्लॉग',
   'nav.about': 'परिचय',
   'nav.language': 'भाषा',
   'nav.theme': 'थीम',
@@ -66,7 +67,10 @@ export const hi: Messages = {
   'home.featuredReviews': 'समीक्षाएँ',
   'home.reviewsLead': 'जिन प्रोडक्ट को हम कवर करते हैं, उनकी भरोसेमंद समीक्षाएँ। पहले स्कोर देखें, फिर पूरा फ़ैसला पढ़ें।',
   'home.featuredGuides': 'गाइड',
-  'home.guidesLead': 'टेक समझाने वाली छोटी नोट्स, ताकि समीक्षा यह मानकर न चले कि आपको सारी शब्दावली पहले से पता है।',
+  'home.guidesLead': 'SEO, कीवर्ड रिसर्च और अफ़िलिएट पब्लिशिंग की चरण-दर-चरण गाइड।',
+  'home.featuredBlog': 'ब्लॉग',
+  'home.blogLead': 'AI, एजेंट्स और इंफ्रास्ट्रक्चर पर तकनीकी लेख और नोट्स।',
+  'home.allBlog': 'सभी ब्लॉग पोस्ट',
   'home.allReviews': 'सभी समीक्षाएँ',
   'home.chooseTitle': 'काम के हिसाब से चुनें',
   'home.chooseLead':
@@ -141,7 +145,7 @@ export const hi: Messages = {
   'footer.compare': 'तुलना',
   'footer.reviews': 'समीक्षाएँ',
   'footer.learn': 'गाइड',
-  'footer.specGuide': 'स्पेक शीट कैसे पढ़ें',
+
   'footer.about': 'परिचय',
   'footer.contact': 'संपर्क',
   'footer.privacy': 'गोपनीयता नीति',
@@ -232,6 +236,7 @@ export const hi: Messages = {
 
   'listing.latestReview': 'नवीनतम समीक्षा',
   'listing.latestGuide': 'नवीनतम गाइड',
+  'listing.latestBlog': 'नवीनतम पोस्ट',
 
   'page.reviews.title': 'टेक और गैजेट समीक्षाएँ',
   'page.reviews.lead':
@@ -247,6 +252,17 @@ export const hi: Messages = {
     'गाइड विचार समझाती है। समीक्षा बताती है कि प्रोडक्ट लेने लायक है या नहीं।',
   'guides.compareCta': 'समीक्षाएँ देखें',
   'guides.reviewCta': 'समीक्षाएँ पढ़ें',
+
+  'page.blog.title': 'ब्लॉग',
+  'page.blog.kicker': 'लेख और नोट्स',
+  'page.blog.lead':
+    'AI, एजेंट्स, इंफ्रास्ट्रक्चर और हार्डवेयर पर तकनीकी लेख, व्याख्याएँ और प्रयोग।',
+  'page.blog.all': 'सभी पोस्ट',
+  'blog.readFull': 'पोस्ट पढ़ें',
+  'blog.search': 'ब्लॉग खोजें',
+  'blog.searchPlaceholder': 'ब्लॉग खोजें…',
+  'blog.results': '“{query}” के लिए {count} परिणाम',
+  'blog.resultsLabel': 'आपकी खोज के परिणाम',
 
   'category.all': 'सभी',
   'category.filter': 'श्रेणी से छाँटें',

@@ -5,6 +5,7 @@ export const ja: Messages = {
   'nav.home': 'ホーム',
   'nav.compare': '比較',
   'nav.learn': 'ガイド',
+  'nav.blog': 'ブログ',
   'nav.about': '概要',
   'nav.language': '言語',
   'nav.theme': 'テーマ',
@@ -61,7 +62,10 @@ export const ja: Messages = {
   'home.featuredReviews': 'レビュー',
   'home.reviewsLead': '取り上げた製品の信頼できるレビュー。まず点数を見て、それから全文の結論を読んでください。',
   'home.featuredGuides': 'ガイド',
-  'home.guidesLead': '技術を説明する短いメモ。レビューが専門用語をすでに知っている前提にしません。',
+  'home.guidesLead': 'SEO、キーワード調査、アフィリエイト運営の手順ガイド。',
+  'home.featuredBlog': 'ブログ',
+  'home.blogLead': 'AI・エージェント・インフラの技術解説とノート。',
+  'home.allBlog': 'すべてのブログ記事',
   'home.allReviews': 'すべてのレビュー',
   'home.chooseTitle': '用途で選ぶ',
   'home.chooseLead':
@@ -136,7 +140,7 @@ export const ja: Messages = {
   'footer.compare': '比較',
   'footer.reviews': 'レビュー',
   'footer.learn': 'ガイド',
-  'footer.specGuide': 'スペック表の読み方',
+
   'footer.about': '概要',
   'footer.contact': 'お問い合わせ',
   'footer.privacy': 'プライバシーポリシー',
@@ -227,6 +231,7 @@ export const ja: Messages = {
 
   'listing.latestReview': '最新レビュー',
   'listing.latestGuide': '最新ガイド',
+  'listing.latestBlog': '最新記事',
 
   'page.reviews.title': 'テックとガジェットのレビュー',
   'page.reviews.lead':
@@ -242,6 +247,17 @@ export const ja: Messages = {
     'ガイドは考えを説明します。レビューは、その製品が買う価値があるかを伝えます。',
   'guides.compareCta': 'レビューを見る',
   'guides.reviewCta': 'レビューを読む',
+
+  'page.blog.title': 'ブログ',
+  'page.blog.kicker': '記事とノート',
+  'page.blog.lead':
+    'AI、エージェント、インフラ、ハードウェアに関する技術記事・解説・実験。',
+  'page.blog.all': 'すべての記事',
+  'blog.readFull': '記事を読む',
+  'blog.search': 'ブログを検索',
+  'blog.searchPlaceholder': 'ブログを検索…',
+  'blog.results': '「{query}」の検索結果 {count} 件',
+  'blog.resultsLabel': '検索結果',
 
   'category.all': 'すべて',
   'category.filter': 'カテゴリで絞り込む',

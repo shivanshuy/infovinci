@@ -32,6 +32,16 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://infovinci.com/ja/posts"/>
   </url>
   <url>
+    <loc>https://infovinci.com/blog</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://infovinci.com/blog"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://infovinci.com/hi/blog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://infovinci.com/de/blog"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://infovinci.com/ja/blog"/>
+  </url>
+  <url>
     <loc>https://infovinci.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -246,16 +256,6 @@
     <xhtml:link rel="alternate" hreflang="hi" href="https://infovinci.com/hi/post/seo-for-react-vite-affiliate-sites"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://infovinci.com/de/post/seo-for-react-vite-affiliate-sites"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://infovinci.com/ja/post/seo-for-react-vite-affiliate-sites"/>
-  </url>
-  <url>
-    <loc>https://infovinci.com/post/how-to-read-a-spec-sheet</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://infovinci.com/post/how-to-read-a-spec-sheet"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://infovinci.com/hi/post/how-to-read-a-spec-sheet"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://infovinci.com/de/post/how-to-read-a-spec-sheet"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://infovinci.com/ja/post/how-to-read-a-spec-sheet"/>
   </url>
   <url>
     <loc>https://infovinci.com/post/a2ui</loc>

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, type ComponentType } from 'react'
 import { useParams } from '../routing/router'
-import { getPostByRouteParam } from '../blog/posts'
+import { getPostByRouteParam, isGuidePost } from '../blog/posts'
 import { ArticleBody } from '../article/ArticleBody'
 import { GuideBlocks } from '../article/GuideBlocks'
 import { A2A_SLUG, A2UI_SLUG, EDGE_STACK_SLUG, PII_AGENTS_SLUG } from '../article/registry'
@@ -28,9 +28,10 @@ import { Seo, SITE_URL } from '../seo/Seo'
 import { articleJsonLd, breadcrumbJsonLd, graph } from '../seo/jsonLd'
 import { LocaleBreadcrumbs, LocaleLink } from '../ui/LocaleLink'
 import { Callout, Kicker, Page, PageTitle, Lead } from '../ui'
+import { HeroBlock } from '../ui/HeroBlock'
 import { useI18n } from '../i18n/I18nProvider'
 import { categoryForGuide } from '../data/guideCategories'
-import { guideScene } from '../ui/playful'
+import { postScene } from '../ui/playful'
 import { seoFrom, readingMinutes, sectionId } from '../content/seo'
 import { CONTENT_GUIDES_BY_SLUG } from '../content/load'
 import { BackButton, OfferBox, RelatedLinks, ShareBar, Toc } from '../ui/Engage'
@@ -72,6 +73,10 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
   }
 
   const cat = categoryForGuide(post.slug)
+  const isBlog = !isGuidePost(post)
+  const parentPath = isBlog ? '/blog' : '/posts'
+  const parentLabel = isBlog ? t('nav.blog') : t('nav.learn')
+  const allParentLabel = isBlog ? t('home.allBlog') : t('home.allGuides')
   const url = `${SITE_URL}/post/${post.slug}`
   const seo = seoFrom(post, { title: post.title, description: post.summary })
   const contentGuide = CONTENT_GUIDES_BY_SLUG[post.slug]
@@ -88,8 +93,8 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
 
   const crumbs = [
     { label: t('nav.home'), to: '/' },
-    { label: t('nav.learn'), to: '/posts' },
-    ...(cat ? [{ label: cat.label, to: `/posts?category=${cat.id}` }] : []),
+    { label: parentLabel, to: parentPath },
+    ...(cat ? [{ label: cat.label, to: `${parentPath}?category=${cat.id}` }] : []),
     { label: post.title },
   ]
 
@@ -119,35 +124,38 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
       <div className="post">
         <div className="post__layout">
           {/*
-            The title block is the first child so a phone opens on the headline
-            and its summary. On desktop the grid places it in the article column,
-            beside the top of the rail — see `content.css`.
+            Same hero block as review pages: eyebrow, title, summary, and the
+            share/back actions on the left, playful illustration on the right.
+            Below 760px `.home-hero__art` hides the drawing automatically so the
+            phone opens straight on the headline and summary.
           */}
-          <div className="post__head">
-            {/*
-              No category kicker above the headline: the rail's info card and the
-              breadcrumb trail both name the category already. The title and the
-              action group are grid items on the same row, so the icons sit level
-              with the top of the headline instead of on a row of their own above
-              it.
-            */}
-            <PageTitle>{post.title}</PageTitle>
-            <div className="post__head-actions">
-              <ShareBar title={post.title} />
-              <BackButton />
-            </div>
-            <Lead>{post.summary}</Lead>
+          <div className="post__hero">
+            <HeroBlock
+              eyebrow={`${cat?.label ?? post.category} · ${t('engage.publishedLabel')} ${post.dateISO}`}
+              title={post.title}
+              verdict={post.summary}
+              showDisclosure={Boolean(post.offerId)}
+              actions={
+                <>
+                  <ShareBar title={post.title} />
+                  <BackButton fallback={parentPath} />
+                </>
+              }
+              media={
+                (() => {
+                  const Scene = postScene(post.slug, cat?.id ?? null)
+                  return (
+                    <figure className="home-hero__art">
+                      <Scene className="play-art" />
+                    </figure>
+                  )
+                })()
+              }
+            />
           </div>
 
           <aside className="post__aside">
             <section className="landing-widget post__info">
-              <figure className="post__info-art" aria-hidden>
-                {(() => {
-                  const Scene = guideScene(cat?.id ?? null)
-                  return <Scene className="play-art post__info-scene" />
-                })()}
-              </figure>
-
               <h2 className="landing-widget__title">
                 <span className="landing-widget__title-icon" aria-hidden />
                 {cat?.label ?? post.category}
@@ -236,8 +244,8 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
                 <LocaleLink className="aff-cta" to="/reviews">
                   {t('guides.compareCta')}
                 </LocaleLink>
-                <LocaleLink className="aff-cta aff-cta--ghost" to="/posts">
-                  {t('home.allGuides')}
+                <LocaleLink className="aff-cta aff-cta--ghost" to={parentPath}>
+                  {allParentLabel}
                 </LocaleLink>
               </div>
             </Callout>

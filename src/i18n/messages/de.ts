@@ -5,6 +5,7 @@ export const de: Messages = {
   'nav.home': 'Start',
   'nav.compare': 'Vergleich',
   'nav.learn': 'Ratgeber',
+  'nav.blog': 'Blog',
   'nav.about': 'Über uns',
   'nav.language': 'Sprache',
   'nav.theme': 'Design',
@@ -62,7 +63,10 @@ export const de: Messages = {
   'home.featuredReviews': 'Tests',
   'home.reviewsLead': 'Zuverlässige Tests der Produkte, die wir abdecken. Zuerst die Note, dann das ganze Urteil.',
   'home.featuredGuides': 'Ratgeber',
-  'home.guidesLead': 'Kurze Notizen, die die Technik erklären, damit ein Test nicht voraussetzt, dass Sie den Jargon schon kennen.',
+  'home.guidesLead': 'Schritt-für-Schritt-Ratgeber zu SEO, Keyword-Recherche und Affiliate-Websites.',
+  'home.featuredBlog': 'Blog',
+  'home.blogLead': 'Technische Artikel, Erklärungen und Notizen zu KI, Agenten und Infrastruktur.',
+  'home.allBlog': 'Alle Blogbeiträge',
   'home.allReviews': 'Alle Tests',
   'home.chooseTitle': 'Nach Aufgabe wählen',
   'home.chooseLead':
@@ -136,7 +140,7 @@ export const de: Messages = {
   'footer.compare': 'Vergleich',
   'footer.reviews': 'Tests',
   'footer.learn': 'Ratgeber',
-  'footer.specGuide': 'Ein Datenblatt lesen',
+
   'footer.about': 'Über uns',
   'footer.contact': 'Kontakt',
   'footer.privacy': 'Datenschutz',
@@ -228,6 +232,7 @@ export const de: Messages = {
 
   'listing.latestReview': 'Neuester Test',
   'listing.latestGuide': 'Neuester Ratgeber',
+  'listing.latestBlog': 'Neuester Beitrag',
 
   'page.reviews.title': 'Technik- und Gadget-Tests',
   'page.reviews.lead':
@@ -243,6 +248,17 @@ export const de: Messages = {
     'Ein Ratgeber erklärt die Idee. Ein Test sagt, ob das Produkt sich lohnt.',
   'guides.compareCta': 'Tests ansehen',
   'guides.reviewCta': 'Tests lesen',
+
+  'page.blog.title': 'Blog',
+  'page.blog.kicker': 'Artikel & Notizen',
+  'page.blog.lead':
+    'Technische Artikel, Erklärungen und Experimente zu KI, Agenten, Infrastruktur und Hardware.',
+  'page.blog.all': 'Alle Beiträge',
+  'blog.readFull': 'Beitrag lesen',
+  'blog.search': 'Blog durchsuchen',
+  'blog.searchPlaceholder': 'Blog durchsuchen…',
+  'blog.results': '{count} Treffer für „{query}“',
+  'blog.resultsLabel': 'Ergebnisse Ihrer Suche',
 
   'category.all': 'Alle',
   'category.filter': 'Nach Kategorie filtern',

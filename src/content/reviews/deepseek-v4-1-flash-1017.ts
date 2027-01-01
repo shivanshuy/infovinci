@@ -73,7 +73,7 @@ const review: ContentReview = {
     { label: 'Billing in Cursor', value: 'May be separate from plan allowance' },
   ],
 
-  relatedGuideSlugs: ['how-to-read-a-spec-sheet'],
+  relatedGuideSlugs: [],
 
   sections: [
     {

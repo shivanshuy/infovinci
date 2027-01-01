@@ -40,6 +40,7 @@ export function baseRoutes(): RouteEntry[] {
     { path: '/', changefreq: 'daily', priority: '1.0', lastmod: today },
     { path: '/reviews', changefreq: 'daily', priority: '0.9', lastmod: today },
     { path: '/posts', changefreq: 'weekly', priority: '0.8', lastmod: today },
+    { path: '/blog', changefreq: 'weekly', priority: '0.8', lastmod: today },
     { path: '/about', changefreq: 'monthly', priority: '0.4' },
     /*
      * Compliance pages are always in the sitemap, whether or not an affiliate

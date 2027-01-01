@@ -7,7 +7,7 @@ Allow: /
 Disallow: /*?q=
 Disallow: /*&q=
 
-# Filtered category views (/reviews?category=…, /posts?category=…) are
+# Filtered category views (/reviews?category=…, /posts?category=…, /blog?category=…) are
 # deliberately *not* blocked. Each one serves the unfiltered page and carries a
 # canonical pointing at it, so crawlers must be able to fetch them to see that
 # canonical and consolidate them. Blocking a URL also blocks its canonical,

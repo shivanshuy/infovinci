@@ -8,6 +8,27 @@ import { rememberGuideCategory } from '../data/guideCategories'
 /** Namespace UUID for deterministic ids for bundled posts (optional offline fallback). */
 export const STATIC_POST_ID_NAMESPACE = 'a8f5f167-f44e-4c55-9b8d-3c8e2f1a9b0c'
 
+/**
+ * Slugs that belong to the Guides section (`/posts`).
+ *
+ * Everything else — all bundled technical articles and any other content
+ * not listed here — lives in the Blog (`/blog`).
+ * Detail URLs stay `/post/<slug>` for both so existing indexed URLs keep working.
+ */
+export const GUIDE_SLUGS = new Set([
+  'start-affiliate-marketing-in-10-minutes',
+  'keyword-research-free-tools',
+  'seo-for-react-vite-affiliate-sites',
+])
+
+export function isGuideSlug(slug: string): boolean {
+  return GUIDE_SLUGS.has(slug)
+}
+
+export function isGuidePost(post: Pick<BlogPost, 'slug'>): boolean {
+  return isGuideSlug(post.slug)
+}
+
 export type BlogPost = {
   /** Present when loaded from API or when using static fallback with stable ids. */
   id?: string
@@ -59,12 +80,12 @@ export function stablePostIdFromSlug(slug: string): string {
   return uuidv5(slug, STATIC_POST_ID_NAMESPACE)
 }
 
-export const POSTS: BlogPost[] = BUNDLED_ARTICLES.map(({ slug, dateISO, category, doc }) => ({
+export const POSTS: BlogPost[] = BUNDLED_ARTICLES.map(({ slug, dateISO, doc }) => ({
   id: stablePostIdFromSlug(slug),
   slug,
   title: doc.header,
   dateISO,
-  category,
+  category: isGuideSlug(slug) ? 'Guide' : 'Article',
   summary: summarizeArticle(doc),
   body: '',
   imageVariant:
@@ -89,7 +110,7 @@ POSTS.push(
     slug: guide.slug,
     title: guide.title,
     dateISO: guide.dateISO,
-    category: 'Guide',
+    category: isGuideSlug(guide.slug) ? 'Guide' : 'Article',
     summary: guide.summary,
     body: '',
     imageVariant: variantForSlug(guide.slug),
@@ -130,4 +151,12 @@ export function staticPostsWithIds(): BlogPostWithId[] {
     ...p,
     id: p.id ?? stablePostIdFromSlug(p.slug),
   }))
+}
+
+export function guidesWithIds(): BlogPostWithId[] {
+  return staticPostsWithIds().filter((p) => isGuidePost(p))
+}
+
+export function blogPostsWithIds(): BlogPostWithId[] {
+  return staticPostsWithIds().filter((p) => !isGuidePost(p))
 }

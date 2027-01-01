@@ -411,6 +411,136 @@ export function guideScene(category: string | null | undefined) {
   return GuideScene
 }
 
+/** Blog default: an illustrated article card with a tiny pencil and sparkle. */
+export function BlogScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="A technical blog post">
+      <Halo r={42} />
+      <rect x="20" y="20" width="54" height="60" rx="5" fill={PLAY.white} {...stroke(2.6)} />
+      <rect x="27" y="28" width="40" height="16" rx="3" fill={PLAY.orange} {...stroke(1.9)} />
+      <path d="M27 52h40M27 60h34M27 68h22" {...stroke(1.9)} />
+      <g transform="rotate(-32 76 58)">
+        <rect x="70" y="34" width="9" height="36" rx="2" fill={PLAY.white} {...stroke(2)} />
+        <rect x="70" y="34" width="9" height="7" rx="1.5" fill={PLAY.blush} {...stroke(1.8)} />
+        <path d="M70 70 74.5 79 79 70Z" fill={PLAY.orange} {...stroke(1.8)} />
+      </g>
+      <path
+        d="M17 24l1.4 3.1 3.1 1.4-3.1 1.4L17 33l-1.4-3.1-3.1-1.4 3.1-1.4Z"
+        fill={PLAY.white}
+        {...stroke(1.5)}
+      />
+    </svg>
+  )
+}
+
+/** A2UI: an agent sending UI blocks straight onto a screen. */
+export function A2uiScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="An agent describing a user interface">
+      <Halo r={42} />
+      <rect x="16" y="22" width="68" height="50" rx="5" fill={PLAY.white} {...stroke(2.6)} />
+      <path d="M16 33h68" {...stroke(1.9)} />
+      <circle cx="23" cy="27.5" r="2" fill={PLAY.orange} />
+      <circle cx="30" cy="27.5" r="2" fill={PLAY.skyDeep} />
+      <rect x="23" y="40" width="24" height="24" rx="3" fill={PLAY.sky} {...stroke(1.8)} />
+      <path d="M27 48h16M27 54h10" {...stroke(1.6)} />
+      <rect x="53" y="40" width="24" height="10" rx="2.5" fill={PLAY.orange} {...stroke(1.8)} />
+      <rect x="53" y="55" width="24" height="9" rx="2.5" fill={PLAY.blush} {...stroke(1.8)} />
+      <g transform="rotate(-10 50 79)">
+        <rect x="34" y="70" width="32" height="13" rx="6.5" fill={PLAY.orange} {...stroke(2)} />
+        <path d="M41 76.5h18" stroke={PLAY.white} strokeWidth="1.6" strokeLinecap="round" />
+      </g>
+    </svg>
+  )
+}
+
+/** PII in agents: a shield keeping a personal card redacted. */
+export function PiiScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Protecting private data in agents">
+      <Halo r={42} />
+      <rect x="16" y="28" width="54" height="40" rx="5" fill={PLAY.white} {...stroke(2.5)} />
+      <circle cx="30" cy="45" r="6" fill={PLAY.sky} {...stroke(1.9)} />
+      <path d="M22 59c1.5-5 14.5-5 16 0" fill={PLAY.sky} {...stroke(1.8)} />
+      <rect x="42" y="39" width="22" height="6" rx="1.5" fill={PLAY.ink} />
+      <rect x="42" y="49" width="18" height="6" rx="1.5" fill={PLAY.ink} />
+      <path
+        d="M68 38c9 0 15 3 15 3v16c0 12-7 20-15 24-8-4-15-12-15-24V41s6-3 15-3Z"
+        fill={PLAY.orange}
+        {...stroke(2.5)}
+      />
+      <path d="M61 58l5 5 10-10" fill="none" stroke={PLAY.white} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/** Edge stack: WAF, load balancer, and API gateway stacked in front. */
+export function EdgeStackScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="WAF, load balancer, and API gateway layers">
+      <Halo r={42} />
+      <path d="M10 50h14" {...stroke(2.2)} />
+      <path d="M20 46l4 4-4 4" fill="none" {...stroke(2.2)} />
+      <path
+        d="M36 28c6 0 11 2 11 2v17c0 10-5 17-11 21-6-4-11-11-11-21V30s5-2 11-2Z"
+        fill={PLAY.orange}
+        {...stroke(2.4)}
+      />
+      <path d="M31 48l3.5 3.5L41 44" fill="none" stroke={PLAY.white} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="52" y="24" width="16" height="52" rx="4" fill={PLAY.white} {...stroke(2.4)} />
+      <path d="M56 36h8M56 50h8M56 64h8" {...stroke(2)} />
+      <path d="M68 36h8M68 50h8M68 64h8" {...stroke(1.9)} />
+      <rect x="76" y="30" width="13" height="12" rx="2.5" fill={PLAY.sky} {...stroke(2)} />
+      <rect x="76" y="44" width="13" height="12" rx="2.5" fill={PLAY.blush} {...stroke(2)} />
+      <rect x="76" y="58" width="13" height="12" rx="2.5" fill={PLAY.sky} {...stroke(2)} />
+    </svg>
+  )
+}
+
+/** Elastic Search: a magnifying glass over indexed shard cubes. */
+export function ElasticScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Searching indexed shards">
+      <Halo r={42} />
+      <rect x="18" y="32" width="22" height="22" rx="3" fill={PLAY.white} {...stroke(2.3)} />
+      <rect x="44" y="22" width="22" height="22" rx="3" fill={PLAY.orange} {...stroke(2.3)} />
+      <rect x="28" y="58" width="22" height="22" rx="3" fill={PLAY.skyDeep} {...stroke(2.3)} />
+      <circle cx="58" cy="54" r="16" fill={PLAY.white} {...stroke(2.6)} />
+      <circle cx="58" cy="54" r="10" fill={PLAY.sky} {...stroke(1.8)} />
+      <path d="M53 50a6 6 0 0 1 5-3" fill="none" {...stroke(1.6)} />
+      <path d="M70 66l12 12" {...stroke(3.6)} />
+    </svg>
+  )
+}
+
+/** Web server: a browser window sending a request to a server rack. */
+export function WebServerScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="Browser talking to a web server">
+      <Halo r={42} />
+      <rect x="12" y="28" width="38" height="34" rx="4" fill={PLAY.white} {...stroke(2.4)} />
+      <path d="M12 37h38" {...stroke(1.8)} />
+      <rect x="18" y="43" width="26" height="12" rx="2" fill={PLAY.sky} {...stroke(1.6)} />
+      <path d="M50 45h12" {...stroke(2.2)} />
+      <path d="M58 41l4 4-4 4" fill="none" {...stroke(2.2)} />
+      <rect x="64" y="20" width="24" height="58" rx="4" fill={PLAY.white} {...stroke(2.5)} />
+      <path d="M69 32h14M69 44h14M69 56h14" {...stroke(1.8)} />
+      <circle cx="72" cy="68" r="2.6" fill={PLAY.orange} />
+      <circle cx="80" cy="68" r="2.6" fill={PLAY.skyDeep} />
+    </svg>
+  )
+}
+
+/** Pick a unique playful scene for featured posts, falling back to the category scene. */
+export function postScene(slug: string | null | undefined, category: string | null | undefined) {
+  if (slug === 'a2ui') return A2uiScene
+  if (slug === 'pii-in-agents') return PiiScene
+  if (slug === 'edge-stack') return EdgeStackScene
+  if (slug === 'elastic') return ElasticScene
+  if (slug === 'web-server') return WebServerScene
+  return guideScene(category)
+}
+
 /** Comparison tile: two columns being weighed. */
 export function CompareScene({ className = '' }: { className?: string }) {
   return (
@@ -588,7 +718,7 @@ export function FooterColumnIcon({ id }: { id: 'reviews' | 'guides' | 'about' })
 }
 
 /** Bottom-tab drawings, same ink, orange, and sky halo as the page art. */
-export function NavTabIcon({ id }: { id: 'home' | 'reviews' | 'guides' | 'about' }) {
+export function NavTabIcon({ id }: { id: 'home' | 'reviews' | 'guides' | 'blog' | 'about' }) {
   const common = { viewBox: '0 0 40 40', width: 34, height: 34, 'aria-hidden': true } as const
   if (id === 'home') {
     return (
@@ -624,6 +754,23 @@ export function NavTabIcon({ id }: { id: 'home' | 'reviews' | 'guides' | 'about'
         />
         <path d="M20 14v16" {...stroke(1.4)} />
         <path d="M11.5 18.5h5M23.5 18.5h5" stroke={PLAY.white} strokeWidth="1.3" strokeLinecap="round" />
+      </svg>
+    )
+  }
+  if (id === 'blog') {
+    return (
+      <svg {...common}>
+        <circle cx="20" cy="21" r="15" fill={PLAY.sky} />
+        <g transform="rotate(-4 19 20)">
+          <rect x="9.5" y="9.5" width="19" height="22" rx="3" fill={PLAY.white} {...stroke(1.7)} />
+          <rect x="12.5" y="13" width="13" height="6" rx="1.2" fill={PLAY.orange} {...stroke(1.3)} />
+          <path d="M12.5 22.5h13M12.5 26.5h9" {...stroke(1.3)} />
+        </g>
+        <path
+          d="M30 9l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1Z"
+          fill={PLAY.white}
+          {...stroke(1.2)}
+        />
       </svg>
     )
   }
