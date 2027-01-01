@@ -50,6 +50,7 @@ export type BlogPost = {
   offerId?: string
   relatedReviewSlug?: string
   guideCategory?: string
+  faq?: { q: string; a: string }[]
 }
 
 function summarizeArticle(doc: RichArticleDoc): string {
@@ -122,6 +123,7 @@ POSTS.push(
     offerId: guide.offerId,
     relatedReviewSlug: guide.relatedReviewSlug,
     guideCategory: guide.category,
+    faq: guide.faq,
   })),
 )
 

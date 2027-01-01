@@ -188,6 +188,8 @@ export type ContentGuide = SeoFields & {
   dateISO: string
   category: GuideCategoryId
   sections: GuideSection[]
+  /** Q&A pairs emitted as a `FAQPage` schema alongside the article schema. */
+  faq?: { q: string; a: string }[]
   offerId?: string
   relatedReviewSlug?: string
 }

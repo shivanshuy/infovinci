@@ -25,7 +25,7 @@ const A2uiGuide = lazy(() =>
   import('../article/a2ui/A2uiGuide').then((m) => ({ default: m.A2uiGuide })),
 )
 import { Seo, SITE_URL } from '../seo/Seo'
-import { articleJsonLd, breadcrumbJsonLd, graph } from '../seo/jsonLd'
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, graph } from '../seo/jsonLd'
 import { LocaleBreadcrumbs, LocaleLink } from '../ui/LocaleLink'
 import { Callout, Kicker, Page, PageTitle, Lead } from '../ui'
 import { HeroBlock } from '../ui/HeroBlock'
@@ -116,6 +116,7 @@ export function PostPage({ Guide }: { Guide?: ComponentType } = {}) {
             datePublished: post.dateISO,
           }),
           breadcrumbJsonLd(crumbs),
+          ...(post.faq && post.faq.length > 0 ? [faqJsonLd(post.faq)] : []),
         )}
       />
 

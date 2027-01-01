@@ -531,10 +531,30 @@ export function WebServerScene({ className = '' }: { className?: string }) {
   )
 }
 
+/** EchoLeak: an envelope slipping past a shield into a chat bubble. */
+export function EchoLeakScene({ className = '' }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 100 100" role="img" aria-label="A hidden email escaping a security shield as a chat reply">
+      <Halo r={42} />
+      <rect x="18" y="26" width="42" height="30" rx="4" fill={PLAY.white} {...stroke(2.4)} />
+      <path d="M20 28 39 42 58 28" fill="none" {...stroke(1.9)} />
+      <path d="M50 58c0-6 4-10 10-10h16c6 0 10 4 10 10v8c0 6-4 10-10 10h-6l-7 7v-7h-3c-6 0-10-4-10-10Z" fill={PLAY.sky} {...stroke(2.3)} />
+      <path d="M58 60h16M58 68h9" {...stroke(1.7)} />
+      <path
+        d="M68 20c8 0 13 3 13 3v14c0 11-6 18-13 22-7-4-13-11-13-22V23s5-3 13-3Z"
+        fill={PLAY.orange}
+        {...stroke(2.3)}
+      />
+      <path d="M62 36l4 4 8-8" fill="none" stroke={PLAY.white} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 /** Pick a unique playful scene for featured posts, falling back to the category scene. */
 export function postScene(slug: string | null | undefined, category: string | null | undefined) {
   if (slug === 'a2ui') return A2uiScene
   if (slug === 'pii-in-agents') return PiiScene
+  if (slug === 'echoleak-cve-2025-32711') return EchoLeakScene
   if (slug === 'edge-stack') return EdgeStackScene
   if (slug === 'elastic') return ElasticScene
   if (slug === 'web-server') return WebServerScene

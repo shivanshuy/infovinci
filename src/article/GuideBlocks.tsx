@@ -18,6 +18,13 @@ import {
   CommissionFunnel,
   TenMinutePlan,
 } from './affiliate/AffiliateFigures'
+import {
+  EchoCascade,
+  EchoChain,
+  EchoFix,
+  EchoMarkdown,
+  EchoXpia,
+} from './security/EcholeakFigures'
 
 /**
  * Renders the structured blocks a content guide can carry.
@@ -55,6 +62,11 @@ const FIGURES: Record<string, (props: { caption?: string }) => React.ReactElemen
   'ten-minute-plan': TenMinutePlan,
   'affiliate-flow': AffiliateFlow,
   'commission-funnel': CommissionFunnel,
+  'echo-chain': EchoChain,
+  'echo-xpia': EchoXpia,
+  'echo-markdown': EchoMarkdown,
+  'echo-cascade': EchoCascade,
+  'echo-fix': EchoFix,
 }
 
 function InlineText({ text }: { text: GuideText }) {
